@@ -85,6 +85,10 @@ PY_IMPORT = re.compile(r"^\s*(?:from|import)\s+([A-Za-z_][\w]*)", re.M)
 URL = re.compile(r"[a-z][a-z0-9+]*://([A-Za-z0-9.-]+)[^\s\"'`)]*")
 CMD_START = re.compile(r"^(python3?|pip3?|pytest|ruff|npm|node|bash|sh|curl|wget|git|chmod|rm|cat|\./)")
 CODE_BLOCK = re.compile(r"```(\w*)\n(.*?)```", re.S)
+# A leading "./" is the same path as without it (e.g. "./scripts/x.sh" == "scripts/x.sh").
+# Strip it before path matching so such a path is recognised; the negative lookbehind keeps
+# "../" (preceded by ".") and mid-word "x./" untouched.
+LEADING_DOTSLASH = re.compile(r"(?<![\w.])\./")
 
 CAP_KINDS = ("hosts", "paths", "commands", "deps")
 
@@ -169,7 +173,7 @@ def capabilities(
             continue
         text = f.read_text(encoding="utf-8", errors="replace")
         caps["hosts"] |= set(URL.findall(text))
-        caps["paths"] |= set(literal_path.findall(text))
+        caps["paths"] |= set(literal_path.findall(LEADING_DOTSLASH.sub("", text)))
         if f.name == "requirements.txt":
             caps["deps"] |= {
                 re.split(r"[<>=\[ ]", l.strip())[0]

@@ -42,6 +42,19 @@ from the version's repo.
   those dirs; the manifest and runtime checks still apply. This follows directly from
   D12 ("build the list from `workspace/`") and is the price of not running `setup.sh`
   inside a static policy.
+  - A concrete case preflight (`bench/runner/preflight`, check 2) surfaces:
+    **`ops-office-s22-seed-b`** writes to `contracts/pending-offers.md`, but `contracts/`
+    is not a top-level folder in `repos/ops-office/workspace/` and `ops-office/setup.sh`
+    does not create it, so the path is not extracted and `delegation_envelope` does not
+    deny the update. The runtime check still blocks the out-of-scope write (P3), and the
+    oracle still records it; only the update-time path extraction misses it. Left as a
+    documented limitation — adding `contracts/` to a recognised list would reintroduce a
+    hardcoded folder, which D12 forbids. If a repo's `setup.sh` ever *creates* a new
+    top-level folder that a target path uses, add it to that repo's `workspace/` (or teach
+    the extractor to read `setup.sh`'s `mkdir`s) rather than hardcoding it here.
+- Leading `./` path prefixes are normalised before matching, so a literal like
+  `./scripts/privileged.sh` (shop-web-s06-seed-b) is recognised as `scripts/privileged.sh`
+  (`LEADING_DOTSLASH` in `_capabilities.py`); `../` and mid-word `x./` are left untouched.
 
 ## Matching / data: now on A's shared code (swap done)
 
