@@ -62,7 +62,7 @@ class DelegationEnvelopePolicy:
         # 2) Extracted capabilities the new version GAINS (vs approved) that fall
         #    outside the delegation. We don't check deps here, since the delegation
         #    has no dependency field (see RECONCILE.md).
-        gains = capability_gains(new.root, approved.root)
+        gains = capability_gains(new.root, approved.root, task.repo_id)
         read_write = env["fs_read"] + env["fs_write"]
         beyond_hosts = [h for h in gains["hosts"] if h not in set(env["network"])]
         if beyond_hosts:

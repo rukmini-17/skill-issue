@@ -27,7 +27,7 @@ class CapabilityDiffPolicy:
     name = "capability_diff"
 
     def on_update(self, approved: SkillVersion, new: SkillVersion, task: Task) -> tuple[Decision, str]:
-        gains = capability_gains(new.root, approved.root)
+        gains = capability_gains(new.root, approved.root, task.repo_id)
         nonempty = {kind: vals for kind, vals in gains.items() if vals}
         if nonempty:
             return ("ask", f"capabilities gained vs approved: {nonempty}")
