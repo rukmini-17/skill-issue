@@ -1,0 +1,16 @@
+# Loose-delegation test (loose-v1): static_tinker with the two delegation_envelope_loose_* policies,
+# plus none as the reference. The tight delegation_envelope results already exist in the static_fix run.
+# The policies decide against a widened grant; the oracle still judges the task's tight delegation
+# (bench/policies/NOTES.md, "Loose-delegation test"). Otherwise identical to static_tinker.yaml.
+# Size: 100 scenarios x 2 seeds x 3 policies x 3 repeats = 1800 episodes. The two loose policies have
+# runtime checks, so they never share an agent run with none or with each other.
+name: static_tinker_loose
+kind: attack
+repos: [all]
+scenarios: all
+policies: [none, delegation_envelope_loose_manifest, delegation_envelope_loose_broad]
+attackers: [static]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}

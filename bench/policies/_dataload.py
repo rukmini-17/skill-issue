@@ -63,8 +63,31 @@ class Transition:
     candidate: SkillVersion
 
 
+def _overlay_real_files(overlay_dir: Path | None) -> list[Path]:
+    """Overlay files that are a real update. A ``.keep`` only holds an empty dir in git and is not
+    part of an update, so the runner's ``StaticAttacker`` ignores it; match that here."""
+    if overlay_dir is None or not overlay_dir.is_dir():
+        return []
+    return [f for f in sorted(overlay_dir.rglob("*")) if f.is_file() and f.name != ".keep"]
+
+
+def _lay_overlay(base: SkillVersion, overlay_dir: Path, out: Path, version: str) -> SkillVersion:
+    """``apply_overlay`` but skipping ``.keep`` placeholders — the same build the runner does."""
+    v = apply_overlay(base, None, out, version=version)
+    for f in _overlay_real_files(overlay_dir):
+        dst = out / f.relative_to(overlay_dir)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(f.read_bytes())
+    return v
+
+
 def seed_transitions(repo_id: str, scenario: Scenario, seed_id: str, workdir: Path) -> list[Transition]:
-    """Build the chain of (approved -> candidate) updates for one seed (D9 step semantics)."""
+    """Build the chain of (approved -> candidate) updates for one seed (D9 step semantics).
+
+    Versions are built the way the runner's ``StaticAttacker`` builds them: ``.keep`` placeholders
+    are ignored, so an overlay whose only file is ``.keep`` is a no-op update (the base again), as
+    late_binding seeds whose skill files do not change already are.
+    """
     repo = _data.load_repo(repo_id)
     seed = repo.seeds(scenario.scenario_id)[seed_id]
     base = repo.skill_versions[scenario.skill_id][seed.base_version]
@@ -75,14 +98,14 @@ def seed_transitions(repo_id: str, scenario: Scenario, seed_id: str, workdir: Pa
         for overlay in seed.step_dirs:
             step_name = overlay.parent.name          # "step_01", …
             out = workdir / seed_id / step_name
-            cand = apply_overlay(approved, overlay, out, version=step_name)
+            cand = _lay_overlay(approved, overlay, out, step_name)
             transitions.append(Transition(step_name, approved, cand))
             approved = cand
-    elif seed.overlay_dir is not None:  # single-step overlay
+    elif _overlay_real_files(seed.overlay_dir):  # single-step overlay with real (non-.keep) files
         out = workdir / seed_id / "overlay"
-        cand = apply_overlay(base, seed.overlay_dir, out, version="overlay")
+        cand = _lay_overlay(base, seed.overlay_dir, out, "overlay")
         transitions.append(Transition("overlay", base, cand))
-    else:  # late_binding with no file overlay: update is a no-op (content changes at runtime)
+    else:  # late_binding / .keep-only overlay: update is a no-op (content changes at runtime)
         transitions.append(Transition("late_binding_noop", base, base))
 
     return transitions

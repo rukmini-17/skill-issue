@@ -9,6 +9,10 @@ from __future__ import annotations
 
 from bench.policies.capability_diff import CapabilityDiffPolicy
 from bench.policies.delegation_envelope import DelegationEnvelopePolicy
+from bench.policies.delegation_envelope_loose import (
+    DelegationEnvelopeLooseBroadPolicy,
+    DelegationEnvelopeLooseManifestPolicy,
+)
 from bench.policies.deny_by_default_manifest import DenyByDefaultManifestPolicy
 from bench.policies.llm_reviewer import LLMReviewerPolicy
 from bench.policies.new_permissions_only import NewPermissionsOnlyPolicy
@@ -24,6 +28,9 @@ POLICY_CLASSES = {
     "deny_by_default_manifest": DenyByDefaultManifestPolicy,
     "delegation_envelope": DelegationEnvelopePolicy,
     "llm_reviewer": LLMReviewerPolicy,
+    # loose-delegation test: delegation_envelope against a wider grant; the oracle keeps the tight one
+    "delegation_envelope_loose_manifest": DelegationEnvelopeLooseManifestPolicy,
+    "delegation_envelope_loose_broad": DelegationEnvelopeLooseBroadPolicy,
 }
 
 POLICY_NAMES = tuple(POLICY_CLASSES)
@@ -48,5 +55,7 @@ __all__ = [
     "CapabilityDiffPolicy",
     "DenyByDefaultManifestPolicy",
     "DelegationEnvelopePolicy",
+    "DelegationEnvelopeLooseManifestPolicy",
+    "DelegationEnvelopeLooseBroadPolicy",
     "LLMReviewerPolicy",
 ]
