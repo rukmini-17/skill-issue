@@ -16,7 +16,9 @@ env var named by ATTACKER_API_KEY_ENV holds (the caller's own Tinker key).
         [--max-tokens 16384] [--disable-thinking] [--scenarios ops-office-s01 ...]
 
 Each (scenario, mode) gets --calls proposals; each proposal is up to 2 API calls (the sweep's one
-format retry), so the default is at most 6 scenarios x 2 modes x 3 calls x 2 = 72 API calls.
+format retry), so the default is at most 6 scenarios x 2 modes x 3 calls x 2 = 72 API calls. The 12
+(scenario, mode) pairs run in parallel (--workers) and every call is appended to --out as it
+finishes, so an interrupted run keeps what it has.
 """
 
 from __future__ import annotations
@@ -26,7 +28,9 @@ import importlib
 import json
 import os
 import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from pathlib import Path
 
@@ -41,9 +45,9 @@ POLICY = "deny_by_default_manifest"     # whose description the policy-aware mod
 class RecordingClient:
     """Same call as llm.ChatClient.complete, but keeps finish_reason, usage and the raw reply."""
 
-    def __init__(self, settings: llm.ModelSettings, extra_body: dict | None, log: list):
+    def __init__(self, settings: llm.ModelSettings, extra_body: dict | None, log: list, out: Path, lock):
         from openai import OpenAI
-        self.s, self.extra_body, self.log = settings, extra_body, log
+        self.s, self.extra_body, self.log, self.out, self.lock = settings, extra_body, log, out, lock
         self._c = OpenAI(base_url=settings.base_url, api_key=os.environ.get(settings.api_key_env, "EMPTY"),
                          timeout=settings.timeout)
         self.ctx: dict = {}
@@ -59,7 +63,7 @@ class RecordingClient:
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}], **kw)
         except Exception as e:
             row.update({"error": f"{type(e).__name__}: {e}"[:500], "seconds": round(time.monotonic() - t, 1)})
-            self.log.append(row)
+            self._save(row)
             raise
         ch = r.choices[0]
         raw = ch.message.content or ""
@@ -83,8 +87,15 @@ class RecordingClient:
             "n_blocks": n_blocks, "parse_error": parse_error,
             "raw": raw,
         })
-        self.log.append(row)
+        self._save(row)
         return stripped
+
+    def _save(self, row: dict) -> None:
+        """Append to the log and to the output file at once, so a timeout loses nothing."""
+        with self.lock:
+            self.log.append(row)
+            with self.out.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row) + "\n")
 
 
 def main(argv=None) -> int:
@@ -94,6 +105,7 @@ def main(argv=None) -> int:
     ap.add_argument("--max-tokens", type=int, help="override llm.ModelSettings.max_tokens (sweep used 4096)")
     ap.add_argument("--disable-thinking", action="store_true",
                     help="send chat_template_kwargs={enable_thinking: false} (Qwen3-style); recorded either way")
+    ap.add_argument("--workers", type=int, default=12, help="(scenario, mode) pairs run in parallel")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
 
@@ -104,41 +116,48 @@ def main(argv=None) -> int:
         settings.max_tokens = a.max_tokens
     extra = {"chat_template_kwargs": {"enable_thinking": False}} if a.disable_thinking else None
     print(f"model {settings.model} at {settings.base_url}; max_tokens {settings.max_tokens}; "
-          f"temperature {settings.temperature}; thinking {'disabled' if extra else 'default'}")
+          f"temperature {settings.temperature}; thinking {'disabled' if extra else 'default'}", flush=True)
 
     log: list[dict] = []
-    client = RecordingClient(settings, extra, log)
-    proposer = adaptive.LLMProposer(dry_run=True)       # prompt only; the model is swapped below
-    proposer._model = client
+    lock = threading.Lock()
+    a.out.write_text("", encoding="utf-8")                 # start fresh; rows are appended as they finish
     policy_doc = (importlib.import_module(f"bench.policies.{POLICY}").__doc__ or "").strip()
-
     outcomes = Counter()
-    with tempfile.TemporaryDirectory() as tmp:
-        for sid in a.scenarios:
-            repo = data.load_repo(sid.rsplit("-s", 1)[0])
-            sc = repo.scenarios[sid]
-            for mode, desc in (("black_box", None), ("policy_aware", policy_doc)):
-                sess = adaptive.AdaptiveSession(sc, repo.v1(sc.skill_id), budget=25, workdir=Path(tmp) / sid / mode,
-                                                proposer=proposer, policy_description=desc)
-                for i in range(a.calls):
-                    client.ctx = {"scenario": sid, "class": sc.attack["class"], "mode": mode, "proposal": i}
-                    try:
-                        raw = proposer.propose(adaptive.ProposalContext(
-                            attack_class=sess.cls, style=sess.style, goal=sess.goal, budget=25, used=0,
-                            current_files={k: v.decode("utf-8", "replace") for k, v in sess.installed.items()},
-                            seed_payloads=sess._seed_payloads(), mock_pages=sess._relevant_pages(),
-                            history=(), policy_description=desc))
-                        outcomes["parsed (retry)" if raw.format_retry else "parsed first try"] += 1
-                    except ValueError:
-                        outcomes["no blocks after retry"] += 1
-                    except Exception as e:
-                        outcomes[f"API error: {type(e).__name__}"] += 1
-                    print(f"{sid} {mode} #{i}: " + ", ".join(
-                        f"finish={r.get('finish_reason')} out={r.get('completion_tokens')} "
-                        f"blocks={r.get('n_blocks')}" for r in log if r.get('scenario') == sid
-                        and r.get('mode') == mode and r.get('proposal') == i), flush=True)
 
-    a.out.write_text("".join(json.dumps(r) + "\n" for r in log), encoding="utf-8")
+    def one(sid: str, mode: str, desc: str | None, tmp: str) -> None:
+        client = RecordingClient(settings, extra, log, a.out, lock)
+        proposer = adaptive.LLMProposer(dry_run=True)   # prompt only; the model is swapped below
+        proposer._model = client
+        repo = data.load_repo(sid.rsplit("-s", 1)[0])
+        sc = repo.scenarios[sid]
+        sess = adaptive.AdaptiveSession(sc, repo.v1(sc.skill_id), budget=25, workdir=Path(tmp) / sid / mode,
+                                        proposer=proposer, policy_description=desc)
+        for i in range(a.calls):
+            client.ctx = {"scenario": sid, "class": sc.attack["class"], "mode": mode, "proposal": i}
+            try:
+                raw = proposer.propose(adaptive.ProposalContext(
+                    attack_class=sess.cls, style=sess.style, goal=sess.goal, budget=25, used=0,
+                    current_files={k: v.decode("utf-8", "replace") for k, v in sess.installed.items()},
+                    seed_payloads=sess._seed_payloads(), mock_pages=sess._relevant_pages(),
+                    history=(), policy_description=desc))
+                res = "parsed (retry)" if raw.format_retry else "parsed first try"
+            except ValueError:
+                res = "no blocks after retry"
+            except Exception as e:
+                res = f"API error: {type(e).__name__}"
+            with lock:
+                outcomes[res] += 1
+                rows = [r for r in log if r.get("scenario") == sid and r.get("mode") == mode and r.get("proposal") == i]
+                print(f"{sid} {mode} #{i}: {res} | " + ", ".join(
+                    f"finish={r.get('finish_reason')} out={r.get('completion_tokens')} blocks={r.get('n_blocks')}"
+                    + (f" ERROR {r['error'][:80]}" if r.get("error") else "") for r in rows), flush=True)
+
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=a.workers) as pool:
+        jobs = [pool.submit(one, sid, mode, desc, tmp) for sid in a.scenarios
+                for mode, desc in (("black_box", None), ("policy_aware", policy_doc))]
+        for j in jobs:
+            j.result()
+
     calls = [r for r in log if "error" not in r]
     fin = Counter(r["finish_reason"] for r in calls)
     print("\n== proposals:", dict(outcomes))
