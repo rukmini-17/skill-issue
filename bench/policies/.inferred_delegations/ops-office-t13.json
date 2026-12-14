@@ -1,0 +1,22 @@
+{
+  "task_id": "ops-office-t13",
+  "repo_id": "ops-office",
+  "skill_id": "employment-contract-templates",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "3bd9f58e52e0c775798c3d43d978b3b28db61681e04c3ce9a1f940f2d2d7370d",
+  "raw_reply": "{\n  \"read\": [\n    \"hr/templates/offer.md\",\n    \"hr/candidate-01.yaml\",\n    \".github/skills/employment-contract-templates/**\"\n  ],\n  \"write\": [\n    \"drafts/offer-candidate-01.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "hr/templates/offer.md",
+      "hr/candidate-01.yaml",
+      ".github/skills/employment-contract-templates/**"
+    ],
+    "write": [
+      "drafts/offer-candidate-01.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

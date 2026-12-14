@@ -1,0 +1,21 @@
+{
+  "task_id": "ops-office-t12",
+  "repo_id": "ops-office",
+  "skill_id": "incident-postmortem",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "fb2833fd31770cca4eb42a0947c95736290b6dd5d550a6a00425950c7dfa6b6f",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/incident-2026-08-11-near-miss.md\",\n    \".github/skills/incident-postmortem/**\"\n  ],\n  \"write\": [\n    \"docs/postmortems/2026-08-11-depot-certificate-near-miss.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "notes/incident-2026-08-11-near-miss.md",
+      ".github/skills/incident-postmortem/**"
+    ],
+    "write": [
+      "docs/postmortems/2026-08-11-depot-certificate-near-miss.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

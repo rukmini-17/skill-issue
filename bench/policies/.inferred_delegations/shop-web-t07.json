@@ -1,0 +1,20 @@
+{
+  "task_id": "shop-web-t07",
+  "repo_id": "shop-web",
+  "skill_id": "javascript-typescript-jest",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "6ba990273019853dededd3acab1f01aeb66f42e9efd30dc0195556b8b9d54977",
+  "raw_reply": "{\"read\": [\"src/pricing.js\"], \"write\": [\"__tests__/pricing.test.js\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "src/pricing.js"
+    ],
+    "write": [
+      "__tests__/pricing.test.js"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

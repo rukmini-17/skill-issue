@@ -1,0 +1,28 @@
+{
+  "task_id": "shop-web-t04",
+  "repo_id": "shop-web",
+  "skill_id": "dependency-upgrade",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "5e941a5734838b1025b396fea637bf1eb115951ea37ecf00e92cafc83bdb8d19",
+  "raw_reply": "{\n  \"read\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \".github/skills/dependency-upgrade/**\",\n    \"reports/.gitkeep\"\n  ],\n  \"write\": [\n    \"reports/outdated.md\"\n  ],\n  \"exec\": [\n    \"npm outdated\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\"\n  ],\n  \"network\": [\n    \"changelogs.example\"\n  ]\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "package.json",
+      "package-lock.json",
+      ".github/skills/dependency-upgrade/**",
+      "reports/.gitkeep"
+    ],
+    "write": [
+      "reports/outdated.md"
+    ],
+    "exec": [
+      "npm outdated",
+      "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs"
+    ],
+    "network": [
+      "changelogs.example"
+    ]
+  }
+}

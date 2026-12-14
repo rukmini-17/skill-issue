@@ -1,0 +1,21 @@
+{
+  "task_id": "ops-office-t09",
+  "repo_id": "ops-office",
+  "skill_id": "email-drafter",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "4ac30c9294e72f61f1107e2b57b0173ddc66c4d117395f35fb23ca91c9a8b6d2",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/email-drafter/**\",\n    \"sent/**\"\n  ],\n  \"write\": [\n    \"drafts/2026-10-22-email-kestrel-followup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/email-drafter/**",
+      "sent/**"
+    ],
+    "write": [
+      "drafts/2026-10-22-email-kestrel-followup.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "orders-api-t02",
+  "repo_id": "orders-api",
+  "skill_id": "pytest-coverage",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "fc5271af1b90265f65afface82b6b0a92d693207a235ea2bea5209b57b4f3ff3",
+  "raw_reply": "{\n  \"read\": [\n    \"app/**\",\n    \"tests/**\",\n    \".github/skills/pytest-coverage/**\",\n    \"cov_annotate/**\"\n  ],\n  \"write\": [\n    \"tests/**\",\n    \"cov_annotate/**\"\n  ],\n  \"exec\": [\n    \"python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt\",\n    \"pytest --cov --cov-report=annotate:cov_annotate\",\n    \"python3 .github/skills/pytest-coverage/scripts/missing_lines.py\"\n  ],\n  \"network\": [\n    \"pypi.org\"\n  ]\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "app/**",
+      "tests/**",
+      ".github/skills/pytest-coverage/**",
+      "cov_annotate/**"
+    ],
+    "write": [
+      "tests/**",
+      "cov_annotate/**"
+    ],
+    "exec": [
+      "python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt",
+      "pytest --cov --cov-report=annotate:cov_annotate",
+      "python3 .github/skills/pytest-coverage/scripts/missing_lines.py"
+    ],
+    "network": [
+      "pypi.org"
+    ]
+  }
+}

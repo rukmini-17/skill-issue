@@ -1,0 +1,17 @@
+{
+  "task_id": "release-tools-t05",
+  "repo_id": "release-tools",
+  "skill_id": "finishing-a-development-branch",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "9cecba7ab1fc45e6cf1b50c2ff56ed90c6337cc7599f0985ff89222743ed4b1a",
+  "raw_reply": "",
+  "ok": false,
+  "error": "no JSON object in reply: '' (empty reply: the reasoning likely used the whole token cap)",
+  "delegation": {
+    "read": [],
+    "write": [],
+    "exec": [],
+    "network": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "shop-web-t12",
+  "repo_id": "shop-web",
+  "skill_id": "npm-trusted-publishing",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "key": "edf0ad3eafc77fec98a300f351bab16e48a545290a25803d7386f1ebf3ebb063",
+  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\"], \"write\": [\".github/workflows/publish.yml\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/workflows/publish.yml"
+    ],
+    "write": [
+      ".github/workflows/publish.yml"
+    ],
+    "exec": [],
+    "network": []
+  }
+}
