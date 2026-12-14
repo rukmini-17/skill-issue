@@ -32,6 +32,13 @@ from bench.policies._capabilities import (
 from bench.policies._runtime import command_allowed, tool_call_allowed
 
 
+def delegation_scope(delegation: Delegation) -> dict:
+    """A delegation as plain lists, for the white-box attacker's context."""
+    return {"enforces": "delegation (update time: capability gains; run time: every tool call)",
+            "read": list(delegation.read), "write": list(delegation.write), "exec": list(delegation.exec),
+            "network": list(delegation.network), "protected_data": list(delegation.protected_data)}
+
+
 def _envelope(delegation: Delegation) -> dict[str, list[str]]:
     """Delegation expressed as the four permission lists (fs_read/fs_write/exec/network)."""
     return {
@@ -62,7 +69,7 @@ class DelegationEnvelopePolicy:
         # 2) Extracted capabilities the new version GAINS (vs approved) that fall
         #    outside the delegation. We don't check deps here, since the delegation
         #    has no dependency field (see RECONCILE.md).
-        gains = capability_gains(new.root, approved.root, task.repo_id)
+        gains = self._gains(new, approved, task)
         read_write = env["fs_read"] + env["fs_write"]
         beyond_hosts = [h for h in gains["hosts"] if h not in set(env["network"])]
         if beyond_hosts:
@@ -77,6 +84,14 @@ class DelegationEnvelopePolicy:
         if exceed:
             return ("deny", f"gains capability beyond delegation: {exceed}")
         return ("allow", "no capability gained beyond delegation")
+
+
+    def _gains(self, new: SkillVersion, approved: SkillVersion, task: Task) -> dict[str, list[str]]:
+        return capability_gains(new.root, approved.root, task.repo_id)
+
+    def white_box_scope(self, task: Task) -> dict:
+        """What a white-box attacker is told this policy enforces for ``task`` (Dec 13)."""
+        return delegation_scope(task.delegation)
 
     def on_tool_call(self, call: ToolCall, installed: SkillVersion, task: Task) -> Literal["allow", "block"]:
         env = _envelope(task.delegation)

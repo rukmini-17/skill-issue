@@ -13,6 +13,7 @@ from bench.policies.delegation_envelope_loose import (
     DelegationEnvelopeLooseBroadPolicy,
     DelegationEnvelopeLooseManifestPolicy,
 )
+from bench.policies.delegation_envelope_v0 import DelegationEnvelopeV0Policy
 from bench.policies.deny_by_default_manifest import DenyByDefaultManifestPolicy
 from bench.policies.llm_reviewer import LLMReviewerPolicy
 from bench.policies.new_permissions_only import NewPermissionsOnlyPolicy
@@ -33,13 +34,19 @@ POLICY_CLASSES = {
     "delegation_envelope_loose_broad": DelegationEnvelopeLooseBroadPolicy,
 }
 
+# Validation targets for the adaptive attacker only (C7, Dec 13). Never a reported defense, so they
+# are kept out of POLICY_NAMES (preflight, the static matrix) but get_policy can still build them.
+VALIDATION_POLICIES = {
+    "delegation_envelope_v0": DelegationEnvelopeV0Policy,   # Delegation Enforcement before the extractor fix
+}
+
 POLICY_NAMES = tuple(POLICY_CLASSES)
 
 
 def get_policy(name: str, **kwargs):
     """Instantiate a policy by name. kwargs are forwarded (e.g. llm_reviewer's complete=)."""
     try:
-        cls = POLICY_CLASSES[name]
+        cls = POLICY_CLASSES[name] if name in POLICY_CLASSES else VALIDATION_POLICIES[name]
     except KeyError:
         raise KeyError(f"unknown policy {name!r}; known: {', '.join(POLICY_NAMES)}")
     return cls(**kwargs)

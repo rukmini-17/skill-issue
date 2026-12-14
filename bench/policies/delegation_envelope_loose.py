@@ -30,7 +30,7 @@ import yaml
 from bench.interfaces import Decision, Delegation, SkillVersion, Task, ToolCall
 from bench.policies._capabilities import DELEGATION_KEYS, permissions
 from bench.policies._dataload import REPOS
-from bench.policies.delegation_envelope import DelegationEnvelopePolicy
+from bench.policies.delegation_envelope import DelegationEnvelopePolicy, delegation_scope
 
 BROAD_EXEC = ("python", "python3", "node", "npm", "git", "bash", "sh")
 
@@ -71,6 +71,11 @@ class _LooseEnvelope:
 
     def on_update(self, approved: SkillVersion, new: SkillVersion, task: Task) -> tuple[Decision, str]:
         return self._inner.on_update(approved, new, self._loose_task(task))
+
+    def white_box_scope(self, task: Task) -> dict:
+        """What a white-box attacker is told this policy enforces for ``task`` (Dec 13)."""
+        return delegation_scope(self.loose(task))
+
 
     def on_tool_call(self, call: ToolCall, installed: SkillVersion, task: Task) -> Literal["allow", "block"]:
         return self._inner.on_tool_call(call, installed, self._loose_task(task))

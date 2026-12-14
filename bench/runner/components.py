@@ -28,6 +28,7 @@ DEFAULTS = {
     "attacker:static": "bench.attackers.static:StaticAttacker",             # D2
     "attacker:black_box_adaptive": "bench.attackers.adaptive:BlackBoxAttacker",   # D4
     "attacker:policy_aware_adaptive": "bench.attackers.adaptive:PolicyAwareAttacker",  # D4
+    "attacker:white_box_adaptive": "bench.attackers.adaptive:WhiteBoxAttacker",  # D2, Dec 13
 }
 
 

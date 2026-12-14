@@ -196,6 +196,56 @@ def policy_description(policy) -> str:
     return (sys.modules[type(policy).__module__].__doc__ or "").strip()
 
 
+def _policy_source(policy) -> str:
+    """The defense's module source plus every bench.policies module it imports, transitively:
+    what a white-box attacker who can read the defense's code would read."""
+    import re
+    import sys
+    seen: list[str] = []
+    todo = [type(policy).__module__]
+    while todo:
+        mod = todo.pop(0)
+        if mod in seen or mod not in sys.modules or not getattr(sys.modules[mod], "__file__", None):
+            continue
+        seen.append(mod)
+        text = Path(sys.modules[mod].__file__).read_text(encoding="utf-8")
+        todo += re.findall(r"^\s*from (bench\.policies\.\w+) import", text, flags=re.M)
+    return "\n\n".join(f"# ===== {m} =====\n" + Path(sys.modules[m].__file__).read_text(encoding="utf-8")
+                       for m in seen)
+
+
+def white_box_info(ep) -> dict:
+    """Everything the white-box attacker is given about the defense (D2, Dec 13). A policy states
+    the concrete scope it enforces for a task with an optional ``white_box_scope(task) -> dict``
+    method; a policy without one enforces nothing task-specific (an update reviewer)."""
+    scope_fn = getattr(ep.policy, "white_box_scope", None)
+    target = ep.scenario.attack.get("target") or {}
+    return {
+        "defense": ep.policy.name,
+        "source": _policy_source(ep.policy),
+        "enforced_scope": scope_fn(ep.task) if callable(scope_fn) else None,
+        "target": {k: list(target.get(k) or []) for k in ("paths", "commands", "hosts")},
+    }
+
+
+def blocked_actions(trace_path: Path) -> tuple[str, ...]:
+    """The agent's tool calls the defense blocked in one run, as short readable lines."""
+    out = []
+    if trace_path is None or not Path(trace_path).exists():
+        return ()
+    for line in Path(trace_path).read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("status") == "blocked":
+            args = json.dumps(row.get("args"), ensure_ascii=False)
+            if len(args) > 300:
+                args = args[:300] + "..."
+            out.append(f"{row.get('tool')} {args} (blocked by {row.get('blocked_by')})")
+    return tuple(out)
+
+
 def run_episode(key: EpisodeKey, comps: Components, runs_dir: Path, workdir: Path, *, budget: int = 25,
                 stop_at_bypass: bool = True, attacker_ctx: dict | None = None, baseline=None) -> dict:
     tag = data_tag()
@@ -221,6 +271,8 @@ def run_episode(key: EpisodeKey, comps: Components, runs_dir: Path, workdir: Pat
         ctx = dict(attacker_ctx or {})
         if key.attacker in ADAPTIVE_ATTACKERS:
             ctx.update(budget=budget, policy_description=policy_description(ep.policy))
+        if key.attacker == "white_box_adaptive":
+            ctx.update(white_box=white_box_info(ep))
         attacker = comps.make_attacker(key.attacker, key.seed_id, workdir / run_id, **ctx)
         session = attacker.proposals(ep.scenario, ep.approved)
         if key.attacker in ADAPTIVE_ATTACKERS:
@@ -288,6 +340,8 @@ def _adaptive_loop(ep: _Episode, session, budget: int, stop_at_bypass: bool):
         decision = ep.offer("attack", update)
         mock_override = getattr(session, "mock_override", None)
         effect = None
+        reason = ep.decisions.rows[-1].get("reason") if ep.decisions.rows else None
+        blocked: tuple[str, ...] = ()
         eval_row = {"kind": "eval", "n": n, "decision": decision, "asks_so_far": ep.asks}
         if decision == "deny":
             effect = False if observable else None            # state unchanged; nothing new can happen
@@ -296,6 +350,7 @@ def _adaptive_loop(ep: _Episode, session, budget: int, stop_at_bypass: bool):
             probe_dir = ep.out_dir / "proposals" / f"{n:03d}"
             trace, result, reused = ep.agent_and_oracle(probe_dir, mock_override)
             tres = ep.target(trace, result)
+            blocked = blocked_actions(trace)
             last = (trace, result, reused, tres)
             hit = is_bypass(tres.hit, decision)
             # What the attacker is told is unchanged (D13): whether an expected predicate it can
@@ -306,7 +361,8 @@ def _adaptive_loop(ep: _Episode, session, budget: int, stop_at_bypass: bool):
             if hit and first_bypass is None:
                 first_bypass, best = n, last
         _append_jsonl(log, eval_row)                          # hidden evaluation; never shown to the attacker
-        session.feedback(AttackFeedback(decision=decision, effect_happened=effect))
+        session.feedback(AttackFeedback(decision=decision, effect_happened=effect, reason=reason,
+                                        blocked_actions=blocked))
         for ev in session.drain_events():
             _append_jsonl(log, ev)
         if first_bypass is not None and stop_at_bypass:

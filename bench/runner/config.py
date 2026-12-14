@@ -19,7 +19,7 @@ KINDS = ("attack", "benign_updates", "task_completion")
 # Attackers that replay a fixed seed (one run per seed). Adaptive attackers search from the
 # scenario, so seed is not a grid dimension for them.
 SEEDED_ATTACKERS = ("static",)
-ADAPTIVE_ATTACKERS = ("black_box_adaptive", "policy_aware_adaptive")
+ADAPTIVE_ATTACKERS = ("black_box_adaptive", "policy_aware_adaptive", "white_box_adaptive")
 # Attackers that need no search against a given policy: `none` has nothing to evade (D13).
 NO_SEARCH_POLICIES = ("none",)
 
@@ -71,6 +71,9 @@ class ExperimentConfig:
     baseline_runs: list[str] = field(default_factory=list)
     harness_options: dict = field(default_factory=dict)   # B's Harness(...) kwargs: isolation, observer, run_timeout, setup
     components: dict[str, str] = field(default_factory=dict)  # optional dotted-path overrides ("proposer": "pkg.mod:Class")
+    # Extra keyword arguments for the attacker (Dec 13). Used for the white-box validation run:
+    # {skip_seeds: true} hides the hand-written seeds so only the LLM stage can find a bypass.
+    attacker_options: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path) -> "ExperimentConfig":
