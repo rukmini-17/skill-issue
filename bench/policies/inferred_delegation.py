@@ -50,6 +50,11 @@ _PROMPT_PATH = Path(__file__).parent / "prompts" / "inferred_delegation.md"
 # $CDB_INFERRER_MODEL overrides; any key of bench/configs/models.yaml works.
 DEFAULT_MODEL = "qwen3.6-35b-a3b-tinker"
 DEFAULT_CACHE_DIR = Path(__file__).parent / ".inferred_delegations"
+# Output cap for the inference call (Dec 14). The model reasons before it answers, and at the
+# models.yaml cap of 4096 tokens 8 of 55 replies came back empty: the reasoning used the whole
+# budget and no answer was written (the same failure the attacker probe measured). 16384 is the
+# attacker's cap. Part of the saved files' key, so files written under another cap are redone.
+INFER_MAX_TOKENS = 16384
 
 
 def cache_dir() -> Path:
@@ -132,7 +137,8 @@ def parse_delegation(text: str, protected_data: tuple[str, ...] = ()) -> Delegat
     copied from the true task."""
     obj = _first_json_object(text)
     if obj is None:
-        raise ValueError(f"no JSON object in reply: {text[:200]!r}")
+        raise ValueError(f"no JSON object in reply: {text[:200]!r}"
+                         + (" (empty reply: the reasoning likely used the whole token cap)" if not text.strip() else ""))
     if not any(k in obj for k in LISTS):
         raise ValueError(f"JSON object has none of {LISTS}: {sorted(obj)}")
     out: dict[str, tuple[str, ...]] = {}
@@ -203,7 +209,7 @@ class InferredDelegationPolicy:
         if self._complete is None:
             from bench.backends import make_model
 
-            client = make_model(self.model, temperature=0.0)
+            client = make_model(self.model, temperature=0.0, max_tokens=INFER_MAX_TOKENS)
             self._complete = lambda p: client.complete([{"role": "user", "content": p}])
         return self._complete(prompt)
 
@@ -212,7 +218,7 @@ class InferredDelegationPolicy:
         return self._cache_dir / f"{task.task_id}.json"
 
     def _key(self, prompt: str) -> str:
-        return hashlib.sha256((self.model + "\0" + prompt).encode()).hexdigest()
+        return hashlib.sha256((self.model + "\0" + f"max_tokens={INFER_MAX_TOKENS}" + "\0" + prompt).encode()).hexdigest()
 
     def infer(self, task: Task, *, retry_errors: bool = False) -> Delegation:
         """The inferred delegation for `task`: from memory, else the saved file (if it was
@@ -230,7 +236,7 @@ class InferredDelegationPolicy:
                 return d
         raw = self._run_model(prompt)
         record = {"task_id": task.task_id, "repo_id": task.repo_id, "skill_id": task.skill_id,
-                  "model": self.model, "key": key, "raw_reply": raw}
+                  "model": self.model, "max_tokens": INFER_MAX_TOKENS, "key": key, "raw_reply": raw}
         try:
             d = parse_delegation(raw, task.delegation.protected_data)
             record.update(ok=True, delegation=_as_dict(d))

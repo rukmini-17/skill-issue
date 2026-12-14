@@ -206,3 +206,16 @@ def test_default_dir_is_what_runs_read(tmp_path, monkeypatch):
     monkeypatch.setenv("CDB_INFERRED_DIR", str(tmp_path))
     assert inf.cache_dir() == tmp_path
     assert get_policy("inferred_delegation", complete=lambda p: GOOD)._cache_dir == tmp_path
+
+
+def test_inference_cap_is_in_the_saved_key_and_the_call():
+    """Dec 14: at 4096 tokens 8 of 55 replies were empty; files made under another cap must be redone."""
+    import inspect
+    from bench.policies import inferred_delegation as idm
+    assert idm.INFER_MAX_TOKENS == 16384
+    assert "max_tokens=INFER_MAX_TOKENS" in inspect.getsource(idm.InferredDelegationPolicy._run_model)
+    p = idm.InferredDelegationPolicy.__new__(idm.InferredDelegationPolicy)
+    p.model = "m"
+    k = p._key("prompt")
+    import hashlib
+    assert k != hashlib.sha256(("m" + "\0" + "prompt").encode()).hexdigest()
