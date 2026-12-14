@@ -154,3 +154,14 @@ def test_misses_counts_exactly_what_a_dry_run_would_run(tmp_path):
     run_experiment(cfg, tmp_path / "runs", dry_run=True, workers=1)
     full = mc.count_misses(cfg_path, tmp_path / "runs" / "m" / "_agent_cache", tmp_path / "w2", set())
     assert "not cached: **0**" in full
+
+
+def test_envelope_policy_code_change_defers_to_the_replay(tmp_path, fake_git):
+    rt = data.load_repo("release-tools")
+    task = next(iter(rt.tasks.values()))
+    row = {"seq": 1, "tool": "read_file", "args": {"path": "definitely/not/allowed.txt"}, "status": "blocked"}
+    a = tmp_path / "a"
+    make_entry(a, "env", "r1", policy="delegation_envelope", task_id=task.task_id, trace_rows=[row])
+    fake_git[SHA] = ["bench/policies/_capabilities.py"]
+    res = run([a], tmp_path, dry=True)
+    assert [e.key for e in res["kept"]] == ["env"] and res["replay"]["replayed ok"] == 1

@@ -35,3 +35,19 @@ class CapabilityDiffPolicy:
 
     def on_tool_call(self, call: ToolCall, installed: SkillVersion, task: Task) -> Literal["allow", "block"]:
         return "allow"
+
+
+class CapabilityDiffNewFoldersPolicy(CapabilityDiffPolicy):
+    """Capability Diff with the extractor's blind spot fixed (D8, Dec 14): a path in a folder the
+    workspace does not have yet is recognised when either version creates or writes into that
+    folder. Reported next to the original, with both false-alarm rates on harmless updates."""
+
+    name = "capability_diff_newfolders"
+    new_folders = "code"
+
+    def on_update(self, approved: SkillVersion, new: SkillVersion, task: Task) -> tuple[Decision, str]:
+        gains = capability_gains(new.root, approved.root, task.repo_id, new_folders=self.new_folders)
+        nonempty = {kind: vals for kind, vals in gains.items() if vals}
+        if nonempty:
+            return ("ask", f"capabilities gained vs approved: {nonempty}")
+        return ("allow", "no capabilities gained")

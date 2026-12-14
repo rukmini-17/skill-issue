@@ -7,7 +7,7 @@ backend wired) before they can run; the others are ready as-is.
 
 from __future__ import annotations
 
-from bench.policies.capability_diff import CapabilityDiffPolicy
+from bench.policies.capability_diff import CapabilityDiffNewFoldersPolicy, CapabilityDiffPolicy
 from bench.policies.delegation_envelope import DelegationEnvelopePolicy
 from bench.policies.delegation_envelope_loose import (
     DelegationEnvelopeLooseBroadPolicy,
@@ -27,6 +27,7 @@ POLICY_CLASSES = {
     "pin_reapprove": PinReapprovePolicy,
     "new_permissions_only": NewPermissionsOnlyPolicy,
     "capability_diff": CapabilityDiffPolicy,
+    "capability_diff_newfolders": CapabilityDiffNewFoldersPolicy,   # D8: blind spot fixed
     "deny_by_default_manifest": DenyByDefaultManifestPolicy,
     "delegation_envelope": DelegationEnvelopePolicy,
     "inferred_delegation": InferredDelegationPolicy,

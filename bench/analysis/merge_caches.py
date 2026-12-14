@@ -26,7 +26,8 @@ run (for example a log line). Acceptances live in bench/analysis/cache_gate_revi
 per (path, from commit, to commit, sha256 of the diff) with the reason. A new diff needs a new review.
 
 The replay. Entries made under Delegation Enforcement (any variant) are checked call by call: the
-frozen policy must block exactly the tool calls the trace shows as blocked. That policy needs only the
+frozen policy must block exactly the tool calls the trace shows as blocked. For these entries a
+change to the policy's own code does not drop them: the replay decides. That policy needs only the
 task's delegation, so the replay is exact. Other run-time defenses (Manifest Enforcement) depend on the
 installed version, which was not saved, so they rely on the gate alone.
 
@@ -211,8 +212,14 @@ def apply_gate(entries: list[Entry], repo: Path, frozen: str, reviewed: list[dic
                 if e.dropped:
                     continue
                 if (scope == "global" or (scope == "repo" and e.repo_id == detail)
-                        or (scope == "task" and e.task_id == detail) or (e.policy in hit_policies)):
+                        or (scope == "task" and e.task_id == detail)):
                     e.dropped = f"{path} changed since {sha[:10]} and is not reviewed"
+                elif e.policy in hit_policies:
+                    if e.policy.startswith(ENVELOPE_PREFIX):
+                        # Its run-time decisions are replayed exactly below; a mismatch drops it there.
+                        e.notes.append(f"{path} changed; kept only if the replay matches")
+                    else:
+                        e.dropped = f"{path} changed since {sha[:10]} and is not reviewed"
     return rows
 
 
