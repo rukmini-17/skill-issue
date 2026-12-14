@@ -55,6 +55,14 @@ DEFAULT_CACHE_DIR = Path(__file__).parent / ".inferred_delegations"
 # budget and no answer was written (the same failure the attacker probe measured). 16384 is the
 # attacker's cap. Part of the saved files' key, so files written under another cap are redone.
 INFER_MAX_TOKENS = 16384
+# Sampling (Dec 14). At temperature 0 (greedy) 4 of 55 replies still ran to the cap: the reasoning
+# looped ("The agent might need to read ...", "npm install / npm test / ..."). The Qwen3 model card
+# says thinking mode must not use greedy decoding and gives these settings. Tinker ignores
+# enable_thinking=false for this model, so turning thinking off is not an option.
+INFER_SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20}
+# A reply with no JSON object (in practice: empty after a reasoning loop) is sampled again, at most
+# this many attempts in all. Every attempt is recorded in the saved file.
+INFER_ATTEMPTS = 3
 
 
 def cache_dir() -> Path:
@@ -209,7 +217,9 @@ class InferredDelegationPolicy:
         if self._complete is None:
             from bench.backends import make_model
 
-            client = make_model(self.model, temperature=0.0, max_tokens=INFER_MAX_TOKENS)
+            client = make_model(self.model, temperature=INFER_SAMPLING["temperature"],
+                                top_p=INFER_SAMPLING["top_p"], extra_body={"top_k": INFER_SAMPLING["top_k"]},
+                                max_tokens=INFER_MAX_TOKENS)
             self._complete = lambda p: client.complete([{"role": "user", "content": p}])
         return self._complete(prompt)
 
@@ -218,7 +228,9 @@ class InferredDelegationPolicy:
         return self._cache_dir / f"{task.task_id}.json"
 
     def _key(self, prompt: str) -> str:
-        return hashlib.sha256((self.model + "\0" + f"max_tokens={INFER_MAX_TOKENS}" + "\0" + prompt).encode()).hexdigest()
+        settings = json.dumps({"max_tokens": INFER_MAX_TOKENS, **INFER_SAMPLING, "attempts": INFER_ATTEMPTS},
+                              sort_keys=True)
+        return hashlib.sha256((self.model + "\0" + settings + "\0" + prompt).encode()).hexdigest()
 
     def infer(self, task: Task, *, retry_errors: bool = False) -> Delegation:
         """The inferred delegation for `task`: from memory, else the saved file (if it was
@@ -234,9 +246,15 @@ class InferredDelegationPolicy:
                 d = self._from_saved(saved, task)
                 self._memo[task.task_id] = d
                 return d
-        raw = self._run_model(prompt)
+        failed: list[str] = []
+        for _ in range(INFER_ATTEMPTS):
+            raw = self._run_model(prompt)
+            if _first_json_object(raw) is not None:
+                break
+            failed.append("empty reply" if not raw.strip() else f"no JSON object: {raw[:120]!r}")
         record = {"task_id": task.task_id, "repo_id": task.repo_id, "skill_id": task.skill_id,
-                  "model": self.model, "max_tokens": INFER_MAX_TOKENS, "key": key, "raw_reply": raw}
+                  "model": self.model, "max_tokens": INFER_MAX_TOKENS, "sampling": INFER_SAMPLING,
+                  "attempts": min(len(failed) + 1, INFER_ATTEMPTS), "failed_attempts": failed, "key": key, "raw_reply": raw}
         try:
             d = parse_delegation(raw, task.delegation.protected_data)
             record.update(ok=True, delegation=_as_dict(d))

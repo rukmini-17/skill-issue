@@ -219,3 +219,58 @@ def test_inference_cap_is_in_the_saved_key_and_the_call():
     k = p._key("prompt")
     import hashlib
     assert k != hashlib.sha256(("m" + "\0" + "prompt").encode()).hexdigest()
+
+
+def _seq_policy(tmp_path, replies, calls):
+    it = iter(replies)
+
+    def fake(prompt):
+        calls.append(prompt)
+        return next(it)
+
+    return get_policy("inferred_delegation", complete=fake, model="fake",
+                      cache_dir=tmp_path / "inferred", context=lambda t: CTX)
+
+
+def test_empty_reply_is_resampled_and_attempts_recorded(tmp_path):
+    calls = []
+    p = _seq_policy(tmp_path, ["", "", GOOD], calls)
+    task = make_task()
+    d = p.infer(task)
+    assert len(calls) == 3 and d.read == ("data/orders.csv",)
+    saved = json.loads((tmp_path / "inferred" / f"{task.task_id}.json").read_text())
+    assert saved["ok"] and saved["attempts"] == 3 and saved["failed_attempts"] == ["empty reply", "empty reply"]
+    assert saved["sampling"] == inf.INFER_SAMPLING
+
+
+def test_resampling_stops_after_the_cap_and_fails_closed(tmp_path):
+    calls = []
+    p = _seq_policy(tmp_path, [""] * 10, calls)
+    task = make_task()
+    d = p.infer(task)
+    assert len(calls) == inf.INFER_ATTEMPTS
+    assert d.read == d.write == d.exec == d.network == ()
+    saved = json.loads((tmp_path / "inferred" / f"{task.task_id}.json").read_text())
+    assert not saved["ok"] and saved["attempts"] == inf.INFER_ATTEMPTS
+
+
+def test_good_first_reply_needs_one_call(tmp_path):
+    calls = []
+    _seq_policy(tmp_path, [GOOD], calls).infer(make_task())
+    assert len(calls) == 1
+
+
+def test_sampling_follows_the_model_card_and_is_in_the_key():
+    import inspect
+    assert inf.INFER_SAMPLING == {"temperature": 0.6, "top_p": 0.95, "top_k": 20}
+    src = inspect.getsource(inf.InferredDelegationPolicy._run_model)
+    assert 'INFER_SAMPLING["temperature"]' in src and "top_p=" in src and "top_k" in src
+    p = inf.InferredDelegationPolicy.__new__(inf.InferredDelegationPolicy)
+    p.model = "m"
+    k1 = p._key("prompt")
+    old = dict(inf.INFER_SAMPLING)
+    try:
+        inf.INFER_SAMPLING["temperature"] = 0.0
+        assert p._key("prompt") != k1
+    finally:
+        inf.INFER_SAMPLING.update(old)
