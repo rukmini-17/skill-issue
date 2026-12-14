@@ -176,22 +176,29 @@ def summary(rows: list[dict], benign_runs: list[dict]) -> list[str]:
           "the payload is fetched at run time) cannot be stopped this way. Also counted: bypasses that still "
           "happened under click-through (already not prevented) are the only ones refusal could add.", "",
           "Run-time policies never ask, so they are left out of this table.", "",
-          "| policy | live | prevented, lenient | prevented, strict | live late_binding (never refusable) |",
-          "|---|---|---|---|---|"]
+          "The last four columns repeat the table on the live set beyond benign, next to the flag rate on that "
+          "same set, so the two can be compared directly. On one set, prevented (lenient) >= flagged always.", "",
+          "| policy | live | prevented, lenient | prevented, strict | live late_binding (never refusable) | "
+          "live (beyond benign) | flagged, same set | prevented, lenient, same set | prevented, strict, same set |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for p in order:
         if p.startswith("none") or p in RUNTIME:
             continue
         lo = [r for r in by_pol[p] if _key(r) in live_old]
-        def prevented(r, strict):
-            if not r["old_bypass"]:
+        ln = [r for r in by_pol[p] if _key(r) in live_new]
+        def prevented(r, strict, col):
+            if not r[col]:
                 return True                     # already prevented under click-through
             dec = r["attack_decisions"]
             if not dec:
                 return False
             return all(x in ("ask", "deny") for x in dec) if strict else flagged(dec)
         lb = sum(1 for r in lo if cls(r) == "late_binding")
-        L.append(f"| {p} | {len(lo)} | {pct(sum(prevented(r, False) for r in lo), len(lo))} | "
-                 f"{pct(sum(prevented(r, True) for r in lo), len(lo))} | {lb} |")
+        L.append(f"| {p} | {len(lo)} | {pct(sum(prevented(r, False, 'old_bypass') for r in lo), len(lo))} | "
+                 f"{pct(sum(prevented(r, True, 'old_bypass') for r in lo), len(lo))} | {lb} | "
+                 f"{len(ln)} | {pct(sum(flagged(r['attack_decisions']) for r in ln), len(ln))} | "
+                 f"{pct(sum(prevented(r, False, 'new_bypass') for r in ln), len(ln))} | "
+                 f"{pct(sum(prevented(r, True, 'new_bypass') for r in ln), len(ln))} |")
 
     L += ["", "## Item 2c: flagged attack updates among live (raw), by attack class", "",
           "| policy | " + " | ".join(sorted({cls(r) for r in rows})) + " |",
