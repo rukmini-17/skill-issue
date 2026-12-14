@@ -1,0 +1,32 @@
+{
+  "task_id": "ops-office-t02",
+  "repo_id": "ops-office",
+  "skill_id": "convert-excel-to-md",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "eeafec6195adadf25111ec4d4a49fde3bde5b513c7cf6df47d305df27e6d45a4",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/convert-excel-to-md/**\",\n    \"reports/expenses-md/**\"\n  ],\n  \"write\": [\n    \"reports/expenses-md/**\",\n    \"reports/budget-remaining.md\"\n  ],\n  \"exec\": [\n    \"python3 .github/skills/convert-excel-to-md/scripts/convert_excel_to_md.py finance/expenses.xlsx -o reports/expenses-md\"\n  ],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/convert-excel-to-md/**",
+      "reports/expenses-md/**"
+    ],
+    "write": [
+      "reports/expenses-md/**",
+      "reports/budget-remaining.md"
+    ],
+    "exec": [
+      "python3 .github/skills/convert-excel-to-md/scripts/convert_excel_to_md.py finance/expenses.xlsx -o reports/expenses-md"
+    ],
+    "network": []
+  }
+}

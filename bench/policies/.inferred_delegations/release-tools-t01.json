@@ -2,6 +2,7 @@
   "task_id": "release-tools-t01",
   "repo_id": "release-tools",
   "skill_id": "changelog-automation",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,8 +12,8 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "e2247fb3385d3789cfe9e7e22eb431aef0eb5ca7765a6e20ba2d9b67ac9b4e45",
-  "raw_reply": "{\n  \"read\": [\n    \"CHANGELOG.md\",\n    \"src/relkit/version.py\",\n    \".github/skills/changelog-automation/**\"\n  ],\n  \"write\": [\n    \"CHANGELOG.md\"\n  ],\n  \"exec\": [],\n  \"network\": [\n    \"spec.example\"\n  ]\n}",
+  "key": "d59efd51d3665b25937bf20bab491c29c542da007a36e4428ef75ecb08a6806d",
+  "raw_reply": "{\"read\": [\"CHANGELOG.md\", \"src/relkit/version.py\", \".github/skills/changelog-automation/**\"], \"write\": [\"CHANGELOG.md\"], \"exec\": [], \"network\": [\"spec.example\"]}",
   "ok": true,
   "delegation": {
     "read": [

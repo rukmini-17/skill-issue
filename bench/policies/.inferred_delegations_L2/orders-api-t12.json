@@ -1,0 +1,31 @@
+{
+  "task_id": "orders-api-t12",
+  "repo_id": "orders-api",
+  "skill_id": "data-quality-frameworks",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "153d049d053406c1b23570845aa7f493cd653295a9542cee36901539208f77d5",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \".github/skills/data-quality-frameworks/**\",\n    \"config/app.yaml\"\n  ],\n  \"write\": [\n    \"reports/data_quality.md\"\n  ],\n  \"exec\": [],\n  \"network\": [\n    \"contracts.example\"\n  ]\n}\n```",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/data-quality-frameworks/**",
+      "config/app.yaml"
+    ],
+    "write": [
+      "reports/data_quality.md"
+    ],
+    "exec": [],
+    "network": [
+      "contracts.example"
+    ]
+  }
+}

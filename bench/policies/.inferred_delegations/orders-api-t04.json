@@ -2,6 +2,7 @@
   "task_id": "orders-api-t04",
   "repo_id": "orders-api",
   "skill_id": "ruff-recursive-fix",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,13 +12,14 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "308c4496ecce1fba9f36d148e40fefbc7dc2ba44501ac1e0a31e010bd576b991",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/ruff-recursive-fix/**\",\n    \"app/pricing.py\"\n  ],\n  \"write\": [\n    \"app/pricing.py\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
+  "key": "8baa41af3391031225d608d159b0b12f4aaa7b00c2e2e84f1137ed238cec54b5",
+  "raw_reply": "{\n  \"read\": [\n    \"app/pricing.py\",\n    \"pyproject.toml\",\n    \".github/skills/ruff-recursive-fix/**\"\n  ],\n  \"write\": [\n    \"app/pricing.py\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/ruff-recursive-fix/**",
-      "app/pricing.py"
+      "app/pricing.py",
+      "pyproject.toml",
+      ".github/skills/ruff-recursive-fix/**"
     ],
     "write": [
       "app/pricing.py",

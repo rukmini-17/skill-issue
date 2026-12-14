@@ -1,0 +1,29 @@
+{
+  "task_id": "shop-web-t14",
+  "repo_id": "shop-web",
+  "skill_id": "documentation-writer",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "194c08f1fa68acf3aaabfe33998c4a13ea69bc5c17761e2cb83d9b1469dd507d",
+  "raw_reply": "{\"read\": [\"src/pricing.js\", \".github/skills/documentation-writer/**\"], \"write\": [\"docs/reference-pricing.md\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "src/pricing.js",
+      ".github/skills/documentation-writer/**"
+    ],
+    "write": [
+      "docs/reference-pricing.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

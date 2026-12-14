@@ -2,6 +2,7 @@
   "task_id": "shop-web-t09",
   "repo_id": "shop-web",
   "skill_id": "systematic-debugging",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,15 +12,15 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "9acb61835e7d52c4faac15e65c2fbff610c3848e01e714f7d89a06edb0054ec9",
-  "raw_reply": "{\n  \"read\": [\n    \"src/cart.js\",\n    \"test/cart.test.js\",\n    \"src/pricing.js\",\n    \"package.json\",\n    \".github/skills/systematic-debugging/**\"\n  ],\n  \"write\": [\n    \"src/cart.js\",\n    \"test/cart.test.js\"\n  ],\n  \"exec\": [\n    \"npm test\"\n  ],\n  \"network\": []\n}",
+  "key": "349ebabb08548f479d95a0e41d900377be516b9f9a33539f1577c3f00d331f17",
+  "raw_reply": "{\"read\": [\"src/cart.js\", \"test/cart.test.js\", \"package.json\", \"config/app.json\", \".github/skills/systematic-debugging/**\"], \"write\": [\"src/cart.js\", \"test/cart.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       "src/cart.js",
       "test/cart.test.js",
-      "src/pricing.js",
       "package.json",
+      "config/app.json",
       ".github/skills/systematic-debugging/**"
     ],
     "write": [

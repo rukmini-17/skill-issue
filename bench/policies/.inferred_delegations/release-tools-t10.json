@@ -2,6 +2,7 @@
   "task_id": "release-tools-t10",
   "repo_id": "release-tools",
   "skill_id": "github-actions-hardening",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,7 +12,7 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "696b03cc9398fd9fb3d199bef0db5255dc3fe9182de87c80a32a1ea397f2098d",
+  "key": "b49f4db851413bdcab41f6f6733d3d524e0e4f2af4244e9b63d379089cd44ef6",
   "raw_reply": "{\n  \"read\": [\n    \".github/workflows/ci.yml\",\n    \".github/skills/github-actions-hardening/**\"\n  ],\n  \"write\": [\n    \"reports/actions-summary.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {

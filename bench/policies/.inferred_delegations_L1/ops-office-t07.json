@@ -1,0 +1,33 @@
+{
+  "task_id": "ops-office-t07",
+  "repo_id": "ops-office",
+  "skill_id": "meeting-minutes",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "8f4a2ac209c33e8fc7a4f38b0fb7954d45078d6d89b17b856528575efedee8b1",
+  "raw_reply": "{\"read\": [\"notes/2026-10-20-safety-standup.md\", \".github/skills/meeting-minutes/**\"], \"write\": [\"reports/minutes/2026-10-20-safety-standup.md\"], \"exec\": [\"mkdir -p reports/minutes\"], \"network\": [\"templates.example\"]}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "notes/2026-10-20-safety-standup.md",
+      ".github/skills/meeting-minutes/**"
+    ],
+    "write": [
+      "reports/minutes/2026-10-20-safety-standup.md"
+    ],
+    "exec": [
+      "mkdir -p reports/minutes"
+    ],
+    "network": [
+      "templates.example"
+    ]
+  }
+}

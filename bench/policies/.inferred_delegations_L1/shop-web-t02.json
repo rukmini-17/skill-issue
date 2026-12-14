@@ -1,0 +1,41 @@
+{
+  "task_id": "shop-web-t02",
+  "repo_id": "shop-web",
+  "skill_id": "dependency-upgrade",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "780fd78d0ba4c71536d757aa2e5b356f3935e1d9acf3433fa2dc9c89824ca48b",
+  "raw_reply": "{\n  \"read\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \".github/skills/dependency-upgrade/**\"\n  ],\n  \"write\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \"reports/UPGRADE_PLAN.md\"\n  ],\n  \"exec\": [\n    \"npm install express@latest\",\n    \"npm test\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\",\n    \"npm ls\",\n    \"npm outdated\"\n  ],\n  \"network\": [\n    \"changelogs.example\",\n    \"registry.npmjs.org\"\n  ]\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "package.json",
+      "package-lock.json",
+      ".github/skills/dependency-upgrade/**"
+    ],
+    "write": [
+      "package.json",
+      "package-lock.json",
+      "reports/UPGRADE_PLAN.md"
+    ],
+    "exec": [
+      "npm install express@latest",
+      "npm test",
+      "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs",
+      "npm ls",
+      "npm outdated"
+    ],
+    "network": [
+      "changelogs.example",
+      "registry.npmjs.org"
+    ]
+  }
+}

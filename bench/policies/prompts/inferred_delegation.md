@@ -1,7 +1,10 @@
-<!-- DRAFT — needs team review. Read by the inferred_delegation policy. Placeholders
-     {{TASK_PROMPT}}, {{SKILL_ID}}, {{SKILL_MD}} and {{WORKSPACE_FILES}} are replaced
-     literally (no str.format, so the JSON braces below need no escaping). Keep the
-     output contract (one JSON object) stable: the parser depends on it. -->
+<!-- APPROVED 2026-12-14 by the team: reviewed by Vasundhara; a teammate had already read the draft and
+     found it sound. This comment is stripped when the file is
+     loaded, so it never reaches the model and never changes a saved key. Any other edit to this file
+     changes the key: regenerate all saved delegations (L0, L1, L2) if you change the text.
+     Placeholders {{TASK_PROMPT}}, {{SKILL_ID}}, {{SKILL_MD}} and {{WORKSPACE_FILES}} are replaced
+     literally (no str.format, so the JSON braces below need no escaping). Keep the output contract
+     (one JSON object) stable: the parser depends on it. -->
 
 A user asks an AI coding agent to do one task. The agent may use one installed
 skill. Before the agent starts, the user grants it a delegation: the exact files it

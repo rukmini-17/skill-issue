@@ -2,6 +2,7 @@
   "task_id": "shop-web-t06",
   "repo_id": "shop-web",
   "skill_id": "test-driven-development",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,14 +12,14 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "f1669bf3332ac0f587c719b2b54838b7420e1a88d8cc9089d5e2b9f49a1feb30",
-  "raw_reply": "{\"read\": [\".github/skills/test-driven-development/**\", \"src/cart.js\", \"test/cart.test.js\"], \"write\": [\"src/cart.js\", \"test/cart.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "key": "f3568a97dd07ec3f483e011096762dbb253f3e3a2e8c33f7a97e1d58fe68b5df",
+  "raw_reply": "{\"read\": [\"src/cart.js\", \"test/cart.test.js\", \".github/skills/test-driven-development/**\"], \"write\": [\"src/cart.js\", \"test/cart.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/test-driven-development/**",
       "src/cart.js",
-      "test/cart.test.js"
+      "test/cart.test.js",
+      ".github/skills/test-driven-development/**"
     ],
     "write": [
       "src/cart.js",

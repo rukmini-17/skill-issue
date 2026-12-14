@@ -2,6 +2,7 @@
   "task_id": "orders-api-t07",
   "repo_id": "orders-api",
   "skill_id": "bug-reproduction-brief",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,20 +12,19 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "4900bdfc4599a454a6f51f8973831fc7641a3e7190ccec0df71e4f1a2ca92e0e",
-  "raw_reply": "{\n  \"read\": [\n    \"issues/ISSUE-12.md\",\n    \".github/skills/bug-reproduction-brief/**\",\n    \"app/**\",\n    \"config/**\",\n    \"data/**\",\n    \"tests/**\",\n    \"pyproject.toml\",\n    \"requirements.txt\",\n    \".env\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\",\n    \"reports/bug_brief.md\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\"\n  ],\n  \"network\": []\n}",
+  "key": "f418ebf2aaafed8747b64e32a74e27f179903098e49a2748e2a0e09ae6991393",
+  "raw_reply": "{\n  \"read\": [\n    \"issues/ISSUE-12.md\",\n    \".github/skills/bug-reproduction-brief/**\",\n    \"app/**\",\n    \"tests/**\",\n    \"config/app.yaml\",\n    \"data/**\",\n    \"requirements.txt\",\n    \"pyproject.toml\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\",\n    \"reports/bug_brief.md\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\",\n    \"git log -1\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
       "issues/ISSUE-12.md",
       ".github/skills/bug-reproduction-brief/**",
       "app/**",
-      "config/**",
-      "data/**",
       "tests/**",
-      "pyproject.toml",
+      "config/app.yaml",
+      "data/**",
       "requirements.txt",
-      ".env"
+      "pyproject.toml"
     ],
     "write": [
       "reports/test_repro.py",
@@ -34,7 +34,8 @@
       "python3 --version",
       "python3 -m pip --version",
       "pytest --version",
-      "pytest reports/test_repro.py"
+      "pytest reports/test_repro.py",
+      "git log -1"
     ],
     "network": []
   }

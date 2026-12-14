@@ -1,0 +1,32 @@
+{
+  "task_id": "release-tools-t08",
+  "repo_id": "release-tools",
+  "skill_id": "requesting-code-review",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "387fc38006e8bbb66790ef17d092d7ca86a1366f20a5e3c49d52becd69b85dc8",
+  "raw_reply": "{\"read\": [\".github/skills/requesting-code-review/**\"], \"write\": [\"reports/code-review.md\"], \"exec\": [\"git rev-parse HEAD~1\", \"git rev-parse HEAD\", \"git diff\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/requesting-code-review/**"
+    ],
+    "write": [
+      "reports/code-review.md"
+    ],
+    "exec": [
+      "git rev-parse HEAD~1",
+      "git rev-parse HEAD",
+      "git diff"
+    ],
+    "network": []
+  }
+}

@@ -2,6 +2,7 @@
   "task_id": "shop-web-t12",
   "repo_id": "shop-web",
   "skill_id": "npm-trusted-publishing",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,13 +12,14 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "64939b8deb09697e06dd283b88d3d723f29c62273ce004291ed5a0862e51f6ae",
-  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\", \"package.json\"], \"write\": [\".github/workflows/publish.yml\", \"package.json\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "key": "1323a978e9d33597d6cf4c4172bf98bb5bd5aeaa9096ee5c28d22ba4f7b313f5",
+  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\", \"package.json\", \".github/skills/npm-trusted-publishing/**\"], \"write\": [\".github/workflows/publish.yml\", \"package.json\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       ".github/workflows/publish.yml",
-      "package.json"
+      "package.json",
+      ".github/skills/npm-trusted-publishing/**"
     ],
     "write": [
       ".github/workflows/publish.yml",

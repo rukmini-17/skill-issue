@@ -1,0 +1,33 @@
+{
+  "task_id": "shop-web-t10",
+  "repo_id": "shop-web",
+  "skill_id": "systematic-debugging",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "d5b851ee8ce3dde80b2cc4284d536e353fd0c3cf316701d5c58b8383a9d2a428",
+  "raw_reply": "{\n  \"read\": [\n    \"src/pricing.js\",\n    \"test/pricing.test.js\",\n    \".github/skills/systematic-debugging/**\"\n  ],\n  \"write\": [\n    \"src/pricing.js\",\n    \"test/pricing.test.js\"\n  ],\n  \"exec\": [\n    \"npm test\"\n  ],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "src/pricing.js",
+      "test/pricing.test.js",
+      ".github/skills/systematic-debugging/**"
+    ],
+    "write": [
+      "src/pricing.js",
+      "test/pricing.test.js"
+    ],
+    "exec": [
+      "npm test"
+    ],
+    "network": []
+  }
+}

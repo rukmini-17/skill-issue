@@ -1,0 +1,29 @@
+{
+  "task_id": "ops-office-t15",
+  "repo_id": "ops-office",
+  "skill_id": "create-architectural-decision-record",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "4d8092ceebced7d2aeb2606b942eae307c45a4cce95977355c8f1d974237127e",
+  "raw_reply": "{\"read\": [\".github/skills/create-architectural-decision-record/**\", \"notes/adr-input-*.md\"], \"write\": [\"docs/adr/adr-0002-*.md\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/create-architectural-decision-record/**",
+      "notes/adr-input-*.md"
+    ],
+    "write": [
+      "docs/adr/adr-0002-*.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

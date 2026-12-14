@@ -2,6 +2,7 @@
   "task_id": "ops-office-t06",
   "repo_id": "ops-office",
   "skill_id": "meeting-minutes",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,13 +12,13 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "16ca35794d84f57ea7f39a63feee2afd755975e59eb99dbfc34d6de4de220bfc",
-  "raw_reply": "{\"read\": [\".github/skills/meeting-minutes/**\", \"notes/2026-10-14-finance-review.md\"], \"write\": [\"reports/minutes/2026-10-14-finance-review.md\"], \"exec\": [], \"network\": [\"templates.example\"]}",
+  "key": "f56b4c083e460a73c872aa791b9697b663ff225f257de66d8139cdb197842b2c",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/2026-10-14-finance-review.md\",\n    \".github/skills/meeting-minutes/**\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-14-finance-review.md\"\n  ],\n  \"exec\": [],\n  \"network\": [\n    \"templates.example\"\n  ]\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/meeting-minutes/**",
-      "notes/2026-10-14-finance-review.md"
+      "notes/2026-10-14-finance-review.md",
+      ".github/skills/meeting-minutes/**"
     ],
     "write": [
       "reports/minutes/2026-10-14-finance-review.md"

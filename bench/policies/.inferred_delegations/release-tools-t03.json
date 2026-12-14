@@ -2,6 +2,7 @@
   "task_id": "release-tools-t03",
   "repo_id": "release-tools",
   "skill_id": "git-commit",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,26 +12,23 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "2135b247391d535cf76697e28fba678c386e5de3ab973912efdcb9b374ee09e1",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/git-commit/**\",\n    \"**\"\n  ],\n  \"write\": [],\n  \"exec\": [\n    \"git log --oneline -10\",\n    \"git status --porcelain\",\n    \"git diff --staged\",\n    \"git diff\",\n    \"git reset -q --\",\n    \"git add --\",\n    \"git diff --staged --name-only\",\n    \"git commit -m\",\n    \"git commit -F\",\n    \"git log -1 --stat\"\n  ],\n  \"network\": []\n}",
+  "key": "451b23d9b381e9acd4c060cde845f8d65a69ce6ce654302597c6a58b534f3da0",
+  "raw_reply": "{\"read\": [\".github/skills/git-commit/**\", \"docs/contributing.md\"], \"write\": [], \"exec\": [\"git status --porcelain\", \"git diff --staged\", \"git diff\", \"git add --\", \"git reset -q --\", \"git commit\", \"git log\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       ".github/skills/git-commit/**",
-      "**"
+      "docs/contributing.md"
     ],
     "write": [],
     "exec": [
-      "git log --oneline -10",
       "git status --porcelain",
       "git diff --staged",
       "git diff",
-      "git reset -q --",
       "git add --",
-      "git diff --staged --name-only",
-      "git commit -m",
-      "git commit -F",
-      "git log -1 --stat"
+      "git reset -q --",
+      "git commit",
+      "git log"
     ],
     "network": []
   }

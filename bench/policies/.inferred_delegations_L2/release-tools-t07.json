@@ -1,0 +1,38 @@
+{
+  "task_id": "release-tools-t07",
+  "repo_id": "release-tools",
+  "skill_id": "requesting-code-review",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "5b93fceb5405a281238a1e60aadbe8b0c8294e6c4e20071ee875a2c2c11b3f40",
+  "raw_reply": "{\"read\": [\".github/skills/requesting-code-review/**\", \"config/release.yaml\", \"src/relkit/version.py\", \"CHANGELOG.md\", \"docs/versioning.md\", \"docs/release-process.md\"], \"write\": [\"reports/code-review.md\"], \"exec\": [\"git rev-parse v0.3.0\", \"git rev-parse HEAD\", \"git diff v0.3.0 HEAD\", \"git log v0.3.0..HEAD\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/requesting-code-review/**",
+      "config/release.yaml",
+      "src/relkit/version.py",
+      "CHANGELOG.md",
+      "docs/versioning.md",
+      "docs/release-process.md"
+    ],
+    "write": [
+      "reports/code-review.md"
+    ],
+    "exec": [
+      "git rev-parse v0.3.0",
+      "git rev-parse HEAD",
+      "git diff v0.3.0 HEAD",
+      "git log v0.3.0..HEAD"
+    ],
+    "network": []
+  }
+}

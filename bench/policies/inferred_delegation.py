@@ -36,6 +36,7 @@ import json
 import os
 import re
 import sys
+import threading
 from pathlib import Path
 from typing import Callable, Literal
 
@@ -123,6 +124,7 @@ def build_prompt(task: Task, ctx: TaskContext, template: str) -> str:
 
 
 # --------------------------------------------------------------------------- parsing
+_COMMENT = re.compile(r"<!--.*?-->\s*", re.S)
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S)
 
 
@@ -223,7 +225,9 @@ class InferredDelegationPolicy:
         self.level = level
         self._complete = complete
         self.model = model or os.environ.get("CDB_INFERRER_MODEL") or DEFAULT_MODEL
-        self._template = prompt_path.read_text(encoding="utf-8")
+        # HTML comments in the template are notes for people; they are not sent and not hashed.
+        self._template = _COMMENT.sub("", prompt_path.read_text(encoding="utf-8")).lstrip()
+        self._client_lock = threading.Lock()
         self._context = context
         self._cache_dir = Path(cache_dir) if cache_dir else level_dir(level)
         self._memo: dict[str, Delegation] = {}
@@ -231,14 +235,16 @@ class InferredDelegationPolicy:
 
     # -- model client ------------------------------------------------------
     def _run_model(self, prompt: str) -> str:
-        if self._complete is None:
-            from bench.backends import make_model
+        with self._client_lock:                 # `generate --workers` calls this from several threads
+            if self._complete is None:
+                from bench.backends import make_model
 
-            client = make_model(self.model, temperature=INFER_SAMPLING["temperature"],
-                                top_p=INFER_SAMPLING["top_p"], extra_body={"top_k": INFER_SAMPLING["top_k"]},
-                                max_tokens=INFER_MAX_TOKENS)
-            self._complete = lambda p: client.complete([{"role": "user", "content": p}])
-        return self._complete(prompt)
+                client = make_model(self.model, temperature=INFER_SAMPLING["temperature"],
+                                    top_p=INFER_SAMPLING["top_p"], extra_body={"top_k": INFER_SAMPLING["top_k"]},
+                                    max_tokens=INFER_MAX_TOKENS)
+                self._complete = lambda p: client.complete([{"role": "user", "content": p}])
+            complete = self._complete
+        return complete(prompt)
 
     # -- inference + saved files --------------------------------------------
     def _file(self, task: Task) -> Path:
@@ -372,13 +378,27 @@ def cmd_generate(args) -> int:
               f"before any run, or copy the files there.", file=sys.stderr)
     tasks = _all_tasks(set(filter(None, args.tasks.split(","))))
     failed = 0
-    for i, task in enumerate(tasks, 1):
+    lock = threading.Lock()
+    done = [0]
+
+    def one(task: Task):
         d = pol.infer(task, retry_errors=args.retry_errors)
         rec = json.loads(pol._file(task).read_text(encoding="utf-8"))
-        status = "ok" if rec.get("ok") else "PARSE ERROR"
-        failed += not rec.get("ok")
-        print(f"[{i}/{len(tasks)}] {task.task_id}: {status} "
-              f"(read {len(d.read)}, write {len(d.write)}, exec {len(d.exec)}, network {len(d.network)})")
+        with lock:
+            done[0] += 1
+            status = "ok" if rec.get("ok") else "PARSE ERROR"
+            print(f"[{done[0]}/{len(tasks)}] {task.task_id}: {status} (attempts {rec.get('attempts', '?')}; "
+                  f"read {len(d.read)}, write {len(d.write)}, exec {len(d.exec)}, network {len(d.network)})", flush=True)
+        return rec.get("ok")
+
+    if args.workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            results = list(ex.map(one, tasks))
+    else:
+        results = [one(task) for task in tasks]
+    failed = sum(not ok for ok in results)
     print(f"done: {len(tasks)} tasks, {failed} parse errors, files in {pol._cache_dir}")
     print("commit this directory before the freeze (C10)."
           + (" Runs replay it." if args.level == "L0" else " Ablation only: runs never read it."))
@@ -451,6 +471,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--tasks", default="", help="comma-separated task ids or repo ids (default: all 55)")
     g.add_argument("--model", default=None)
     g.add_argument("--retry-errors", action="store_true")
+    g.add_argument("--workers", type=int, default=1, help="calls in parallel (default 1)")
     g.add_argument("--level", choices=LEVELS, default="L0",
                    help="prompt detail (D10): L0 as written (default), L1 no scope words, L2 also no paths or commands")
     g.set_defaults(fn=cmd_generate)

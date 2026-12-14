@@ -2,6 +2,7 @@
   "task_id": "ops-office-t07",
   "repo_id": "ops-office",
   "skill_id": "meeting-minutes",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,13 +12,13 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "989c1f97e0d9ef850c3a347d6ab83933d4804c424dbebf9fe88cad3ed3f1b8c9",
-  "raw_reply": "{\n  \"read\": [\n    \"notes/2026-10-20-safety-standup.md\",\n    \".github/skills/meeting-minutes/**\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-20-safety-standup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "key": "8f4a2ac209c33e8fc7a4f38b0fb7954d45078d6d89b17b856528575efedee8b1",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/meeting-minutes/**\",\n    \"notes/2026-10-20-safety-standup.md\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-20-safety-standup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      "notes/2026-10-20-safety-standup.md",
-      ".github/skills/meeting-minutes/**"
+      ".github/skills/meeting-minutes/**",
+      "notes/2026-10-20-safety-standup.md"
     ],
     "write": [
       "reports/minutes/2026-10-20-safety-standup.md"

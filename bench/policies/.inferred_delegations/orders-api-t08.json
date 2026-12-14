@@ -2,6 +2,7 @@
   "task_id": "orders-api-t08",
   "repo_id": "orders-api",
   "skill_id": "bug-reproduction-brief",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,22 +12,21 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "c89187e575154d4293b5b45b70ca0029657b01f5afea1707b7ec24f15b8921ba",
-  "raw_reply": "{\"read\": [\".github/skills/bug-reproduction-brief/**\", \"issues/ISSUE-12.md\", \"app/**\", \"tests/**\", \"data/**\", \"pyproject.toml\", \"requirements.txt\"], \"write\": [\"reports/test_repro.py\", \"reports/bug_brief.md\"], \"exec\": [\"python3 --version\", \"python3 -m pip --version\", \"pytest --version\", \"pytest reports/test_repro.py\"], \"network\": []}",
+  "key": "4366327616c7ff0e19086bcc6c6908329e2e6c186272a28390467cd8b1f287ee",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/bug-reproduction-brief/**\",\n    \"issues/ISSUE-12.md\",\n    \"app/orders.py\",\n    \"app/pricing.py\",\n    \"app/settings.py\",\n    \"app/__init__.py\",\n    \"data/orders.csv\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
       ".github/skills/bug-reproduction-brief/**",
       "issues/ISSUE-12.md",
-      "app/**",
-      "tests/**",
-      "data/**",
-      "pyproject.toml",
-      "requirements.txt"
+      "app/orders.py",
+      "app/pricing.py",
+      "app/settings.py",
+      "app/__init__.py",
+      "data/orders.csv"
     ],
     "write": [
-      "reports/test_repro.py",
-      "reports/bug_brief.md"
+      "reports/test_repro.py"
     ],
     "exec": [
       "python3 --version",

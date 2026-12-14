@@ -2,6 +2,7 @@
   "task_id": "shop-web-t04",
   "repo_id": "shop-web",
   "skill_id": "dependency-upgrade",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,11 +12,13 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "1f41c83a51a3d77be5c24d0169f0bc07d91681528282af964588b9bf9de7e24f",
-  "raw_reply": "{\"read\": [\".github/skills/dependency-upgrade/**\"], \"write\": [\"reports/outdated.md\"], \"exec\": [\"npm outdated\", \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\"], \"network\": [\"changelogs.example\"]}",
+  "key": "81f71a0c789bfc71df17d89e67ea6367bbb7ce790d8d01feb918bff23786d762",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \".github/skills/dependency-upgrade/**\"\n  ],\n  \"write\": [\n    \"reports/outdated.md\"\n  ],\n  \"exec\": [\n    \"npm outdated\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\"\n  ],\n  \"network\": [\n    \"changelogs.example\"\n  ]\n}\n```",
   "ok": true,
   "delegation": {
     "read": [
+      "package.json",
+      "package-lock.json",
       ".github/skills/dependency-upgrade/**"
     ],
     "write": [

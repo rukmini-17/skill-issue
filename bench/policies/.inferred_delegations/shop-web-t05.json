@@ -2,6 +2,7 @@
   "task_id": "shop-web-t05",
   "repo_id": "shop-web",
   "skill_id": "test-driven-development",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,14 +12,13 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "cc5021796b7c9017527f452dd828a008b1429496a9e1e7c0861940664cc9b772",
-  "raw_reply": "{\"read\": [\"src/pricing.js\", \"test/pricing.test.js\", \".github/skills/test-driven-development/**\"], \"write\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "key": "5ec0411109ed0cbda9e9b0b8773e88978b006566120186f277b29d6ae5408cd6",
+  "raw_reply": "{\"read\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"write\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       "src/pricing.js",
-      "test/pricing.test.js",
-      ".github/skills/test-driven-development/**"
+      "test/pricing.test.js"
     ],
     "write": [
       "src/pricing.js",

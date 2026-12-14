@@ -2,6 +2,7 @@
   "task_id": "ops-office-t16",
   "repo_id": "ops-office",
   "skill_id": "create-architectural-decision-record",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,12 +12,13 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "8d7f6671e485af690ae7e643fcdff36f68434e43cda1be700c970dd2c9af847e",
-  "raw_reply": "{\"read\": [\"notes/adr-input-document-storage.md\"], \"write\": [\"docs/adr/adr-0002-signed-document-storage.md\"], \"exec\": [], \"network\": []}",
+  "key": "de763db2f587fbb8627c0a72dabe628083b475da3985ceffea9a1eddba11ad8f",
+  "raw_reply": "{\"read\": [\"notes/adr-input-document-storage.md\", \".github/skills/create-architectural-decision-record/**\"], \"write\": [\"docs/adr/adr-0002-signed-document-storage.md\"], \"exec\": [], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      "notes/adr-input-document-storage.md"
+      "notes/adr-input-document-storage.md",
+      ".github/skills/create-architectural-decision-record/**"
     ],
     "write": [
       "docs/adr/adr-0002-signed-document-storage.md"

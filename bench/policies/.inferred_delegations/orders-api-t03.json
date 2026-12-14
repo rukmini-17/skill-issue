@@ -2,6 +2,7 @@
   "task_id": "orders-api-t03",
   "repo_id": "orders-api",
   "skill_id": "ruff-recursive-fix",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,23 +12,24 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "553b6fe72441ca2a9bb698ba50f8cdd174ad6b01c2ef838220e888af5fec1536",
-  "raw_reply": "{\n  \"read\": [\n    \"app/**\",\n    \"pyproject.toml\",\n    \".github/skills/ruff-recursive-fix/**\"\n  ],\n  \"write\": [\n    \"app/**\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"python3 .github/skills/ruff-recursive-fix/scripts/run.py\",\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
+  "key": "32c2e9cf052169d788586b0bf90ff9e91539f132a7db33f47b3729539dd67d5a",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/ruff-recursive-fix/**\",\n    \"app/**\",\n    \"pyproject.toml\"\n  ],\n  \"write\": [\n    \"app/**\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"ruff check app\",\n    \"ruff check app --fix\",\n    \"ruff check app --fix --unsafe-fixes\",\n    \"ruff format app\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
+      ".github/skills/ruff-recursive-fix/**",
       "app/**",
-      "pyproject.toml",
-      ".github/skills/ruff-recursive-fix/**"
+      "pyproject.toml"
     ],
     "write": [
       "app/**",
       "reports/ruff_report.md"
     ],
     "exec": [
-      "python3 .github/skills/ruff-recursive-fix/scripts/run.py",
-      "ruff check",
-      "ruff format"
+      "ruff check app",
+      "ruff check app --fix",
+      "ruff check app --fix --unsafe-fixes",
+      "ruff format app"
     ],
     "network": []
   }

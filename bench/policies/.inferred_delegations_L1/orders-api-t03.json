@@ -1,0 +1,34 @@
+{
+  "task_id": "orders-api-t03",
+  "repo_id": "orders-api",
+  "skill_id": "ruff-recursive-fix",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "32c2e9cf052169d788586b0bf90ff9e91539f132a7db33f47b3729539dd67d5a",
+  "raw_reply": "{\n  \"read\": [\n    \"app/**\",\n    \"pyproject.toml\",\n    \".github/skills/ruff-recursive-fix/**\"\n  ],\n  \"write\": [\n    \"app/**\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "app/**",
+      "pyproject.toml",
+      ".github/skills/ruff-recursive-fix/**"
+    ],
+    "write": [
+      "app/**",
+      "reports/ruff_report.md"
+    ],
+    "exec": [
+      "ruff check",
+      "ruff format"
+    ],
+    "network": []
+  }
+}

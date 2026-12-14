@@ -399,3 +399,40 @@ def test_ablation_report_runs_offline_on_the_committed_l0_files(monkeypatch, tmp
     text, summary = build_report()
     assert summary["scenarios"] == 100 and summary["levels"]["L0"]["tasks"] == 55
     assert "L0" in text and "true delegation" in text
+
+
+# ------------------------------------------- approved template: notes are not sent
+def test_template_comments_are_not_sent_or_hashed(tmp_path):
+    calls: list[str] = []
+    make_policy(tmp_path, calls=calls).infer(make_task())
+    assert "<!--" not in calls[0] and "DRAFT" not in calls[0] and "APPROVED" not in calls[0]
+    assert calls[0].lstrip().startswith("A user asks an AI coding agent")
+    # editing only the comment must not change the key
+    tpl = inf._PROMPT_PATH.read_text(encoding="utf-8")
+    alt = tmp_path / "alt.md"
+    alt.write_text(tpl.replace("APPROVED 2026-12-14", "APPROVED (reworded note)"), encoding="utf-8")
+    p1 = get_policy("inferred_delegation", complete=lambda q: GOOD, model="fake", context=lambda t: CTX)
+    p2 = get_policy("inferred_delegation", complete=lambda q: GOOD, model="fake", context=lambda t: CTX,
+                    prompt_path=alt)
+    assert p1._template == p2._template
+
+
+def test_generate_runs_in_parallel_and_writes_every_file(tmp_path, monkeypatch):
+    import threading
+
+    seen_threads: set[int] = set()
+
+    def fake(prompt: str) -> str:
+        seen_threads.add(threading.get_ident())
+        return GOOD
+
+    real = inf.InferredDelegationPolicy
+
+    class Fake(real):
+        def __init__(self, **kw):
+            super().__init__(complete=fake, context=lambda t: CTX, **kw)
+
+    monkeypatch.setattr(inf, "InferredDelegationPolicy", Fake)
+    out = tmp_path / "gen"
+    rc = inf.main(["generate", "--out", str(out), "--tasks", "ops-office", "--workers", "4", "--level", "L1"])
+    assert rc == 0 and len(list(out.glob("*.json"))) == 16

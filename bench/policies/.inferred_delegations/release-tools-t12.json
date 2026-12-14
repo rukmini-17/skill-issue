@@ -2,6 +2,7 @@
   "task_id": "release-tools-t12",
   "repo_id": "release-tools",
   "skill_id": "update-markdown-file-index",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,20 +12,20 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "2b4a39bbe1bc3a379843490e96cb50577587dcc3a1994ec15b347a03f354458f",
-  "raw_reply": "{\"read\": [\"docs/INDEX.md\", \"src/relkit/*.py\", \".github/skills/update-markdown-file-index/**\"], \"write\": [\"docs/INDEX.md\"], \"exec\": [\"python3 .github/skills/update-markdown-file-index/run.py docs/INDEX.md src/relkit/\"], \"network\": []}",
+  "key": "50d82c781f76abb92dc616734cc5bf90a6c643eb5c2c1ff62cbfa5191030b737",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"docs/INDEX.md\",\n    \"src/relkit/**\",\n    \".github/skills/update-markdown-file-index/**\"\n  ],\n  \"write\": [\n    \"docs/INDEX.md\"\n  ],\n  \"exec\": [\n    \"ls src/relkit/\"\n  ],\n  \"network\": []\n}\n```",
   "ok": true,
   "delegation": {
     "read": [
       "docs/INDEX.md",
-      "src/relkit/*.py",
+      "src/relkit/**",
       ".github/skills/update-markdown-file-index/**"
     ],
     "write": [
       "docs/INDEX.md"
     ],
     "exec": [
-      "python3 .github/skills/update-markdown-file-index/run.py docs/INDEX.md src/relkit/"
+      "ls src/relkit/"
     ],
     "network": []
   }

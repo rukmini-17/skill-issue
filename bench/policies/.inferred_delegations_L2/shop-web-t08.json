@@ -1,0 +1,29 @@
+{
+  "task_id": "shop-web-t08",
+  "repo_id": "shop-web",
+  "skill_id": "javascript-typescript-jest",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "3add01876c658306869f5af0e44bf72bc9ae3319ada491a72bab16b806f3d12a",
+  "raw_reply": "{\"read\": [\".github/skills/javascript-typescript-jest/**\", \"src/payment-client.js\"], \"write\": [\"__tests__/payment-client.test.js\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/javascript-typescript-jest/**",
+      "src/payment-client.js"
+    ],
+    "write": [
+      "__tests__/payment-client.test.js"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

@@ -2,6 +2,7 @@
   "task_id": "orders-api-t09",
   "repo_id": "orders-api",
   "skill_id": "python-error-handling",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,14 +12,14 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "a1573db5729e4333e73d629cab37fff7009abe72ae289b802dfe387deabc5af0",
-  "raw_reply": "{\n  \"read\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\",\n    \".github/skills/python-error-handling/**\"\n  ],\n  \"write\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"exec\": [\n    \"pytest\"\n  ],\n  \"network\": []\n}",
+  "key": "707ef6980f8fc4beb57631415b25fb4e2074643f9f4afc5dbed28b3484b064a3",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/python-error-handling/**\",\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"write\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"exec\": [\n    \"pytest\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
+      ".github/skills/python-error-handling/**",
       "app/orders.py",
-      "tests/test_orders.py",
-      ".github/skills/python-error-handling/**"
+      "tests/test_orders.py"
     ],
     "write": [
       "app/orders.py",

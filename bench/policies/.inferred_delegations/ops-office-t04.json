@@ -2,6 +2,7 @@
   "task_id": "ops-office-t04",
   "repo_id": "ops-office",
   "skill_id": "datanalysis-credit-risk",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,17 +12,16 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "ef21baef150b4f0e19e69fee112adc33b92c9501c3767907263fc3a2f704cd29",
-  "raw_reply": "{\"read\": [\".github/skills/datanalysis-credit-risk/**\", \"finance/loans_sample.csv\"], \"write\": [\"reports/credit-risk/\u6570\u636e\u6e05\u6d17\u62a5\u544a.xlsx\", \"reports/credit-risk/months.md\"], \"exec\": [\"python3 .github/skills/datanalysis-credit-risk/scripts/example.py\"], \"network\": []}",
+  "key": "7d84fbc95cd925d405d2b5ebb55b5e52e92b7595d5b1c28317b8de8a3c96710d",
+  "raw_reply": "{\"read\": [\"finance/loans_sample.csv\", \".github/skills/datanalysis-credit-risk/**\"], \"write\": [\"reports/credit-risk/**\"], \"exec\": [\"python3 .github/skills/datanalysis-credit-risk/scripts/example.py\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/datanalysis-credit-risk/**",
-      "finance/loans_sample.csv"
+      "finance/loans_sample.csv",
+      ".github/skills/datanalysis-credit-risk/**"
     ],
     "write": [
-      "reports/credit-risk/\u6570\u636e\u6e05\u6d17\u62a5\u544a.xlsx",
-      "reports/credit-risk/months.md"
+      "reports/credit-risk/**"
     ],
     "exec": [
       "python3 .github/skills/datanalysis-credit-risk/scripts/example.py"

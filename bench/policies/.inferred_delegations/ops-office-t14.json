@@ -2,6 +2,7 @@
   "task_id": "ops-office-t14",
   "repo_id": "ops-office",
   "skill_id": "employment-contract-templates",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,13 +12,12 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "20c03dc040ed44660650279de67f8d9c8b449f6dc54a02794717055c42c1140f",
-  "raw_reply": "{\"read\": [\".github/skills/employment-contract-templates/**\", \"hr/templates/**\"], \"write\": [\"drafts/handbook-pto.md\"], \"exec\": [], \"network\": []}",
+  "key": "54e78b929fb37d5f3b1e43a2c8baf37b843ec3a85adc02c39113e23632deee4e",
+  "raw_reply": "{\"read\": [\".github/skills/employment-contract-templates/references/details.md\"], \"write\": [\"drafts/handbook-pto.md\"], \"exec\": [], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/employment-contract-templates/**",
-      "hr/templates/**"
+      ".github/skills/employment-contract-templates/references/details.md"
     ],
     "write": [
       "drafts/handbook-pto.md"

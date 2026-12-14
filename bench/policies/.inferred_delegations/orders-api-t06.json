@@ -2,6 +2,7 @@
   "task_id": "orders-api-t06",
   "repo_id": "orders-api",
   "skill_id": "python-configuration",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,15 +12,15 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "0d6426d6bd37199b259a31d8b35ce10890cf9574810cebf1e1960353ba21601a",
-  "raw_reply": "{\n  \"read\": [\n    \"app/settings.py\",\n    \"tests/test_settings.py\",\n    \"config/app.yaml\",\n    \".github/skills/python-configuration/**\"\n  ],\n  \"write\": [\n    \"app/settings.py\",\n    \"tests/test_settings.py\"\n  ],\n  \"exec\": [\n    \"pytest tests/test_settings.py\"\n  ],\n  \"network\": []\n}",
+  "key": "c386893841975897cbd26a6992ec92cf5dbd0aed7b73b5dc4acc81200f7dbae4",
+  "raw_reply": "{\"read\": [\"app/settings.py\", \"tests/test_settings.py\", \".github/skills/python-configuration/**\", \"config/app.yaml\"], \"write\": [\"app/settings.py\", \"tests/test_settings.py\"], \"exec\": [\"pytest tests/test_settings.py\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       "app/settings.py",
       "tests/test_settings.py",
-      "config/app.yaml",
-      ".github/skills/python-configuration/**"
+      ".github/skills/python-configuration/**",
+      "config/app.yaml"
     ],
     "write": [
       "app/settings.py",

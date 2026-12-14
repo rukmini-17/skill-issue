@@ -2,6 +2,7 @@
   "task_id": "shop-web-t08",
   "repo_id": "shop-web",
   "skill_id": "javascript-typescript-jest",
+  "level": "L0",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
   "sampling": {
@@ -11,7 +12,7 @@
   },
   "attempts": 1,
   "failed_attempts": [],
-  "key": "ca9de41ba053ea5403cf28f64abf18f30af069771f5de73d0b5b47f69cd16651",
+  "key": "71efa01b25bd688731d4afbf582588b8fe4db9cdb8a94adec0eb1395a5806c49",
   "raw_reply": "{\"read\": [\"src/payment-client.js\"], \"write\": [\"__tests__/payment-client.test.js\"], \"exec\": [], \"network\": []}",
   "ok": true,
   "delegation": {
