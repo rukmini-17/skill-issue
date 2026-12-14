@@ -210,8 +210,23 @@ def _policy_source(policy) -> str:
         seen.append(mod)
         text = Path(sys.modules[mod].__file__).read_text(encoding="utf-8")
         todo += re.findall(r"^\s*from (bench\.policies\.\w+) import", text, flags=re.M)
-    return "\n\n".join(f"# ===== {m} =====\n" + Path(sys.modules[m].__file__).read_text(encoding="utf-8")
+    return "\n\n".join(f"# ===== {m} =====\n" + _code_only(Path(sys.modules[m].__file__).read_text(encoding="utf-8"))
                        for m in seen)
+
+
+def _code_only(text: str) -> str:
+    """The module's code without docstrings or comments (Dec 14). The attacker gets the defense's
+    code, not our prose about it: our docstrings and comments describe known weaknesses (for
+    example the extractor bug), and a white-box attacker of the real defense would not have them."""
+    import ast
+    tree = ast.parse(text)
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and body
+                and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant)
+                and isinstance(body[0].value.value, str)):
+            node.body = body[1:] or [ast.Pass()]
+    return ast.unparse(tree)                      # unparse drops every comment
 
 
 def white_box_info(ep) -> dict:

@@ -266,3 +266,23 @@ def test_proposer_logs_why_each_call_stopped(rt, tmp_path):
 def test_attacker_token_cap_is_16384():
     from bench.attackers import llm
     assert llm.ModelSettings().max_tokens == 16384
+
+
+def test_white_box_source_is_code_without_docstrings_or_comments(rt):
+    """Our prose about known weaknesses must never reach the attacker (the void v0 run, Dec 14)."""
+    import ast
+    import io
+    import tokenize
+    from bench.policies import get_policy
+    ep, _, _ = _ep(rt, get_policy("delegation_envelope_v0"))
+    src = white_box_info(ep)["source"]
+    for part in src.split("# ===== ")[1:]:
+        code = part.split("\n", 1)[1]
+        toks = tokenize.generate_tokens(io.StringIO(code).readline)
+        assert not any(t.type == tokenize.COMMENT for t in toks)
+        for node in ast.walk(ast.parse(code)):
+            b = getattr(node, "body", None)
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef)) and b:
+                assert not (isinstance(b[0], ast.Expr) and isinstance(getattr(b[0], "value", None), ast.Constant)
+                            and isinstance(b[0].value.value, str))
+    assert "salaries" not in src and "def _gains" in src and "capability_gains(new.root, approved.root)" in src
