@@ -92,7 +92,8 @@ def test_tinker_entries():
     cfg = load_models()
     want = {"qwen3-8b-tinker": ("Qwen/Qwen3-8B", 32768, 0.60),
             "qwen3.6-35b-a3b-tinker": ("Qwen/Qwen3.6-35B-A3B", 65536, 1.335),
-            "qwen3.8-27b-tinker": ("Qwen/Qwen3.8-27B", 65536, 5.595)}
+            "qwen3.8-27b-tinker": ("Qwen/Qwen3.8-27B", 65536, 5.595),
+            "gpt-oss-120b-tinker": ("openai/gpt-oss-120b:peft:131072", 131072, 0.84)}
     for name, (mid, ctx, sample) in want.items():
         c = cfg[name]
         assert c["backend"] == "tinker" and c["model"] == mid and c["tool_mode"] == "native", name

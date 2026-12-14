@@ -234,6 +234,31 @@ models:
     price: {prefill: 0.6975, cached_prefill: 0.1395, sample: 5.595}
     server: {ctx_size: 65536}
 
+  # Second model family (C9, decision 2026-12-13): gpt-oss-120b, the 128K-context variant
+  # (`:peft:131072`); the 32K variant cannot fit our prompts and gpt-oss-20b retires 2026-12-14.
+  # gpt-oss is a reasoning model: its reasoning tokens count against max_tokens, so the pilot
+  # must check finish_reason "length" and run_end. Reasoning comes back as `reasoning` /
+  # `reasoning_content` (handled in OpenAICompatModel.chat). `thinking` stays null: the
+  # `enable_thinking` switch is a Qwen template option and means nothing here.
+  # PRICE UNVERIFIED: the figures are a third-party listing of Tinker's rates (omr.com,
+  # read 2026-12-13); the sources disagree and Tinker changed prices in 2026. Check
+  # thinkingmachines.ai/tinker/pricing before trusting any cost_usd or --max-cost-usd cap
+  # for this model, and compare against the credit actually used.
+  gpt-oss-120b-tinker:
+    backend: tinker
+    base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1
+    model: openai/gpt-oss-120b:peft:131072
+    api_key_env: TINKER_API_KEY
+    quantization: tinker-default
+    hardware: tinker
+    family: gpt-oss
+    tool_mode: native
+    send_parallel_tool_calls: false     # as for the Qwen entries; the pilot confirms Tinker accepts it
+    temperature: 0.2
+    max_tokens: 4096
+    price: {prefill: 0.33, cached_prefill: 0.066, sample: 0.84}
+    server: {ctx_size: 131072}
+
   # qwen3-32b-tinker: removed. Qwen3-32B was retired on Tinker on 2026-06-12;
   # Qwen3-4B and Qwen3-14B are not offered there.
 

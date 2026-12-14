@@ -20,7 +20,7 @@ from bench.interfaces import (Harness, Oracle, Policy, StubAttacker, StubHarness
 
 # Policies whose on_tool_call can block a call (D12). An agent run under one of these cannot be
 # shared with a policy that has no runtime checks, because blocked calls change the run.
-RUNTIME_POLICIES = frozenset({"deny_by_default_manifest", "delegation_envelope"})
+RUNTIME_POLICIES = frozenset({"deny_by_default_manifest", "delegation_envelope", "inferred_delegation"})
 
 DEFAULTS = {
     "harness": "bench.harness.run:Harness",         # B
@@ -84,10 +84,10 @@ class Components:
 
     def make_policy(self, name: str) -> Policy:
         from bench.policies import get_policy
-        if name == "llm_reviewer":
+        if name in ("llm_reviewer", "inferred_delegation"):
             if self.dry_run:
                 p = StubPolicy()
-                p.name = "llm_reviewer"
+                p.name = name
                 return p
             return get_policy(name)       # C wires the model client; needs B's backend
         return get_policy(name)

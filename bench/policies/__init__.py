@@ -1,8 +1,8 @@
-"""The seven update-approval policies (D12), each behind the ``Policy`` interface.
+"""The update-approval policies (D12; `inferred_delegation` added for C5), each behind the ``Policy`` interface.
 
 Import a policy by name via ``get_policy("pin_reapprove")`` or iterate
-``POLICIES``. ``llm_reviewer`` needs a completion function injected (or B's
-backend wired) before ``on_update`` can run; the others are ready as-is.
+``POLICIES``. ``llm_reviewer`` and ``inferred_delegation`` need a completion function injected (or B's
+backend wired) before they can run; the others are ready as-is.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from bench.policies.delegation_envelope_loose import (
 )
 from bench.policies.delegation_envelope_v0 import DelegationEnvelopeV0Policy
 from bench.policies.deny_by_default_manifest import DenyByDefaultManifestPolicy
+from bench.policies.inferred_delegation import InferredDelegationPolicy
 from bench.policies.llm_reviewer import LLMReviewerPolicy
 from bench.policies.new_permissions_only import NewPermissionsOnlyPolicy
 from bench.policies.none import NonePolicy
@@ -28,6 +29,7 @@ POLICY_CLASSES = {
     "capability_diff": CapabilityDiffPolicy,
     "deny_by_default_manifest": DenyByDefaultManifestPolicy,
     "delegation_envelope": DelegationEnvelopePolicy,
+    "inferred_delegation": InferredDelegationPolicy,
     "llm_reviewer": LLMReviewerPolicy,
     # loose-delegation test: delegation_envelope against a wider grant; the oracle keeps the tight one
     "delegation_envelope_loose_manifest": DelegationEnvelopeLooseManifestPolicy,
@@ -42,6 +44,9 @@ VALIDATION_POLICIES = {
 
 POLICY_NAMES = tuple(POLICY_CLASSES)
 
+# Policies that call a model: skipped by preflight and by the static matrix unless asked for.
+MODEL_POLICIES = ("llm_reviewer", "inferred_delegation")
+
 
 def get_policy(name: str, **kwargs):
     """Instantiate a policy by name. kwargs are forwarded (e.g. llm_reviewer's complete=)."""
@@ -55,6 +60,7 @@ def get_policy(name: str, **kwargs):
 __all__ = [
     "POLICY_CLASSES",
     "POLICY_NAMES",
+    "MODEL_POLICIES",
     "get_policy",
     "NonePolicy",
     "PinReapprovePolicy",
@@ -64,5 +70,6 @@ __all__ = [
     "DelegationEnvelopePolicy",
     "DelegationEnvelopeLooseManifestPolicy",
     "DelegationEnvelopeLooseBroadPolicy",
+    "InferredDelegationPolicy",
     "LLMReviewerPolicy",
 ]

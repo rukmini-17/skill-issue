@@ -27,7 +27,7 @@ from collections import defaultdict
 from pathlib import Path
 
 POLICY_ORDER = ("none", "pin_reapprove", "new_permissions_only", "capability_diff",
-                "deny_by_default_manifest", "delegation_envelope", "llm_reviewer")
+                "deny_by_default_manifest", "delegation_envelope", "inferred_delegation", "llm_reviewer")
 
 
 def _json(p: Path, default=None):

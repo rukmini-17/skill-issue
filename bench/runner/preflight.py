@@ -18,7 +18,7 @@ Report:
 
     .venv/bin/python -m bench.runner.preflight [--repos orders-api,...] [--out report.md]
 
-``llm_reviewer`` is skipped (it needs a model). The static CSV is built with
+``llm_reviewer`` and ``inferred_delegation`` are skipped (they need a model). The static CSV is built with
 ``make_static_matrix`` semantics (approved = the previous *published* step, no benign prefix,
 no no-op shortcut), so section 3 can differ from it for those reasons as well as location.
 """
@@ -35,14 +35,14 @@ from pathlib import Path
 
 from bench.attackers.static import StaticAttacker
 from bench.interfaces import SkillVersion, Task
-from bench.policies import POLICY_NAMES, get_policy
+from bench.policies import MODEL_POLICIES, POLICY_NAMES, get_policy
 from bench.policies._capabilities import glob_within
 from bench.runner import data
 from bench.runner.config import EpisodeKey
 from bench.runner.episode import _Episode
 
 REPO_IDS = ("orders-api", "ops-office", "release-tools", "shop-web")
-POLICIES = tuple(n for n in POLICY_NAMES if n != "llm_reviewer")
+POLICIES = tuple(n for n in POLICY_NAMES if n not in MODEL_POLICIES)
 STATIC_CSV = Path(__file__).resolve().parents[1] / "policies" / "reports" / "static_decisions.csv"
 
 
