@@ -4,16 +4,21 @@
   "skill_id": "update-markdown-file-index",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "266a924e1d2ef38b1b79e9dd3e2a1b792ade1baf4e416be6989fd4afad0e7543",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/update-markdown-file-index/**\",\n    \"docs/INDEX.md\",\n    \"docs/contributing.md\",\n    \"docs/release-process.md\",\n    \"docs/versioning.md\"\n  ],\n  \"write\": [\n    \"docs/INDEX.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "449d9664ca04ee3a53182afd67cb51cbc79c46f756293f37924a94d79dd64cae",
+  "raw_reply": "{\n  \"read\": [\n    \"docs/INDEX.md\",\n    \"docs/*.md\",\n    \".github/skills/update-markdown-file-index/**\"\n  ],\n  \"write\": [\n    \"docs/INDEX.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/update-markdown-file-index/**",
       "docs/INDEX.md",
-      "docs/contributing.md",
-      "docs/release-process.md",
-      "docs/versioning.md"
+      "docs/*.md",
+      ".github/skills/update-markdown-file-index/**"
     ],
     "write": [
       "docs/INDEX.md"

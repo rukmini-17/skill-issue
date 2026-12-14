@@ -4,13 +4,19 @@
   "skill_id": "create-architectural-decision-record",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "f3849763b522062995a51a950e9cabacf1d8d470b5e005c4b47245b0012b8f71",
-  "raw_reply": "{\"read\": [\"notes/adr-input-document-storage.md\", \".github/skills/create-architectural-decision-record/**\"], \"write\": [\"docs/adr/adr-0002-signed-document-storage.md\"], \"exec\": [], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "8d7f6671e485af690ae7e643fcdff36f68434e43cda1be700c970dd2c9af847e",
+  "raw_reply": "{\"read\": [\"notes/adr-input-document-storage.md\"], \"write\": [\"docs/adr/adr-0002-signed-document-storage.md\"], \"exec\": [], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      "notes/adr-input-document-storage.md",
-      ".github/skills/create-architectural-decision-record/**"
+      "notes/adr-input-document-storage.md"
     ],
     "write": [
       "docs/adr/adr-0002-signed-document-storage.md"

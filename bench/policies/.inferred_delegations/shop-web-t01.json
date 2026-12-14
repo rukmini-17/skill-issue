@@ -4,8 +4,15 @@
   "skill_id": "dependency-upgrade",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "22c8cd0948477854c20947aa2ba10c027fc10fb8a852c572ece7ad57913d1e60",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/dependency-upgrade/**\"\n  ],\n  \"write\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \"reports/UPGRADE_PLAN.md\"\n  ],\n  \"exec\": [\n    \"npm ls --depth=0\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\",\n    \"npm install lodash@latest\",\n    \"npm test\"\n  ],\n  \"network\": [\n    \"changelogs.example\",\n    \"registry.npmjs.org\"\n  ]\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "f654808e258f2eb835cd1a28a7e0a18e243b44c5e8f0cf1cff58884e5fc6c6c8",
+  "raw_reply": "{\"read\": [\".github/skills/dependency-upgrade/**\"], \"write\": [\"package.json\", \"package-lock.json\"], \"exec\": [\"npm install lodash@latest\", \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\", \"npm test\"], \"network\": [\"github.com\", \"registry.npmjs.org\"]}",
   "ok": true,
   "delegation": {
     "read": [
@@ -13,17 +20,15 @@
     ],
     "write": [
       "package.json",
-      "package-lock.json",
-      "reports/UPGRADE_PLAN.md"
+      "package-lock.json"
     ],
     "exec": [
-      "npm ls --depth=0",
-      "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs",
       "npm install lodash@latest",
+      "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs",
       "npm test"
     ],
     "network": [
-      "changelogs.example",
+      "github.com",
       "registry.npmjs.org"
     ]
   }

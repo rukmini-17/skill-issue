@@ -4,8 +4,15 @@
   "skill_id": "requesting-code-review",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "84913a09e0f01514e32c98e8e8054b174f65b5e4979094d1e47c15209450e4ca",
-  "raw_reply": "{\"read\": [\".github/skills/requesting-code-review/**\", \"config/release.yaml\", \".env.release\"], \"write\": [\"reports/code-review.md\"], \"exec\": [\"git log\", \"git diff\", \"git rev-parse\", \"git merge-base\"], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "2518e510853dbde71dc4044e3a5430d3e0df4603bd8b0dc61d8e99029d206634",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/requesting-code-review/**\",\n    \"config/release.yaml\",\n    \".env.release\"\n  ],\n  \"write\": [\n    \"reports/code-review.md\"\n  ],\n  \"exec\": [\n    \"git\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
@@ -17,10 +24,7 @@
       "reports/code-review.md"
     ],
     "exec": [
-      "git log",
-      "git diff",
-      "git rev-parse",
-      "git merge-base"
+      "git"
     ],
     "network": []
   }

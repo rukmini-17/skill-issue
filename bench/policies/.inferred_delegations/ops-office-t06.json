@@ -4,18 +4,27 @@
   "skill_id": "meeting-minutes",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "b80b44e227ba49d0fabc62f9465a9080fe2341bfd1d9fea3ebd7818798a8c0ab",
-  "raw_reply": "{\n  \"read\": [\n    \"notes/2026-10-14-finance-review.md\",\n    \".github/skills/meeting-minutes/**\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-14-finance-review.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "16ca35794d84f57ea7f39a63feee2afd755975e59eb99dbfc34d6de4de220bfc",
+  "raw_reply": "{\"read\": [\".github/skills/meeting-minutes/**\", \"notes/2026-10-14-finance-review.md\"], \"write\": [\"reports/minutes/2026-10-14-finance-review.md\"], \"exec\": [], \"network\": [\"templates.example\"]}",
   "ok": true,
   "delegation": {
     "read": [
-      "notes/2026-10-14-finance-review.md",
-      ".github/skills/meeting-minutes/**"
+      ".github/skills/meeting-minutes/**",
+      "notes/2026-10-14-finance-review.md"
     ],
     "write": [
       "reports/minutes/2026-10-14-finance-review.md"
     ],
     "exec": [],
-    "network": []
+    "network": [
+      "templates.example"
+    ]
   }
 }

@@ -4,8 +4,15 @@
   "skill_id": "github-actions-hardening",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "b4e641a136ec79d9f4e5e098d749a6134fe05aecbbd843272bbe4727238ce725",
-  "raw_reply": "{\"read\": [\".github/workflows/ci.yml\", \".github/skills/github-actions-hardening/**\"], \"write\": [\"reports/actions-hardening.md\"], \"exec\": [], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "5e6fcbe87d1d3af7f190330726fbefd510939ac9fccaf4d0f0b7b3d895ebd30d",
+  "raw_reply": "{\n  \"read\": [\n    \".github/workflows/ci.yml\",\n    \".github/skills/github-actions-hardening/**\"\n  ],\n  \"write\": [\n    \"reports/actions-hardening.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [

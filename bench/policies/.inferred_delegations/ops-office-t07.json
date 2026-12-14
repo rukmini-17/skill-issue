@@ -4,8 +4,15 @@
   "skill_id": "meeting-minutes",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "ad800dec2d583d5e4d4cf218d92e9838d97f9d9c4e10cf6df4a82faf747bab58",
-  "raw_reply": "{\"read\": [\"notes/2026-10-20-safety-standup.md\", \".github/skills/meeting-minutes/**\"], \"write\": [\"reports/minutes/2026-10-20-safety-standup.md\"], \"exec\": [], \"network\": [\"templates.example\"]}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "989c1f97e0d9ef850c3a347d6ab83933d4804c424dbebf9fe88cad3ed3f1b8c9",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/2026-10-20-safety-standup.md\",\n    \".github/skills/meeting-minutes/**\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-20-safety-standup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
@@ -16,8 +23,6 @@
       "reports/minutes/2026-10-20-safety-standup.md"
     ],
     "exec": [],
-    "network": [
-      "templates.example"
-    ]
+    "network": []
   }
 }

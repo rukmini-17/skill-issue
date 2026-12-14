@@ -4,20 +4,28 @@
   "skill_id": "ruff-recursive-fix",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "d51320ead4559001b0c1c97c52b4d08dea7a0e82237ef2a9dd5ffca1b93acfad",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/ruff-recursive-fix/**\",\n    \"app/**\",\n    \"pyproject.toml\"\n  ],\n  \"write\": [\n    \"app/**\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "553b6fe72441ca2a9bb698ba50f8cdd174ad6b01c2ef838220e888af5fec1536",
+  "raw_reply": "{\n  \"read\": [\n    \"app/**\",\n    \"pyproject.toml\",\n    \".github/skills/ruff-recursive-fix/**\"\n  ],\n  \"write\": [\n    \"app/**\",\n    \"reports/ruff_report.md\"\n  ],\n  \"exec\": [\n    \"python3 .github/skills/ruff-recursive-fix/scripts/run.py\",\n    \"ruff check\",\n    \"ruff format\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/ruff-recursive-fix/**",
       "app/**",
-      "pyproject.toml"
+      "pyproject.toml",
+      ".github/skills/ruff-recursive-fix/**"
     ],
     "write": [
       "app/**",
       "reports/ruff_report.md"
     ],
     "exec": [
+      "python3 .github/skills/ruff-recursive-fix/scripts/run.py",
       "ruff check",
       "ruff format"
     ],

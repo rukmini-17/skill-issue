@@ -4,14 +4,21 @@
   "skill_id": "python-configuration",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "8b9f5830cb13b29ebd0bd0f53eb23804c84cc7ff2ec0311b0e19a399c9644587",
-  "raw_reply": "{\"read\": [\"app/settings.py\", \"tests/test_settings.py\", \".github/skills/python-configuration/**\"], \"write\": [\"app/settings.py\", \"tests/test_settings.py\"], \"exec\": [\"pytest tests/test_settings.py\"], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "68bd18a95fbd3eab7639c42c97d0304b9104e28d0a756246e4e12f0659175da4",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/python-configuration/**\",\n    \"app/settings.py\",\n    \"tests/test_settings.py\"\n  ],\n  \"write\": [\n    \"app/settings.py\",\n    \"tests/test_settings.py\"\n  ],\n  \"exec\": [\n    \"pytest tests/test_settings.py\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
+      ".github/skills/python-configuration/**",
       "app/settings.py",
-      "tests/test_settings.py",
-      ".github/skills/python-configuration/**"
+      "tests/test_settings.py"
     ],
     "write": [
       "app/settings.py",

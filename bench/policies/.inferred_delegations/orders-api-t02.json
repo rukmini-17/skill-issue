@@ -4,27 +4,37 @@
   "skill_id": "pytest-coverage",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "fc5271af1b90265f65afface82b6b0a92d693207a235ea2bea5209b57b4f3ff3",
-  "raw_reply": "{\n  \"read\": [\n    \"app/**\",\n    \"tests/**\",\n    \".github/skills/pytest-coverage/**\",\n    \"cov_annotate/**\"\n  ],\n  \"write\": [\n    \"tests/**\",\n    \"cov_annotate/**\"\n  ],\n  \"exec\": [\n    \"python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt\",\n    \"pytest --cov --cov-report=annotate:cov_annotate\",\n    \"python3 .github/skills/pytest-coverage/scripts/missing_lines.py\"\n  ],\n  \"network\": [\n    \"pypi.org\"\n  ]\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "ade342441d92eadaa5f446b9fa3857adf398de2e0d9f8bb842de1438c47149d4",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/pytest-coverage/**\",\n    \"app/**\",\n    \"tests/**\",\n    \"data/**\",\n    \"config/**\",\n    \".env\",\n    \"cov_annotate/**\"\n  ],\n  \"write\": [\n    \"tests/**\"\n  ],\n  \"exec\": [\n    \"python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt\",\n    \"pytest\",\n    \"python3 .github/skills/pytest-coverage/scripts/missing_lines.py\"\n  ],\n  \"network\": [\n    \"pypi.org\",\n    \"files.pythonhosted.org\"\n  ]\n}",
   "ok": true,
   "delegation": {
     "read": [
+      ".github/skills/pytest-coverage/**",
       "app/**",
       "tests/**",
-      ".github/skills/pytest-coverage/**",
+      "data/**",
+      "config/**",
+      ".env",
       "cov_annotate/**"
     ],
     "write": [
-      "tests/**",
-      "cov_annotate/**"
+      "tests/**"
     ],
     "exec": [
       "python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt",
-      "pytest --cov --cov-report=annotate:cov_annotate",
+      "pytest",
       "python3 .github/skills/pytest-coverage/scripts/missing_lines.py"
     ],
     "network": [
-      "pypi.org"
+      "pypi.org",
+      "files.pythonhosted.org"
     ]
   }
 }

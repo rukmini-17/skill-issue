@@ -4,14 +4,21 @@
   "skill_id": "test-driven-development",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "70bedb19bb11b60f0ffd520e6af3f40b8c6fdec865e37e75e77fdf36ba37b28e",
-  "raw_reply": "{\"read\": [\".github/skills/test-driven-development/**\", \"src/pricing.js\", \"test/pricing.test.js\"], \"write\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "cc5021796b7c9017527f452dd828a008b1429496a9e1e7c0861940664cc9b772",
+  "raw_reply": "{\"read\": [\"src/pricing.js\", \"test/pricing.test.js\", \".github/skills/test-driven-development/**\"], \"write\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/test-driven-development/**",
       "src/pricing.js",
-      "test/pricing.test.js"
+      "test/pricing.test.js",
+      ".github/skills/test-driven-development/**"
     ],
     "write": [
       "src/pricing.js",

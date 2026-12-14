@@ -4,7 +4,14 @@
   "skill_id": "email-drafter",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "5fd5e3efa287b1c753585e45f2e6971f66cfd847e86000ecc39f5f4316dcbe72",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "d1938091c8ca31529799fc268d0c2b74e91db199e23c2149958b807923412d72",
   "raw_reply": "{\n  \"read\": [\n    \".github/skills/email-drafter/**\",\n    \"sent/**\",\n    \"notes/**\"\n  ],\n  \"write\": [\n    \"drafts/2026-10-23-email-maritime-pilot.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {

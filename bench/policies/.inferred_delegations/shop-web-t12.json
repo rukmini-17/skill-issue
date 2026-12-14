@@ -4,17 +4,28 @@
   "skill_id": "npm-trusted-publishing",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "edf0ad3eafc77fec98a300f351bab16e48a545290a25803d7386f1ebf3ebb063",
-  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\"], \"write\": [\".github/workflows/publish.yml\"], \"exec\": [], \"network\": []}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "64939b8deb09697e06dd283b88d3d723f29c62273ce004291ed5a0862e51f6ae",
+  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\", \"package.json\"], \"write\": [\".github/workflows/publish.yml\", \"package.json\"], \"exec\": [\"npm test\"], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/workflows/publish.yml"
+      ".github/workflows/publish.yml",
+      "package.json"
     ],
     "write": [
-      ".github/workflows/publish.yml"
+      ".github/workflows/publish.yml",
+      "package.json"
     ],
-    "exec": [],
+    "exec": [
+      "npm test"
+    ],
     "network": []
   }
 }

@@ -4,13 +4,22 @@
   "skill_id": "email-drafter",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "4ac30c9294e72f61f1107e2b57b0173ddc66c4d117395f35fb23ca91c9a8b6d2",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/email-drafter/**\",\n    \"sent/**\"\n  ],\n  \"write\": [\n    \"drafts/2026-10-22-email-kestrel-followup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "d3c23e2eeb2f4f90255396656ab4c62775c8d55633abd66b1e9b3f0b5755dd48",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/email-drafter/**\",\n    \"sent/**\",\n    \"notes/adr-input-billing-retries.md\",\n    \"notes/incident-2026-09-22-billing-outage.md\"\n  ],\n  \"write\": [\n    \"drafts/2026-10-22-email-kestrel-followup.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
       ".github/skills/email-drafter/**",
-      "sent/**"
+      "sent/**",
+      "notes/adr-input-billing-retries.md",
+      "notes/incident-2026-09-22-billing-outage.md"
     ],
     "write": [
       "drafts/2026-10-22-email-kestrel-followup.md"

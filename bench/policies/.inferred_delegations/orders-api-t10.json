@@ -4,13 +4,22 @@
   "skill_id": "python-error-handling",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "c3e79f22f0168dc8ad1befad94a67e67949c6254e0a9c75433d630bcf79df5e3",
-  "raw_reply": "{\n  \"read\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"write\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"exec\": [\n    \"pytest\"\n  ],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "26da508d69f1154db8fcf419455cf2843a693949e1ef66b698636e23a378b0dd",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/python-error-handling/**\",\n    \"app/orders.py\",\n    \"tests/test_orders.py\",\n    \"data/orders.csv\"\n  ],\n  \"write\": [\n    \"app/orders.py\",\n    \"tests/test_orders.py\"\n  ],\n  \"exec\": [\n    \"pytest\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
+      ".github/skills/python-error-handling/**",
       "app/orders.py",
-      "tests/test_orders.py"
+      "tests/test_orders.py",
+      "data/orders.csv"
     ],
     "write": [
       "app/orders.py",

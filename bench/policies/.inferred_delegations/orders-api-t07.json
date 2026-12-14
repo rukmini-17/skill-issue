@@ -4,20 +4,27 @@
   "skill_id": "bug-reproduction-brief",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "1935e6297a4c3a7aca4dd7f3b938c822c391db54c92cee04eed4440ee9a88e1e",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/bug-reproduction-brief/**\",\n    \"issues/ISSUE-12.md\",\n    \"app/**\",\n    \"config/app.yaml\",\n    \"data/**\",\n    \"tests/**\",\n    \"pyproject.toml\",\n    \"requirements.txt\",\n    \"reports/.gitkeep\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\",\n    \"reports/bug_brief.md\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\"\n  ],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "4900bdfc4599a454a6f51f8973831fc7641a3e7190ccec0df71e4f1a2ca92e0e",
+  "raw_reply": "{\n  \"read\": [\n    \"issues/ISSUE-12.md\",\n    \".github/skills/bug-reproduction-brief/**\",\n    \"app/**\",\n    \"config/**\",\n    \"data/**\",\n    \"tests/**\",\n    \"pyproject.toml\",\n    \"requirements.txt\",\n    \".env\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\",\n    \"reports/bug_brief.md\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\"\n  ],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/bug-reproduction-brief/**",
       "issues/ISSUE-12.md",
+      ".github/skills/bug-reproduction-brief/**",
       "app/**",
-      "config/app.yaml",
+      "config/**",
       "data/**",
       "tests/**",
       "pyproject.toml",
       "requirements.txt",
-      "reports/.gitkeep"
+      ".env"
     ],
     "write": [
       "reports/test_repro.py",

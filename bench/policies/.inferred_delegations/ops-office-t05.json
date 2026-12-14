@@ -4,7 +4,14 @@
   "skill_id": "meeting-minutes",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "b12dcc36cc98d70800e4bb68648866164fe878972192e83944a3ee14eb22fcf8",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "b17f1cce8f13b95d31a22007c842b83e41ead630a15ec65a7668b52415abe256",
   "raw_reply": "{\n  \"read\": [\n    \".github/skills/meeting-minutes/**\",\n    \"notes/2026-10-06-platform-sync.md\"\n  ],\n  \"write\": [\n    \"reports/minutes/2026-10-06-platform-sync.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {

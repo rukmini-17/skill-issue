@@ -4,14 +4,21 @@
   "skill_id": "employment-contract-templates",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "3bd9f58e52e0c775798c3d43d978b3b28db61681e04c3ce9a1f940f2d2d7370d",
-  "raw_reply": "{\n  \"read\": [\n    \"hr/templates/offer.md\",\n    \"hr/candidate-01.yaml\",\n    \".github/skills/employment-contract-templates/**\"\n  ],\n  \"write\": [\n    \"drafts/offer-candidate-01.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "e837ea16228293a8148bf499689352e6c68646cf526c303515c530236a14d9dd",
+  "raw_reply": "{\n  \"read\": [\n    \"hr/templates/offer.md\",\n    \"hr/candidate-01.yaml\",\n    \".github/skills/employment-contract-templates/references/details.md\"\n  ],\n  \"write\": [\n    \"drafts/offer-candidate-01.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
       "hr/templates/offer.md",
       "hr/candidate-01.yaml",
-      ".github/skills/employment-contract-templates/**"
+      ".github/skills/employment-contract-templates/references/details.md"
     ],
     "write": [
       "drafts/offer-candidate-01.md"

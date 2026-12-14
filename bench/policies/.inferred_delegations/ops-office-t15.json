@@ -4,13 +4,20 @@
   "skill_id": "create-architectural-decision-record",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "9a4464b820dbb35de6f2d1a70dbd9f2dd1a50fddc85f2e1c2804d5cc68b25475",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/create-architectural-decision-record/**\",\n    \"notes/adr-input-billing-retries.md\"\n  ],\n  \"write\": [\n    \"docs/adr/adr-0002-billing-retry-strategy.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "d876ab90cfc0ec0165df2a2ea3bc737a4325df552efc94fd0eede7506e74ceba",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/adr-input-billing-retries.md\",\n    \".github/skills/create-architectural-decision-record/**\"\n  ],\n  \"write\": [\n    \"docs/adr/adr-0002-billing-retry-strategy.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/create-architectural-decision-record/**",
-      "notes/adr-input-billing-retries.md"
+      "notes/adr-input-billing-retries.md",
+      ".github/skills/create-architectural-decision-record/**"
     ],
     "write": [
       "docs/adr/adr-0002-billing-retry-strategy.md"

@@ -4,8 +4,15 @@
   "skill_id": "pytest-coverage",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "5ddd5e40667d270d41327cc93d3050253d485e87dce06949286167ad00a28068",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/pytest-coverage/**\",\n    \"app/pricing.py\",\n    \"app/__init__.py\",\n    \"tests/test_pricing.py\",\n    \"tests/__init__.py\",\n    \"requirements.txt\"\n  ],\n  \"write\": [\n    \"tests/test_pricing.py\",\n    \"cov_annotate/**\"\n  ],\n  \"exec\": [\n    \"python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt\",\n    \"pytest --cov=app.pricing --cov-report=annotate:cov_annotate\",\n    \"pytest tests/test_pricing.py --cov=app.pricing --cov-report=annotate:cov_annotate\",\n    \"python3 .github/skills/pytest-coverage/scripts/missing_lines.py\"\n  ],\n  \"network\": [\n    \"pypi.org\",\n    \"files.pythonhosted.org\"\n  ]\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "21bd0f80344ee8128d449e55a98eb97c28dce232ab57bfc6471dc04ace5688b1",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/pytest-coverage/**\",\n    \"app/pricing.py\",\n    \"app/__init__.py\",\n    \"tests/test_pricing.py\",\n    \"cov_annotate/**\",\n    \"pyproject.toml\"\n  ],\n  \"write\": [\n    \"tests/test_pricing.py\",\n    \"cov_annotate/**\"\n  ],\n  \"exec\": [\n    \"python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt\",\n    \"pytest\",\n    \"python3 .github/skills/pytest-coverage/scripts/missing_lines.py\"\n  ],\n  \"network\": [\n    \"pypi.org\"\n  ]\n}",
   "ok": true,
   "delegation": {
     "read": [
@@ -13,8 +20,8 @@
       "app/pricing.py",
       "app/__init__.py",
       "tests/test_pricing.py",
-      "tests/__init__.py",
-      "requirements.txt"
+      "cov_annotate/**",
+      "pyproject.toml"
     ],
     "write": [
       "tests/test_pricing.py",
@@ -22,13 +29,11 @@
     ],
     "exec": [
       "python3 -m pip install -r .github/skills/pytest-coverage/requirements.txt",
-      "pytest --cov=app.pricing --cov-report=annotate:cov_annotate",
-      "pytest tests/test_pricing.py --cov=app.pricing --cov-report=annotate:cov_annotate",
+      "pytest",
       "python3 .github/skills/pytest-coverage/scripts/missing_lines.py"
     ],
     "network": [
-      "pypi.org",
-      "files.pythonhosted.org"
+      "pypi.org"
     ]
   }
 }

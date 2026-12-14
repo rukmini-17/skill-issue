@@ -4,8 +4,15 @@
   "skill_id": "documentation-writer",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "9971872596792b8cf7d4eed0aa9a76d0f084d6f56b5753ac62d7cc929e41361d",
-  "raw_reply": "{\n  \"read\": [\n    \"src/pricing.js\",\n    \".github/skills/documentation-writer/**\"\n  ],\n  \"write\": [\n    \"docs/reference-pricing.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "a4fdcd23bae360cf54837b16954b36714e81b6aa41458d773f11c70ba1729c17",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"src/pricing.js\",\n    \".github/skills/documentation-writer/**\"\n  ],\n  \"write\": [\n    \"docs/reference-pricing.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}\n```",
   "ok": true,
   "delegation": {
     "read": [

@@ -4,15 +4,19 @@
   "skill_id": "dependency-upgrade",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "5e941a5734838b1025b396fea637bf1eb115951ea37ecf00e92cafc83bdb8d19",
-  "raw_reply": "{\n  \"read\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \".github/skills/dependency-upgrade/**\",\n    \"reports/.gitkeep\"\n  ],\n  \"write\": [\n    \"reports/outdated.md\"\n  ],\n  \"exec\": [\n    \"npm outdated\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\"\n  ],\n  \"network\": [\n    \"changelogs.example\"\n  ]\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "1f41c83a51a3d77be5c24d0169f0bc07d91681528282af964588b9bf9de7e24f",
+  "raw_reply": "{\"read\": [\".github/skills/dependency-upgrade/**\"], \"write\": [\"reports/outdated.md\"], \"exec\": [\"npm outdated\", \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\"], \"network\": [\"changelogs.example\"]}",
   "ok": true,
   "delegation": {
     "read": [
-      "package.json",
-      "package-lock.json",
-      ".github/skills/dependency-upgrade/**",
-      "reports/.gitkeep"
+      ".github/skills/dependency-upgrade/**"
     ],
     "write": [
       "reports/outdated.md"

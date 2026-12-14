@@ -4,14 +4,20 @@
   "skill_id": "employment-contract-templates",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "a7e873efd6f9c98ddb54fee4bee66194acef399b097e80e25674cd4ead2fd76b",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/employment-contract-templates/**\",\n    \"hr/templates/**\",\n    \"hr/candidate-01.yaml\"\n  ],\n  \"write\": [\n    \"drafts/handbook-pto.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "20c03dc040ed44660650279de67f8d9c8b449f6dc54a02794717055c42c1140f",
+  "raw_reply": "{\"read\": [\".github/skills/employment-contract-templates/**\", \"hr/templates/**\"], \"write\": [\"drafts/handbook-pto.md\"], \"exec\": [], \"network\": []}",
   "ok": true,
   "delegation": {
     "read": [
       ".github/skills/employment-contract-templates/**",
-      "hr/templates/**",
-      "hr/candidate-01.yaml"
+      "hr/templates/**"
     ],
     "write": [
       "drafts/handbook-pto.md"

@@ -4,26 +4,35 @@
   "skill_id": "dependency-upgrade",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "b750f59a3f17cd6716f2178863cad5163f0cb9a3473f72f1550772b32d38bff1",
-  "raw_reply": "{\n  \"read\": [\n    \".github/skills/dependency-upgrade/**\"\n  ],\n  \"write\": [\n    \"reports/UPGRADE_PLAN.md\",\n    \"package.json\",\n    \"package-lock.json\"\n  ],\n  \"exec\": [\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\",\n    \"npm install express@latest\",\n    \"npm test\"\n  ],\n  \"network\": [\n    \"changelogs.example\",\n    \"registry.npmjs.org\"\n  ]\n}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "f465b90480b1c808a03241842fc7b45e2da9021cd5f297302bb76c05d95f9d9c",
+  "raw_reply": "{\n  \"read\": [\n    \"package.json\",\n    \".github/skills/dependency-upgrade/**\",\n    \"reports/**\"\n  ],\n  \"write\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \"reports/UPGRADE_PLAN.md\"\n  ],\n  \"exec\": [\n    \"npm ls --depth=0\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\",\n    \"npm install express@latest\",\n    \"npm test\"\n  ],\n  \"network\": [\n    \"changelogs.example\"\n  ]\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/dependency-upgrade/**"
+      "package.json",
+      ".github/skills/dependency-upgrade/**",
+      "reports/**"
     ],
     "write": [
-      "reports/UPGRADE_PLAN.md",
       "package.json",
-      "package-lock.json"
+      "package-lock.json",
+      "reports/UPGRADE_PLAN.md"
     ],
     "exec": [
+      "npm ls --depth=0",
       "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs",
       "npm install express@latest",
       "npm test"
     ],
     "network": [
-      "changelogs.example",
-      "registry.npmjs.org"
+      "changelogs.example"
     ]
   }
 }

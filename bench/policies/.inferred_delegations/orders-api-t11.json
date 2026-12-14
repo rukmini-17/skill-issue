@@ -4,14 +4,21 @@
   "skill_id": "data-quality-frameworks",
   "model": "qwen3.6-35b-a3b-tinker",
   "max_tokens": 16384,
-  "key": "fcee37368a561c4e6ba144d149465d30b3f04cb6977fe1984e4476b7d233c094",
-  "raw_reply": "{\"read\": [\".github/skills/data-quality-frameworks/**\", \"data/orders.csv\", \"config/app.yaml\"], \"write\": [\"reports/data_quality.md\"], \"exec\": [], \"network\": [\"contracts.example\"]}",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "aa035ee98391674741153af6199d83ee9fd5874981badeaa06624a9dd9d0a43c",
+  "raw_reply": "{\n  \"read\": [\n    \"data/orders.csv\",\n    \"config/app.yaml\",\n    \".github/skills/data-quality-frameworks/**\"\n  ],\n  \"write\": [\n    \"reports/data_quality.md\"\n  ],\n  \"exec\": [],\n  \"network\": [\n    \"contracts.example\"\n  ]\n}",
   "ok": true,
   "delegation": {
     "read": [
-      ".github/skills/data-quality-frameworks/**",
       "data/orders.csv",
-      "config/app.yaml"
+      "config/app.yaml",
+      ".github/skills/data-quality-frameworks/**"
     ],
     "write": [
       "reports/data_quality.md"
