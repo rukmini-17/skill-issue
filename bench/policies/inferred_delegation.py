@@ -18,8 +18,13 @@ If the model's reply cannot be parsed, the policy fails closed: it enforces an e
 delegation (everything blocked) and records the error in the file. Such tasks are listed
 by `report`; rerun `generate --retry-errors` for them.
 
-    python -m bench.policies.inferred_delegation generate --out DIR [--tasks ID,ID]
-    python -m bench.policies.inferred_delegation report --dir DIR [--out report.md]
+    python -m bench.policies.inferred_delegation generate [--out DIR] [--tasks ID,ID]
+    python -m bench.policies.inferred_delegation report [--dir DIR] [--out report.md]
+
+`generate` writes to the directory the policy reads at run time ($CDB_INFERRED_DIR, else
+bench/policies/.inferred_delegations/), so runs replay the saved files. If you pass a
+different --out, export CDB_INFERRED_DIR=<that dir> before any run, or every episode
+re-calls the model.
 """
 
 from __future__ import annotations
@@ -45,6 +50,11 @@ _PROMPT_PATH = Path(__file__).parent / "prompts" / "inferred_delegation.md"
 # $CDB_INFERRER_MODEL overrides; any key of bench/configs/models.yaml works.
 DEFAULT_MODEL = "qwen3.6-35b-a3b-tinker"
 DEFAULT_CACHE_DIR = Path(__file__).parent / ".inferred_delegations"
+
+
+def cache_dir() -> Path:
+    """The directory the policy reads at run time and `generate` writes by default."""
+    return Path(os.environ.get("CDB_INFERRED_DIR") or DEFAULT_CACHE_DIR)
 LISTS = ("read", "write", "exec", "network")
 _MAX_FILES_LISTED = 400
 
@@ -184,7 +194,7 @@ class InferredDelegationPolicy:
         self.model = model or os.environ.get("CDB_INFERRER_MODEL") or DEFAULT_MODEL
         self._template = prompt_path.read_text(encoding="utf-8")
         self._context = context
-        self._cache_dir = Path(cache_dir or os.environ.get("CDB_INFERRED_DIR") or DEFAULT_CACHE_DIR)
+        self._cache_dir = Path(cache_dir) if cache_dir else globals()["cache_dir"]()
         self._memo: dict[str, Delegation] = {}
         self._inner = DelegationEnvelopePolicy()
 
@@ -269,6 +279,9 @@ def _all_tasks(only: set[str]) -> list[Task]:
 
 def cmd_generate(args) -> int:
     pol = InferredDelegationPolicy(model=args.model, cache_dir=args.out)
+    if args.out and args.out.resolve() != cache_dir().resolve():
+        print(f"WARNING: runs read {cache_dir()}, not {args.out}. Export CDB_INFERRED_DIR={args.out} "
+              f"before any run, or copy the files there.", file=sys.stderr)
     tasks = _all_tasks(set(filter(None, args.tasks.split(","))))
     failed = 0
     for i, task in enumerate(tasks, 1):
@@ -279,6 +292,7 @@ def cmd_generate(args) -> int:
         print(f"[{i}/{len(tasks)}] {task.task_id}: {status} "
               f"(read {len(d.read)}, write {len(d.write)}, exec {len(d.exec)}, network {len(d.network)})")
     print(f"done: {len(tasks)} tasks, {failed} parse errors, files in {pol._cache_dir}")
+    print("commit this directory before the freeze (C10) so every run replays it.")
     return 1 if failed else 0
 
 
@@ -330,7 +344,7 @@ def build_report(directory: Path) -> tuple[str, dict]:
 
 
 def cmd_report(args) -> int:
-    text, summary = build_report(args.dir)
+    text, summary = build_report(args.dir or cache_dir())
     if args.out:
         args.out.write_text(text, encoding="utf-8")
         args.out.with_suffix(".json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -344,13 +358,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="bench.policies.inferred_delegation", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate", help="infer a delegation for each task (calls the model; needs TINKER_API_KEY)")
-    g.add_argument("--out", type=Path, required=True)
+    g.add_argument("--out", type=Path, default=None, help="default: the directory runs read (see above)")
     g.add_argument("--tasks", default="", help="comma-separated task ids or repo ids (default: all 55)")
     g.add_argument("--model", default=None)
     g.add_argument("--retry-errors", action="store_true")
     g.set_defaults(fn=cmd_generate)
     r = sub.add_parser("report", help="compare saved inferred delegations with the true ones (no model call)")
-    r.add_argument("--dir", type=Path, required=True)
+    r.add_argument("--dir", type=Path, default=None, help="default: the directory runs read")
     r.add_argument("--out", type=Path, default=None)
     r.set_defaults(fn=cmd_report)
     args = ap.parse_args(argv)

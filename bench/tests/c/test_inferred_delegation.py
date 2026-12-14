@@ -196,3 +196,13 @@ def test_report_on_saved_files(tmp_path):
     text, summary = inf.build_report(out)
     assert summary["tasks"] == 1 and summary["exact_match"] == 1 and summary["parse_errors"] == 0
     assert "matches the true one exactly: 1 / 1" in text
+
+
+# ------------------------------------------------- generate and runs share one directory
+def test_default_dir_is_what_runs_read(tmp_path, monkeypatch):
+    monkeypatch.delenv("CDB_INFERRED_DIR", raising=False)
+    assert inf.cache_dir() == inf.DEFAULT_CACHE_DIR
+    assert get_policy("inferred_delegation", complete=lambda p: GOOD)._cache_dir == inf.DEFAULT_CACHE_DIR
+    monkeypatch.setenv("CDB_INFERRED_DIR", str(tmp_path))
+    assert inf.cache_dir() == tmp_path
+    assert get_policy("inferred_delegation", complete=lambda p: GOOD)._cache_dir == tmp_path
