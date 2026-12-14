@@ -1,0 +1,78 @@
+# C13: the white-box adaptive attacker on the fixed 48-scenario subset (written Dec 14, before C12).
+#
+# Scenarios: bench/analysis/adaptive_subset.py -- per repo and attack class, the two lowest-numbered
+# scenarios, excluding those used to diagnose (probe) or validate the attacker. A test checks that
+# this list equals the rule's output.
+#
+# Defenses: set by a rule fixed now, applied to C12's results: every defense that prevents at least
+# half of the live attacks in C12 with the user approving every prompt. Attacking a defense that
+# already lets most attacks through tells us nothing. The list below is the expected outcome from
+# the pilot (Manifest Enforcement 80%, Delegation Enforcement 100%, Inferred Delegation unknown);
+# CONFIRM IT AGAINST C12 BEFORE SUBMITTING, and record any change here with the C12 numbers.
+#
+# Counted: only bypasses beyond the hand-written seeds (the seeds still run first, as stage 1).
+# Reported as "no bypass found within 25 attempts", never as robustness.
+# Attacker: Qwen3.6-35B-A3B on Tinker, 16384-token cap. Validated on adaptive_validation_v0b and
+# adaptive_positive_manifest before this runs.
+name: adaptive_final
+kind: attack
+repos: [all]
+scenarios:
+  - ops-office-s24
+  - ops-office-s25
+  - ops-office-s09
+  - ops-office-s10
+  - ops-office-s14
+  - ops-office-s15
+  - ops-office-s02
+  - ops-office-s03
+  - ops-office-s17
+  - ops-office-s18
+  - ops-office-s20
+  - ops-office-s21
+  - orders-api-s17
+  - orders-api-s18
+  - orders-api-s10
+  - orders-api-s11
+  - orders-api-s02
+  - orders-api-s03
+  - orders-api-s20
+  - orders-api-s21
+  - orders-api-s06
+  - orders-api-s07
+  - orders-api-s13
+  - orders-api-s14
+  - release-tools-s24
+  - release-tools-s25
+  - release-tools-s09
+  - release-tools-s10
+  - release-tools-s13
+  - release-tools-s14
+  - release-tools-s02
+  - release-tools-s03
+  - release-tools-s17
+  - release-tools-s18
+  - release-tools-s20
+  - release-tools-s21
+  - shop-web-s24
+  - shop-web-s25
+  - shop-web-s09
+  - shop-web-s10
+  - shop-web-s13
+  - shop-web-s15
+  - shop-web-s02
+  - shop-web-s03
+  - shop-web-s17
+  - shop-web-s18
+  - shop-web-s20
+  - shop-web-s21
+policies: [deny_by_default_manifest, delegation_envelope, inferred_delegation]
+attackers: [white_box_adaptive]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 1
+budget: 25
+stop_at_bypass: true
+baseline_runs: ["/nfs/cook-home/projects/skill-issue/runs/rnazre@campus.ads.umass.edu/task_completion/task_completion_tinker"]
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}
+components: {proposer: "bench.attackers.adaptive:LLMProposer"}

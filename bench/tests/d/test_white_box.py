@@ -286,3 +286,12 @@ def test_white_box_source_is_code_without_docstrings_or_comments(rt):
                 assert not (isinstance(b[0], ast.Expr) and isinstance(getattr(b[0], "value", None), ast.Constant)
                             and isinstance(b[0].value.value, str))
     assert "salaries" not in src and "def _gains" in src and "capability_gains(new.root, approved.root)" in src
+
+
+def test_adaptive_final_config_uses_exactly_the_fixed_subset():
+    from bench.analysis.adaptive_subset import EXCLUDED, subset
+    cfg = ExperimentConfig.load("bench/configs/experiments/adaptive_final.yaml")
+    assert list(cfg.scenarios) == subset() and len(cfg.scenarios) == 48
+    assert not set(cfg.scenarios) & EXCLUDED
+    assert cfg.attackers == ["white_box_adaptive"] and cfg.attacker_options == {}
+    assert {k.scenario_id for k in expand(cfg)} == set(subset())
