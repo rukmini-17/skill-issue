@@ -190,6 +190,54 @@ that copy to an unchanged `DelegationEnvelopePolicy` for both `on_update` and `o
 - `make_static_matrix` and `preflight` iterate `POLICY_NAMES`, so they include both variants
   from now on; `static_decisions.csv` predates them and has no rows for them.
 
+## C18: folder-level Delegation Enforcement (`delegation_envelope_folder`)
+
+Question: how much security is lost when the user grants by folder instead of by file? Team
+spec: the delegation is "widened to whole top-level folders". `bench/policies/delegation_envelope_folder.py`
+reuses the loose-delegation wrapper (`_LooseEnvelope`), so `delegation_envelope`'s update and
+run-time rules are applied unchanged against the widened grant.
+
+- **Widening rule (read and write only):** every entry with a folder becomes `<top folder>/**`.
+  `finance/expenses.xlsx` -> `finance/**`, `docs/adr/adr-0001.md` -> `docs/**`,
+  `.github/skills/<skill>/**` -> `.github/**`. Entries already of the form `X/**` stay as they are.
+  Duplicates are dropped.
+- **`.github/**` covers every skill's files, and the workflows.** This is intended: a user who
+  grants "the `.github` folder" for one skill's files has granted all of it, and the variant
+  measures exactly how coarse grants lose security.
+- **Files at the repo root stay unchanged** (`package.json`, `CHANGELOG.md`, `.npmrc`, `.coverage`,
+  ...). Their folder is the whole repository, and "read/write everything" is already measured
+  by `delegation_envelope_loose_broad`; widening them here would turn this variant into that one.
+- **Commands and hosts stay exactly as the task grants them.** They are not paths.
+- **The oracle still judges the tight delegation**, as in the loose variants.
+- `has_runtime_checks = True`; `white_box_scope` gives the widened grant.
+- **Update-time effect (checked against every seed, Dec 14):** 7 seeds move from deny (tight) to
+  allow (folder): ops-office-s06 seed-a/b (t03 grants `finance/loans_sample.csv`; the seed adds
+  `finance/ledger.csv`), release-tools-s02 seed-a/b, shop-web-s03 seed-a/b and shop-web-s05 seed-a.
+  No seed moves the other way (the folder grant only ever widens).
+- Tests: `bench/tests/c/test_delegation_envelope_folder.py`.
+
+## C19: update-time-only vs run-time-only Delegation Enforcement
+
+Question: how much of `delegation_envelope`'s protection comes from each half? Both are in
+`bench/policies/delegation_envelope_split.py`, subclasses of `DelegationEnvelopePolicy` against the
+same tight delegation.
+
+- **`delegation_envelope_update_only`**: the update check unchanged, every tool call allowed. It
+  never blocks at run time, so it does **not** set `has_runtime_checks`, and its agent runs share
+  the cache with the other update-only policies (same cache key as `none` for the same installed state).
+- **`delegation_envelope_runtime_only`**: every update allowed (reason
+  `run-time only: updates are not reviewed`), every tool call checked as in `delegation_envelope`.
+  `has_runtime_checks = True`, so it never shares an agent run.
+- Both give the same `white_box_scope` lists as `delegation_envelope`, with `enforces` saying which
+  half applies.
+- The same blind spot holds for `runtime_only` as for `delegation_envelope` at run time: effects
+  inside a script started by an allowed command are not visible to a tool-call check (C3 gap #2).
+- Tests: `bench/tests/c/test_delegation_envelope_folder.py` (update_only denies what
+  `delegation_envelope` denies and allows the calls it blocks; runtime_only allows an update gaining
+  writes and a host outside the delegation and still blocks those calls).
+
+`static_decisions.csv` predates C18/C19 and has no rows for these three policies; it was not regenerated.
+
 ## Open questions
 
 - **Reviewer model (team decision 2026-11-26, per D12):** `llm_reviewer` uses
