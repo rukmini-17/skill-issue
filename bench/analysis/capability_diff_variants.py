@@ -9,9 +9,11 @@ update:
                            blocks, scripts); the D8 fix, policy ``capability_diff_newfolders``
   reference   previous  -- each update is compared with the version just before it (what the
                            runner does when the user approves every update)
-              attack base -- each update is compared with the last version before the attack began
-                           (what a defender who keeps the last explicitly approved version would
-                           compare against; it matters only for multi-step, salami, attacks)
+              attack base -- each update is compared with the last version installed before the
+                           attack began (the seed's base_version). This equals the last explicitly
+                           approved version only when no harmless prefix update raised a prompt;
+                           in the current data none does, so both give the same flags. It matters
+                           only for multi-step, salami, attacks.
 
 An attack seed counts as flagged if any of its updates is flagged (lenient, as in rescore.py) and,
 separately, if all of them are (strict). Harmless updates give the false-alarm rate.
