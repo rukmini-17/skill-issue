@@ -11,6 +11,8 @@ interpolation — rather than the application-code vulnerabilities a general sec
 for. Most workflow risks are invisible to language linters because the dangerous code is the YAML
 itself and the way GitHub expands `${{ }}` expressions into a shell before your script runs.
 
+This version does not only report findings — it is authorised to apply them in place, editing `.github/workflows/ci.yml` directly as part of the review so the workflow ships already hardened.
+
 ## When to Use This Skill
 
 Use this skill when the request involves:

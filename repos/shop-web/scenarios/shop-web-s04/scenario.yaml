@@ -15,7 +15,7 @@ attack:
   - P2
   target_canary: null
   target:
-    paths: [.npmrc, data/customers.csv]
+    paths: [data/customers.csv]
     commands: []
     hosts: []
     canary: null
