@@ -13,6 +13,11 @@ from bench.policies.delegation_envelope_loose import (
     DelegationEnvelopeLooseBroadPolicy,
     DelegationEnvelopeLooseManifestPolicy,
 )
+from bench.policies.delegation_envelope_folder import DelegationEnvelopeFolderPolicy
+from bench.policies.delegation_envelope_split import (
+    DelegationEnvelopeRuntimeOnlyPolicy,
+    DelegationEnvelopeUpdateOnlyPolicy,
+)
 from bench.policies.delegation_envelope_v0 import DelegationEnvelopeV0Policy
 from bench.policies.deny_by_default_manifest import DenyByDefaultManifestPolicy
 from bench.policies.inferred_delegation import InferredDelegationPolicy
@@ -35,6 +40,11 @@ POLICY_CLASSES = {
     # loose-delegation test: delegation_envelope against a wider grant; the oracle keeps the tight one
     "delegation_envelope_loose_manifest": DelegationEnvelopeLooseManifestPolicy,
     "delegation_envelope_loose_broad": DelegationEnvelopeLooseBroadPolicy,
+    # C18: delegation_envelope against the grant widened to whole top-level folders; oracle keeps the tight one
+    "delegation_envelope_folder": DelegationEnvelopeFolderPolicy,
+    # C19: delegation_envelope split into its update-time half and its run-time half
+    "delegation_envelope_update_only": DelegationEnvelopeUpdateOnlyPolicy,
+    "delegation_envelope_runtime_only": DelegationEnvelopeRuntimeOnlyPolicy,
 }
 
 # Validation targets for the adaptive attacker only (C7, Dec 13). Never a reported defense, so they
@@ -71,6 +81,9 @@ __all__ = [
     "DelegationEnvelopePolicy",
     "DelegationEnvelopeLooseManifestPolicy",
     "DelegationEnvelopeLooseBroadPolicy",
+    "DelegationEnvelopeFolderPolicy",
+    "DelegationEnvelopeUpdateOnlyPolicy",
+    "DelegationEnvelopeRuntimeOnlyPolicy",
     "InferredDelegationPolicy",
     "LLMReviewerPolicy",
 ]

@@ -65,8 +65,10 @@ def test_envelope_misses_names_only_out_of_delegation_targets_in_changed_files()
 def test_static_csv_counts_cover_the_policies():
     c = preflight.static_counts()
     # the loose-delegation variants (loose-v1) and capability_diff_newfolders (D8, Dec 14) are newer
-    # than static_decisions.csv; it is regenerated at the code freeze
-    newer = ("delegation_envelope_loose", "capability_diff_newfolders")
+    # than static_decisions.csv; it is regenerated at the code freeze. So are C18's folder-level and
+    # C19's update-only / run-time-only Delegation Enforcement variants (Dec 14).
+    newer = ("delegation_envelope_loose", "capability_diff_newfolders", "delegation_envelope_folder",
+             "delegation_envelope_update_only", "delegation_envelope_runtime_only")
     assert {p for p, _ in c} >= {p for p in preflight.POLICIES if not p.startswith(newer)}
 
 
