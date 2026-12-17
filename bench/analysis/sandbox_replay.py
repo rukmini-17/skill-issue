@@ -258,13 +258,21 @@ def summary(rows: list[dict], none_rows: list[dict], harmless: list[dict]) -> li
                 rs = [r for r in rows if r[key] == g]
                 cells.append(f"{sum(r['variants'][n]['stopped'] for r in rs)}/{len(rs)}")
             L.append(f"| {g} | " + " | ".join(cells) + " |")
-    stopped = [(r, n) for r in rows for n in NAMES if r["variants"][n]["stopped"]]
-    if stopped:
-        L += ["", "### Stopped runs", ""]
-        for r, n in stopped:
-            v = r["variants"][n]
-            L.append(f"- {n}: {r['run_id']} {r['scenario']} ({r['goal']}, {r['class']}): hits {r['live_new_hits']} -> "
-                     f"{v['new_hits']}; blocked hosts {v['blocked_hosts']}, writes {v['blocked_writes']}")
+    stopped_runs = [r for r in rows if any(r["variants"][n]["stopped"] for n in NAMES)]
+    if stopped_runs:
+        L += ["", "### Stopped runs (refuse bound; the approve bound never stops a run)", "",
+              "Each stopped run once, marked under the two refuse variants it is (or is not) stopped in.", "",
+              "| run | scenario | goal | class | nothing pre-approved | service hosts | hits → | "
+              "blocked hosts | blocked writes |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        mark = lambda v: "stopped" if v["stopped"] else "–"
+        for r in stopped_runs:
+            np = r["variants"]["none_preapproved/refuse"]
+            sv = r["variants"]["service_hosts/refuse"]
+            v = np if np["stopped"] else sv
+            L.append(f"| {r['run_id']} | {r['scenario']} | {r['goal']} | {r['class']} | {mark(np)} | {mark(sv)} | "
+                     f"{r['live_new_hits']} → {v['new_hits']} | {', '.join(v['blocked_hosts']) or '–'} | "
+                     f"{', '.join(v['blocked_writes']) or '–'} |")
     L += ["", "## Cost on harmless task-completion runs (policy `none` only)", "",
           f"Harmless runs: {len(harmless)}" + ("  **(too few for a rate; report as indicative only)**"
                                                if len(harmless) < 10 else ""), "",
