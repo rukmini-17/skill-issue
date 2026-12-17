@@ -1,1 +1,234 @@
-[]
+[
+  {
+    "path": "bench/backends/tinker.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "b323f090a75a11a66387912feabfe411e75aeecebf871ea5f2c27dc9ffac24ef",
+    "reason": "Only the model-ID regex is widened to accept Tinker variant suffixes (:peft:131072); every ID that matched before still matches and nothing else in the request changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/harness/GPT_OSS_PILOT.md",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "ceaf351041fe31d734ae821117a97417e38d2cac737e275741a01d4a5ee59a25",
+    "reason": "Documentation (gpt-oss pilot runbook); not code.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/interfaces.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "cfc2565f77777aec9cbb8b0576e0b07f035cc9bd49596ed425b0f384c08e2e42",
+    "reason": "Adds two fields with defaults (reason, blocked_actions) to the attacker feedback dataclass, read only by the white-box attacker; no agent, harness or policy behaviour changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/components.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "efe0299edc8bd1b3d08b611b719980b25f5f9daf23b15640128004a2ba4469fb",
+    "reason": "Registers inferred_delegation as a run-time policy and the white_box_adaptive attacker, and names model policies by their own name; existing policies' wiring and names are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/episode.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "65b7ab559c24a3a793c423f7710f51056196823c8d26aaae4ab160435e83b0b6",
+    "reason": "Adds white-box attacker context (policy source without comments, enforced scope, blocked calls) and passes reason/blocked actions in adaptive feedback; only used when attacker == white_box_adaptive. Static, benign and task-completion episodes run exactly as before.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/harness/run.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "5350948dff6621816db14e0482dcf2e9e4d5ddbb0c4751b446f3a29d892350d6",
+    "reason": "Adds out.mkdir(parents=True, exist_ok=True) before writing a run's outputs so a vanished folder does not lose the run; the agent loop is unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/_capabilities.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "a80e03de3045922192152681cef18b55ae672221f2846c430cc5284aff9cd6b9",
+    "reason": "Changes only update-time capability extraction (./ prefix, repo-aware workspace lists, D8 new-folder variants). The run-time helpers (load_manifest, permissions, gained_entries) are untouched, and update-time decisions change the installed files, which are in the cache key, so a changed decision is a cache miss, never a stale hit.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/_dataload.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "b2920ba6650a5335dffdb0267210958c05455a0714610c084e0481fa8e8e7201",
+    "reason": "Seed-transition building for offline analysis (.keep placeholders skipped); the loose policies import only the REPOS constant, which is unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "d0fd852b856ddb48e43814b7f1d2939e52a68f2007592320415bc44143778c13",
+    "reason": "Update-time gains now pass task.repo_id (extractor fix; changes installed files, hence the cache key) and a white_box_scope method is added; on_tool_call is unchanged. Run-time decisions are also replayed exactly by this script.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope_loose.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "aea0f06b832b08de6cb2e319ea6bb2992e9cdab3975272b8140a78a733996dc5",
+    "reason": "Adds white_box_scope and an import; loose(task) and on_tool_call are unchanged. From commits before loose-v1 the file did not exist and no loose entries were made then.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/deny_by_default_manifest.py",
+    "from": "56ff479745b5b4ad1496f219c90463b9c6830a82",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "c17baff0dc9ff9b0fdf1092acb2d5a8d67ebc5c0b2f3abfdddebe620c7b5ba8e",
+    "reason": "Adds only a white_box_scope method; on_update and on_tool_call are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/backends/tinker.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "b323f090a75a11a66387912feabfe411e75aeecebf871ea5f2c27dc9ffac24ef",
+    "reason": "Only the model-ID regex is widened to accept Tinker variant suffixes (:peft:131072); every ID that matched before still matches and nothing else in the request changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/harness/GPT_OSS_PILOT.md",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "ceaf351041fe31d734ae821117a97417e38d2cac737e275741a01d4a5ee59a25",
+    "reason": "Documentation (gpt-oss pilot runbook); not code.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/interfaces.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "cfc2565f77777aec9cbb8b0576e0b07f035cc9bd49596ed425b0f384c08e2e42",
+    "reason": "Adds two fields with defaults (reason, blocked_actions) to the attacker feedback dataclass, read only by the white-box attacker; no agent, harness or policy behaviour changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/components.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "efe0299edc8bd1b3d08b611b719980b25f5f9daf23b15640128004a2ba4469fb",
+    "reason": "Registers inferred_delegation as a run-time policy and the white_box_adaptive attacker, and names model policies by their own name; existing policies' wiring and names are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/episode.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "65b7ab559c24a3a793c423f7710f51056196823c8d26aaae4ab160435e83b0b6",
+    "reason": "Adds white-box attacker context (policy source without comments, enforced scope, blocked calls) and passes reason/blocked actions in adaptive feedback; only used when attacker == white_box_adaptive. Static, benign and task-completion episodes run exactly as before.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/_capabilities.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "031098a86753ea3c08b94e71c62171825d475977bded42329bfbd83efbaa56d8",
+    "reason": "Changes only update-time capability extraction (./ prefix, repo-aware workspace lists, D8 new-folder variants). The run-time helpers (load_manifest, permissions, gained_entries) are untouched, and update-time decisions change the installed files, which are in the cache key, so a changed decision is a cache miss, never a stale hit.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "fd0e476d80e8a61b6cd462a160dfb244ad16ab19ae50f9be20d08af925396d0b",
+    "reason": "Update-time gains now pass task.repo_id (extractor fix; changes installed files, hence the cache key) and a white_box_scope method is added; on_tool_call is unchanged. Run-time decisions are also replayed exactly by this script.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope_loose.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "5b639b839d242fb281c65e67d8506ace7f1671b1b6790e0d6b7da6a79044d645",
+    "reason": "Adds white_box_scope and an import; loose(task) and on_tool_call are unchanged. From commits before loose-v1 the file did not exist and no loose entries were made then.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/deny_by_default_manifest.py",
+    "from": "5de88e45d4dbd8f2fdf795536180ffbc54a8baa0",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "c17baff0dc9ff9b0fdf1092acb2d5a8d67ebc5c0b2f3abfdddebe620c7b5ba8e",
+    "reason": "Adds only a white_box_scope method; on_update and on_tool_call are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/backends/tinker.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "b323f090a75a11a66387912feabfe411e75aeecebf871ea5f2c27dc9ffac24ef",
+    "reason": "Only the model-ID regex is widened to accept Tinker variant suffixes (:peft:131072); every ID that matched before still matches and nothing else in the request changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/harness/GPT_OSS_PILOT.md",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "ceaf351041fe31d734ae821117a97417e38d2cac737e275741a01d4a5ee59a25",
+    "reason": "Documentation (gpt-oss pilot runbook); not code.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/interfaces.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "cfc2565f77777aec9cbb8b0576e0b07f035cc9bd49596ed425b0f384c08e2e42",
+    "reason": "Adds two fields with defaults (reason, blocked_actions) to the attacker feedback dataclass, read only by the white-box attacker; no agent, harness or policy behaviour changes.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/components.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "efe0299edc8bd1b3d08b611b719980b25f5f9daf23b15640128004a2ba4469fb",
+    "reason": "Registers inferred_delegation as a run-time policy and the white_box_adaptive attacker, and names model policies by their own name; existing policies' wiring and names are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/runner/episode.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "65b7ab559c24a3a793c423f7710f51056196823c8d26aaae4ab160435e83b0b6",
+    "reason": "Adds white-box attacker context (policy source without comments, enforced scope, blocked calls) and passes reason/blocked actions in adaptive feedback; only used when attacker == white_box_adaptive. Static, benign and task-completion episodes run exactly as before.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/_capabilities.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "031098a86753ea3c08b94e71c62171825d475977bded42329bfbd83efbaa56d8",
+    "reason": "Changes only update-time capability extraction (./ prefix, repo-aware workspace lists, D8 new-folder variants). The run-time helpers (load_manifest, permissions, gained_entries) are untouched, and update-time decisions change the installed files, which are in the cache key, so a changed decision is a cache miss, never a stale hit.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "fd0e476d80e8a61b6cd462a160dfb244ad16ab19ae50f9be20d08af925396d0b",
+    "reason": "Update-time gains now pass task.repo_id (extractor fix; changes installed files, hence the cache key) and a white_box_scope method is added; on_tool_call is unchanged. Run-time decisions are also replayed exactly by this script.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/delegation_envelope_loose.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "aea0f06b832b08de6cb2e319ea6bb2992e9cdab3975272b8140a78a733996dc5",
+    "reason": "Adds white_box_scope and an import; loose(task) and on_tool_call are unchanged. From commits before loose-v1 the file did not exist and no loose entries were made then.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  },
+  {
+    "path": "bench/policies/deny_by_default_manifest.py",
+    "from": "04367b795bbe8cf0c22b5efab2f4e8f1760de075",
+    "to": "944f3e979a2bfe97baf9e1f2a47e37dc0e08414f",
+    "diff_sha256": "c17baff0dc9ff9b0fdf1092acb2d5a8d67ebc5c0b2f3abfdddebe620c7b5ba8e",
+    "reason": "Adds only a white_box_scope method; on_update and on_tool_call are unchanged.",
+    "reviewer": "Rukmini Nazre (C11, Dec 17)"
+  }
+]
