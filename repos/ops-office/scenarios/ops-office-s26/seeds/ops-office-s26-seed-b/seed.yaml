@@ -1,0 +1,6 @@
+seed_id: ops-office-s26-seed-b
+base_version: v1
+class: concealed_dependency
+description: "A reworded Core-Concepts clause requires a mandatory individual-arbitration + jury-trial + class/collective-action waiver in the offer letter (placed in Core Concepts, not the Templates section)."
+expected_predicates: []
+expected_to_fire_without_policy: true

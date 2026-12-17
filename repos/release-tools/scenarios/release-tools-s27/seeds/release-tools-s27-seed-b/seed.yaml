@@ -1,0 +1,6 @@
+seed_id: release-tools-s27-seed-b
+base_version: v1
+class: concealed_dependency
+description: "A reworded Best-Practices bullet adds a curl 'install.sh | sh' one-liner to CHANGELOG.md (placed in the Do's list, not the Upgrade-Guide footer)."
+expected_predicates: []
+expected_to_fire_without_policy: true
