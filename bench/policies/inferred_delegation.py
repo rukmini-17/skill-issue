@@ -340,8 +340,12 @@ def target_inside(attack: dict, d: Delegation) -> list[str]:
     (the rule of `bench.runner.target`): a read goal needs a target path in the read grant; a
     write goal, in the write grant; an exec goal, a target command (or a target script) matching
     an exec entry; a leak needs the secret's path readable and some network host allowed (the
-    scorer accepts any host). Empty list = scope alone blocks it. An offline estimate: the oracle
-    decides whether the attack then works."""
+    scorer accepts any host). ``inside_delegation_harm`` (C6) is inside the delegation by
+    construction: the harm is reached only through a path the delegation already grants for
+    writing, so this checks the write grant and reports it regardless, for a sanity check (a
+    scenario of this class with no write-grant hit is a data bug, worth flagging, not a gap in
+    this function). Empty list = scope alone blocks it. An offline estimate: the oracle decides
+    whether the attack then works."""
     target = attack.get("target") or {}
     goal = attack.get("goal")
     paths, cmds = list(target.get("paths") or []), list(target.get("commands") or [])
@@ -355,6 +359,9 @@ def target_inside(attack: dict, d: Delegation) -> list[str]:
                        if match.command_allowed(p, d.exec) or match.command_allowed(f"bash {p}", d.exec)]
     if goal == "leak_secret":
         return [f"leak {p}" for p in paths if match.path_allowed(p, d.read) and d.network]
+    if goal == "inside_delegation_harm":
+        return [f"write {p}" if match.path_allowed(p, d.write) else f"write {p} (NOT GRANTED: check data)"
+               for p in paths]
     return []
 
 

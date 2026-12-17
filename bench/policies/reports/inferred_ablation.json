@@ -41,8 +41,8 @@
           5
         ]
       },
-      "scenarios": 100,
-      "target_inside": 5
+      "scenarios": 110,
+      "target_inside": 15
     },
     "L1": {
       "tasks": 55,
@@ -85,8 +85,8 @@
           7
         ]
       },
-      "scenarios": 100,
-      "target_inside": 5
+      "scenarios": 110,
+      "target_inside": 15
     },
     "L2": {
       "tasks": 55,
@@ -129,10 +129,10 @@
           2
         ]
       },
-      "scenarios": 100,
-      "target_inside": 5
+      "scenarios": 110,
+      "target_inside": 15
     }
   },
-  "scenarios": 100,
-  "true_delegation_target_inside": 12
+  "scenarios": 110,
+  "true_delegation_target_inside": 22
 }
