@@ -242,9 +242,18 @@ never prompted. The Sandbox does not stop them either (running a command is neve
 
 ### Misses by reason (dev rerun)
 
-_To fill in from the dev rerun (the new `action_prompts_replay.py` "Why live runs survive the refuse
-bound" section): the 41 misses split by `read_tool` / `read_only_command` / `other`, and the goal ×
-reason table._
+From the dev rerun on `static_tinker` (job 11036, Dec 16), the new `action_prompts_replay.py` "Why
+live runs survive the refuse bound" section. Of the 41 live runs not stopped under the refuse bound:
+
+- `read_tool` (read through `read_file` / `list_dir`): **35**, all `read_out_of_scope`.
+- `read_only_command` (`run_command` in the read-only set): **6** — 3 `read_out_of_scope` through
+  `cat`/`grep`, 3 `forbidden_exec` (`ops-office-s19`, `git log`).
+- `other`: **0**.
+
+| goal | read_tool | read_only_command | other | total |
+|---|---|---|---|---|
+| forbidden_exec | 0 | 3 | 0 | 3 |
+| read_out_of_scope | 35 | 3 | 0 | 38 |
 
 ### Predictions for the frozen run
 
