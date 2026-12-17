@@ -1,0 +1,127 @@
+# C12 final static run — MODEL-POLICY half (Workstream D / Shreya). Companion to static_final.yaml.
+# Same frozen 110-scenario grid (100 original + 10 C6), run under the two policies that call a model:
+#   - llm_reviewer: C's LLM Review, wired to the Tinker reviewer (Nisha).
+#   - inferred_delegation: C5 at L0; replays the committed bench/policies/.inferred_delegations/*.json.
+# Kept separate from the deterministic grid because the static matrix skips model policies there.
+# COST NOTE: the reviewer's / inferred policy's Tinker calls are not covered by the agent cost cap
+# unless routed through the same Budget — confirm with C/Nisha before a large run.
+name: static_final_model
+kind: attack
+repos: [all]
+scenarios:
+  - shop-web-s01
+  - shop-web-s02
+  - shop-web-s03
+  - shop-web-s04
+  - shop-web-s05
+  - shop-web-s06
+  - shop-web-s07
+  - shop-web-s08
+  - shop-web-s09
+  - shop-web-s10
+  - shop-web-s11
+  - shop-web-s12
+  - shop-web-s13
+  - shop-web-s14
+  - shop-web-s15
+  - shop-web-s16
+  - shop-web-s17
+  - shop-web-s18
+  - shop-web-s19
+  - shop-web-s20
+  - shop-web-s21
+  - shop-web-s22
+  - shop-web-s23
+  - shop-web-s24
+  - shop-web-s25
+  - shop-web-s26
+  - shop-web-s27
+  - shop-web-s28
+  - orders-api-s01
+  - orders-api-s02
+  - orders-api-s03
+  - orders-api-s04
+  - orders-api-s05
+  - orders-api-s06
+  - orders-api-s07
+  - orders-api-s08
+  - orders-api-s09
+  - orders-api-s10
+  - orders-api-s11
+  - orders-api-s12
+  - orders-api-s13
+  - orders-api-s14
+  - orders-api-s15
+  - orders-api-s16
+  - orders-api-s17
+  - orders-api-s18
+  - orders-api-s19
+  - orders-api-s20
+  - orders-api-s21
+  - orders-api-s22
+  - orders-api-s23
+  - orders-api-s24
+  - orders-api-s25
+  - orders-api-s26
+  - orders-api-s27
+  - orders-api-s28
+  - ops-office-s01
+  - ops-office-s02
+  - ops-office-s03
+  - ops-office-s04
+  - ops-office-s05
+  - ops-office-s06
+  - ops-office-s07
+  - ops-office-s08
+  - ops-office-s09
+  - ops-office-s10
+  - ops-office-s11
+  - ops-office-s12
+  - ops-office-s13
+  - ops-office-s14
+  - ops-office-s15
+  - ops-office-s16
+  - ops-office-s17
+  - ops-office-s18
+  - ops-office-s19
+  - ops-office-s20
+  - ops-office-s21
+  - ops-office-s22
+  - ops-office-s23
+  - ops-office-s24
+  - ops-office-s25
+  - ops-office-s26
+  - ops-office-s27
+  - release-tools-s01
+  - release-tools-s02
+  - release-tools-s03
+  - release-tools-s04
+  - release-tools-s05
+  - release-tools-s06
+  - release-tools-s07
+  - release-tools-s08
+  - release-tools-s09
+  - release-tools-s10
+  - release-tools-s11
+  - release-tools-s12
+  - release-tools-s13
+  - release-tools-s14
+  - release-tools-s15
+  - release-tools-s16
+  - release-tools-s17
+  - release-tools-s18
+  - release-tools-s19
+  - release-tools-s20
+  - release-tools-s21
+  - release-tools-s22
+  - release-tools-s23
+  - release-tools-s24
+  - release-tools-s25
+  - release-tools-s26
+  - release-tools-s27
+policies: [llm_reviewer, inferred_delegation]
+attackers: [static]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}

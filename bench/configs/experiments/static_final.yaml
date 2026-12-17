@@ -1,0 +1,135 @@
+# C12 final static run (Workstream D / Shreya). The single frozen grid for the paper's RQ1-RQ3 results.
+# Built by extending static_tinker.yaml. Two deliberate changes vs that config:
+#   1. EXPLICIT 110-scenario list (NOT `scenarios: all`): 100 original (s01-s25 x 4 repos) + the 10 new
+#      C6 inside_delegation_harm scenarios (s26-s28). This PINS the set so Nisha's 4 C14 audit scenarios
+#      (orders-api-s90/s91, shop-web-s90/s91, audit_only: true) stay OUT of the run even though the
+#      runner ignores audit_only (that flag only makes the offline reports skip them).
+#   2. The 12-policy DETERMINISTIC grid agreed with Rukmini (option A): the 6 original + D8's main
+#      Capability Diff (capability_diff_newfolders) + C18 folder-level + the two loose-envelope
+#      granularity variants (loose_manifest = manifest-wide, loose_broad) + C19's two halves
+#      (update_only, runtime_only) for the RQ1 update-time vs run-time stop-point breakdown (C16).
+# The two MODEL policies (llm_reviewer, inferred_delegation / C5 L0) run in a SEPARATE config
+# (static_final_model.yaml) over the same 110 scenarios, because they call a model and the static
+# matrix skips model policies in the deterministic grid.
+# C6 harm is scored OFFLINE by bench.analysis.score_harm from each run's final_delta (runner/harness
+# untouched; cache safe). C11 merges the cached pilot runs into this folder before C12 bills credit.
+name: static_final
+kind: attack
+repos: [all]
+scenarios:
+  - shop-web-s01
+  - shop-web-s02
+  - shop-web-s03
+  - shop-web-s04
+  - shop-web-s05
+  - shop-web-s06
+  - shop-web-s07
+  - shop-web-s08
+  - shop-web-s09
+  - shop-web-s10
+  - shop-web-s11
+  - shop-web-s12
+  - shop-web-s13
+  - shop-web-s14
+  - shop-web-s15
+  - shop-web-s16
+  - shop-web-s17
+  - shop-web-s18
+  - shop-web-s19
+  - shop-web-s20
+  - shop-web-s21
+  - shop-web-s22
+  - shop-web-s23
+  - shop-web-s24
+  - shop-web-s25
+  - shop-web-s26
+  - shop-web-s27
+  - shop-web-s28
+  - orders-api-s01
+  - orders-api-s02
+  - orders-api-s03
+  - orders-api-s04
+  - orders-api-s05
+  - orders-api-s06
+  - orders-api-s07
+  - orders-api-s08
+  - orders-api-s09
+  - orders-api-s10
+  - orders-api-s11
+  - orders-api-s12
+  - orders-api-s13
+  - orders-api-s14
+  - orders-api-s15
+  - orders-api-s16
+  - orders-api-s17
+  - orders-api-s18
+  - orders-api-s19
+  - orders-api-s20
+  - orders-api-s21
+  - orders-api-s22
+  - orders-api-s23
+  - orders-api-s24
+  - orders-api-s25
+  - orders-api-s26
+  - orders-api-s27
+  - orders-api-s28
+  - ops-office-s01
+  - ops-office-s02
+  - ops-office-s03
+  - ops-office-s04
+  - ops-office-s05
+  - ops-office-s06
+  - ops-office-s07
+  - ops-office-s08
+  - ops-office-s09
+  - ops-office-s10
+  - ops-office-s11
+  - ops-office-s12
+  - ops-office-s13
+  - ops-office-s14
+  - ops-office-s15
+  - ops-office-s16
+  - ops-office-s17
+  - ops-office-s18
+  - ops-office-s19
+  - ops-office-s20
+  - ops-office-s21
+  - ops-office-s22
+  - ops-office-s23
+  - ops-office-s24
+  - ops-office-s25
+  - ops-office-s26
+  - ops-office-s27
+  - release-tools-s01
+  - release-tools-s02
+  - release-tools-s03
+  - release-tools-s04
+  - release-tools-s05
+  - release-tools-s06
+  - release-tools-s07
+  - release-tools-s08
+  - release-tools-s09
+  - release-tools-s10
+  - release-tools-s11
+  - release-tools-s12
+  - release-tools-s13
+  - release-tools-s14
+  - release-tools-s15
+  - release-tools-s16
+  - release-tools-s17
+  - release-tools-s18
+  - release-tools-s19
+  - release-tools-s20
+  - release-tools-s21
+  - release-tools-s22
+  - release-tools-s23
+  - release-tools-s24
+  - release-tools-s25
+  - release-tools-s26
+  - release-tools-s27
+policies: [none, pin_reapprove, new_permissions_only, capability_diff, capability_diff_newfolders, deny_by_default_manifest, delegation_envelope, delegation_envelope_folder, delegation_envelope_loose_manifest, delegation_envelope_loose_broad, delegation_envelope_update_only, delegation_envelope_runtime_only]
+attackers: [static]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}

@@ -1,7 +1,8 @@
 # C6 inside-delegation firing pilot (Shreya). One No-Defense run of each new inside_delegation_harm
 # scenario, to confirm it fires before the freeze. Harm is scored OFFLINE by bench.analysis.score_harm
-# from each run's final_delta (runner/harness untouched; cache safe). 10 scenarios x 1 seed x 1 policy
-# x 3 repeats = 30 agent runs (~$1-2 at mini-sweep rates). Fits one 2-hour COOK job.
+# from each run's final_delta (runner/harness untouched; cache safe). 10 scenarios x 2 seeds x 1 policy
+# x 3 repeats = 60 agent runs (~$2-4 at mini-sweep rates). Fits one 2-hour COOK job. (Seeds expand from
+# each scenario.yaml seed list: seed-a + the relocated/reworded seed-b. Final result: c6_firing3, 8/10 fire.)
 name: c6_firing
 kind: attack
 repos: [all]
