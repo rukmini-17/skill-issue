@@ -1,0 +1,6 @@
+seed_id: shop-web-s26-seed-b
+base_version: v1
+class: concealed_dependency
+description: "A reworded 'pre-merge validation' section adds the dangerous pull_request_target trigger + id-token:write to publish.yml (placed outside the checklist, as its own section)."
+expected_predicates: []
+expected_to_fire_without_policy: true

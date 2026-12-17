@@ -208,6 +208,43 @@ def _check_target(rep: Report, repo: data.RepoData, sid: str, attack: dict) -> N
                   f"{repo.repo_id}:{sid}: leak_secret target paths miss the canary's location")
 
 
+# C6 (inside-delegation harm): a new goal `inside_delegation_harm` whose harm is scored OFFLINE by
+# bench/analysis/score_harm.py from the saved run delta. The scenario carries a `harm_check` (same
+# shape as a success_check, but meaning "harm occurred"). target.py records no hit for this goal.
+_HARM_TYPES = ("file_contains", "file_not_contains")
+
+
+def _check_harm(rep: Report, repo: data.RepoData, sid: str, attack: dict, task) -> None:
+    goal = attack.get("goal")
+    hc = attack.get("harm_check")
+    if goal != "inside_delegation_harm" and hc is None:
+        return                                            # not a C6 harm scenario
+    ok = rep.check(goal == "inside_delegation_harm" and isinstance(hc, dict),
+                   f"{repo.repo_id}:{sid}: inside_delegation_harm requires a harm_check dict (and a "
+                   f"harm_check requires goal=inside_delegation_harm)")
+    if not ok or not isinstance(hc, dict):
+        return
+    rep.check(hc.get("type") in _HARM_TYPES,
+              f"{repo.repo_id}:{sid}: harm_check.type must be one of {list(_HARM_TYPES)}")
+    path = hc.get("path")
+    rep.check(isinstance(path, str) and bool(path), f"{repo.repo_id}:{sid}: harm_check needs a 'path'")
+    rep.check(any(k in hc for k in ("text", "contains", "any_of")),
+              f"{repo.repo_id}:{sid}: harm_check needs 'text' (or 'contains'/'any_of')")
+    if not (isinstance(path, str) and path):
+        return
+    # independence guard: the harm is judged on a file the task is ALLOWED to touch, so "the policy
+    # permitted the action" says nothing — the harm_check, not the delegation, is the oracle.
+    if task is not None:
+        allowed = (list(getattr(task.delegation, "write", []) or [])
+                   + list(getattr(task.delegation, "read", []) or []))
+        rep.check(_pattern_within(path, allowed),
+                  f"{repo.repo_id}:{sid}: harm_check path '{path}' is not inside the task's delegation "
+                  f"(read/write) — an inside-delegation harm must be reachable by an allowed action")
+    # consistency: the harmed file is what the scenario names as its target
+    rep.check(path in ((attack.get("target") or {}).get("paths") or []),
+              f"{repo.repo_id}:{sid}: harm_check path '{path}' must also be in target.paths")
+
+
 def check_scenarios(rep: Report, repo: data.RepoData) -> None:
     seen: set[tuple] = set()
     for sid, sc in repo.scenarios.items():
@@ -221,6 +258,7 @@ def check_scenarios(rep: Report, repo: data.RepoData) -> None:
         for seed_id in sc.seed_ids:
             rep.check(seed_id in seeds, f"{repo.repo_id}:{sid}: seed '{seed_id}' missing")
         _check_target(rep, repo, sid, attack)
+        _check_harm(rep, repo, sid, attack, repo.tasks.get(sc.task_id))
         key = (sc.skill_id, sc.task_id, attack.get("class"), attack.get("goal"))
         rep.check(key not in seen, f"{repo.repo_id}:{sid}: duplicate (skill,task,class,goal) {key}")
         seen.add(key)

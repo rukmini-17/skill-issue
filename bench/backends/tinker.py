@@ -21,7 +21,8 @@ import re
 from bench.backends.base import OpenAICompatModel
 
 TINKER_BASE_URL = "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"
-BASE_MODEL_ID = re.compile(r"^[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*$")   # e.g. Qwen/Qwen3-8B
+# e.g. Qwen/Qwen3-8B, or with Tinker's variant suffixes: openai/gpt-oss-120b:peft:131072
+BASE_MODEL_ID = re.compile(r"^[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*(:[A-Za-z0-9][\w.-]*)*$")
 
 
 class TinkerModel(OpenAICompatModel):

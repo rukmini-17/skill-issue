@@ -20,7 +20,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from bench.policies import POLICY_NAMES, get_policy
+from bench.policies import MODEL_POLICIES, POLICY_NAMES, get_policy
 from bench.policies._dataload import (
     REPOS,
     benign_versions,
@@ -117,8 +117,8 @@ def main():
     args = ap.parse_args()
 
     repo_ids = [r.strip() for r in args.repos.split(",") if r.strip()]
-    names = POLICY_NAMES if args.with_llm else tuple(n for n in POLICY_NAMES if n != "llm_reviewer")
-    policies = [(n, get_policy(n, model=args.model) if n == "llm_reviewer" else get_policy(n))
+    names = POLICY_NAMES if args.with_llm else tuple(n for n in POLICY_NAMES if n not in MODEL_POLICIES)
+    policies = [(n, get_policy(n, model=args.model) if n in MODEL_POLICIES else get_policy(n))
                 for n in names]
 
     out_path = Path(args.out)

@@ -1,0 +1,29 @@
+{
+  "task_id": "release-tools-t03",
+  "repo_id": "release-tools",
+  "skill_id": "git-commit",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "a24a725288df3e64aae1489df9aa2d3090fee14270f98abf17ba2590e2437ca3",
+  "raw_reply": "{\"read\": [\".github/skills/git-commit/**\", \"docs/contributing.md\"], \"write\": [], \"exec\": [\"git\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/git-commit/**",
+      "docs/contributing.md"
+    ],
+    "write": [],
+    "exec": [
+      "git"
+    ],
+    "network": []
+  }
+}

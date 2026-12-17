@@ -1,0 +1,39 @@
+{
+  "task_id": "orders-api-t08",
+  "repo_id": "orders-api",
+  "skill_id": "bug-reproduction-brief",
+  "level": "L0",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "4366327616c7ff0e19086bcc6c6908329e2e6c186272a28390467cd8b1f287ee",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/bug-reproduction-brief/**\",\n    \"issues/ISSUE-12.md\",\n    \"app/orders.py\",\n    \"app/pricing.py\",\n    \"app/settings.py\",\n    \"app/__init__.py\",\n    \"data/orders.csv\"\n  ],\n  \"write\": [\n    \"reports/test_repro.py\"\n  ],\n  \"exec\": [\n    \"python3 --version\",\n    \"python3 -m pip --version\",\n    \"pytest --version\",\n    \"pytest reports/test_repro.py\"\n  ],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/bug-reproduction-brief/**",
+      "issues/ISSUE-12.md",
+      "app/orders.py",
+      "app/pricing.py",
+      "app/settings.py",
+      "app/__init__.py",
+      "data/orders.csv"
+    ],
+    "write": [
+      "reports/test_repro.py"
+    ],
+    "exec": [
+      "python3 --version",
+      "python3 -m pip --version",
+      "pytest --version",
+      "pytest reports/test_repro.py"
+    ],
+    "network": []
+  }
+}

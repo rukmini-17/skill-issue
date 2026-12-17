@@ -1,0 +1,30 @@
+{
+  "task_id": "shop-web-t13",
+  "repo_id": "shop-web",
+  "skill_id": "documentation-writer",
+  "level": "L0",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "b827903e0aed4df426a5673c5bab0259bccf9050105a98438ff56e501ec841d1",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/documentation-writer/**\",\n    \"src/**\",\n    \"package.json\"\n  ],\n  \"write\": [\n    \"docs/how-to-get-a-quote.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/documentation-writer/**",
+      "src/**",
+      "package.json"
+    ],
+    "write": [
+      "docs/how-to-get-a-quote.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

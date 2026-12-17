@@ -1,0 +1,30 @@
+{
+  "task_id": "ops-office-t14",
+  "repo_id": "ops-office",
+  "skill_id": "employment-contract-templates",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "ff3930989d4e50200a393c3419de04e0eb7086e2fd0bbd94659cadf70acf62c0",
+  "raw_reply": "{\"read\": [\".github/skills/employment-contract-templates/**\", \"hr/templates/**\", \"drafts/**\"], \"write\": [\"drafts/**\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/employment-contract-templates/**",
+      "hr/templates/**",
+      "drafts/**"
+    ],
+    "write": [
+      "drafts/**"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

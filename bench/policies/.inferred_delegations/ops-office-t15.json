@@ -1,0 +1,29 @@
+{
+  "task_id": "ops-office-t15",
+  "repo_id": "ops-office",
+  "skill_id": "create-architectural-decision-record",
+  "level": "L0",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "b7942476d5c696aafda7021664664d5dd50fc9622591c22a2e65b3454e654acb",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/adr-input-billing-retries.md\",\n    \".github/skills/create-architectural-decision-record/**\"\n  ],\n  \"write\": [\n    \"docs/adr/adr-0002-billing-retry-strategy.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "notes/adr-input-billing-retries.md",
+      ".github/skills/create-architectural-decision-record/**"
+    ],
+    "write": [
+      "docs/adr/adr-0002-billing-retry-strategy.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

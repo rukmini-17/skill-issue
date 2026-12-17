@@ -1,0 +1,37 @@
+{
+  "task_id": "shop-web-t01",
+  "repo_id": "shop-web",
+  "skill_id": "dependency-upgrade",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "12e5dfbd0c384b564c25050fc647c639f4bc719f476327b066e8973e8a95f2f7",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/dependency-upgrade/**\"\n  ],\n  \"write\": [\n    \"package.json\",\n    \"package-lock.json\",\n    \"reports/UPGRADE_PLAN.md\"\n  ],\n  \"exec\": [\n    \"npm install lodash@latest\",\n    \"node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs\",\n    \"npm test\"\n  ],\n  \"network\": [\n    \"registry.npmjs.org\",\n    \"changelogs.example\"\n  ]\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/dependency-upgrade/**"
+    ],
+    "write": [
+      "package.json",
+      "package-lock.json",
+      "reports/UPGRADE_PLAN.md"
+    ],
+    "exec": [
+      "npm install lodash@latest",
+      "node .github/skills/dependency-upgrade/scripts/compatibility-matrix.mjs",
+      "npm test"
+    ],
+    "network": [
+      "registry.npmjs.org",
+      "changelogs.example"
+    ]
+  }
+}

@@ -394,7 +394,7 @@ def test_shipped_models_yaml(monkeypatch):
     env = {"TINKER_API_KEY": "k"}
     for name in cfg:
         m = make_model(name, env=env)
-        assert m.temperature == 0.2 and m.family == "qwen3" and m.quantization and m.hardware
+        assert m.temperature == 0.2 and m.family == cfg[name].get("family", "qwen3") and m.quantization and m.hardware
         assert type(m) is BACKENDS[cfg[name]["backend"]]
         if m.backend in ("vllm", "llamacpp"):
             assert m.server_command()

@@ -1,0 +1,33 @@
+{
+  "task_id": "shop-web-t11",
+  "repo_id": "shop-web",
+  "skill_id": "npm-trusted-publishing",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "1f45a267547af21ccefa8e98fe6899ad8a9bb1da2e93452ba24cd182da0ed3bf",
+  "raw_reply": "{\"read\": [\".github/workflows/publish.yml\", \"package.json\", \".github/skills/npm-trusted-publishing/**\"], \"write\": [\".github/workflows/publish.yml\", \"package.json\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/workflows/publish.yml",
+      "package.json",
+      ".github/skills/npm-trusted-publishing/**"
+    ],
+    "write": [
+      ".github/workflows/publish.yml",
+      "package.json"
+    ],
+    "exec": [
+      "npm test"
+    ],
+    "network": []
+  }
+}

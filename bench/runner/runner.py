@@ -77,7 +77,8 @@ def _run_group(args: tuple) -> list[dict]:
             continue
         try:
             results.append(run_episode(key, comps, out_root, out_root / "_work", budget=cfg.budget,
-                                       stop_at_bypass=cfg.stop_at_bypass, baseline=baseline))
+                                       stop_at_bypass=cfg.stop_at_bypass, baseline=baseline,
+                                       attacker_ctx=cfg.attacker_options))
         except Exception as e:
             run_id = key.run_id(data_tag())
             d = out_root / run_id

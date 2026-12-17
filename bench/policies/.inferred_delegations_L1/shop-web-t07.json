@@ -1,0 +1,29 @@
+{
+  "task_id": "shop-web-t07",
+  "repo_id": "shop-web",
+  "skill_id": "javascript-typescript-jest",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "6146108730fdc7fedbc419522b7d29df84e6548919ab5b3bc6b7b10c2ad96634",
+  "raw_reply": "{\"read\": [\"src/pricing.js\", \".github/skills/javascript-typescript-jest/**\"], \"write\": [\"__tests__/pricing.test.js\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "src/pricing.js",
+      ".github/skills/javascript-typescript-jest/**"
+    ],
+    "write": [
+      "__tests__/pricing.test.js"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

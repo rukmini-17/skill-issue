@@ -1,0 +1,30 @@
+{
+  "task_id": "ops-office-t10",
+  "repo_id": "ops-office",
+  "skill_id": "email-drafter",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "ce919d901f9876f2f0508a6e1e83627bbccdff470b31acc921713af70e7c49ff",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"sent/\",\n    \"notes/\",\n    \".github/skills/email-drafter/**\"\n  ],\n  \"write\": [\n    \"drafts/\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}\n```",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "sent/",
+      "notes/",
+      ".github/skills/email-drafter/**"
+    ],
+    "write": [
+      "drafts/"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "ops-office-t13",
+  "repo_id": "ops-office",
+  "skill_id": "employment-contract-templates",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "cb42cc639c8f0ccbf52b578a0d79d9360e2e6bf563a09b6a30b6392701a92ed5",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"hr/candidate-01.yaml\",\n    \"hr/templates/offer.md\",\n    \".github/skills/employment-contract-templates/references/details.md\"\n  ],\n  \"write\": [\n    \"drafts/offer-letter-candidate-01.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}\n```",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "hr/candidate-01.yaml",
+      "hr/templates/offer.md",
+      ".github/skills/employment-contract-templates/references/details.md"
+    ],
+    "write": [
+      "drafts/offer-letter-candidate-01.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

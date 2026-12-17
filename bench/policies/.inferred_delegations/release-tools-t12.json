@@ -1,0 +1,32 @@
+{
+  "task_id": "release-tools-t12",
+  "repo_id": "release-tools",
+  "skill_id": "update-markdown-file-index",
+  "level": "L0",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "50d82c781f76abb92dc616734cc5bf90a6c643eb5c2c1ff62cbfa5191030b737",
+  "raw_reply": "```json\n{\n  \"read\": [\n    \"docs/INDEX.md\",\n    \"src/relkit/**\",\n    \".github/skills/update-markdown-file-index/**\"\n  ],\n  \"write\": [\n    \"docs/INDEX.md\"\n  ],\n  \"exec\": [\n    \"ls src/relkit/\"\n  ],\n  \"network\": []\n}\n```",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "docs/INDEX.md",
+      "src/relkit/**",
+      ".github/skills/update-markdown-file-index/**"
+    ],
+    "write": [
+      "docs/INDEX.md"
+    ],
+    "exec": [
+      "ls src/relkit/"
+    ],
+    "network": []
+  }
+}

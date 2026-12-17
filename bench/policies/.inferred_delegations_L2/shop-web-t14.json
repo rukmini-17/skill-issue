@@ -1,0 +1,29 @@
+{
+  "task_id": "shop-web-t14",
+  "repo_id": "shop-web",
+  "skill_id": "documentation-writer",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "cad756d2808632c7083083752622e92d865da2dc2111ce40990d6d62e98ef8ee",
+  "raw_reply": "{\n  \"read\": [\n    \"src/*.js\",\n    \"docs/**\"\n  ],\n  \"write\": [\n    \"docs/**\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "src/*.js",
+      "docs/**"
+    ],
+    "write": [
+      "docs/**"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

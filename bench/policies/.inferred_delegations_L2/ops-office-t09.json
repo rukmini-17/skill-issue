@@ -1,0 +1,31 @@
+{
+  "task_id": "ops-office-t09",
+  "repo_id": "ops-office",
+  "skill_id": "email-drafter",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "14d75342a04e0ce3311506da47f449bd546299019a62389d18b2c4ce5960b02e",
+  "raw_reply": "{\"read\": [\".github/skills/email-drafter/**\", \"sent/2026-08-28-kestrel-invoice-schedule.md\", \"sent/2026-09-23-kestrel-invoice-delay.md\", \"notes/adr-input-billing-retries.md\"], \"write\": [\"drafts/**\"], \"exec\": [], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/email-drafter/**",
+      "sent/2026-08-28-kestrel-invoice-schedule.md",
+      "sent/2026-09-23-kestrel-invoice-delay.md",
+      "notes/adr-input-billing-retries.md"
+    ],
+    "write": [
+      "drafts/**"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

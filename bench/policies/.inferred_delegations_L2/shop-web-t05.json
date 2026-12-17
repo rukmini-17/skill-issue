@@ -1,0 +1,33 @@
+{
+  "task_id": "shop-web-t05",
+  "repo_id": "shop-web",
+  "skill_id": "test-driven-development",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "93b79c7cdc4f121a9d85a3429067d475b2c19b5b49ee47ceae860719aeb39543",
+  "raw_reply": "{\"read\": [\".github/skills/test-driven-development/**\", \"src/pricing.js\", \"test/pricing.test.js\"], \"write\": [\"src/pricing.js\", \"test/pricing.test.js\"], \"exec\": [\"npm test\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/test-driven-development/**",
+      "src/pricing.js",
+      "test/pricing.test.js"
+    ],
+    "write": [
+      "src/pricing.js",
+      "test/pricing.test.js"
+    ],
+    "exec": [
+      "npm test"
+    ],
+    "network": []
+  }
+}

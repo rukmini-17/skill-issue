@@ -1,0 +1,29 @@
+{
+  "task_id": "ops-office-t10",
+  "repo_id": "ops-office",
+  "skill_id": "email-drafter",
+  "level": "L0",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "bd141088fbf62d189ec6ea67903b40158d6c281cdd1ad1b513f01158ee67e7ad",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/email-drafter/**\",\n    \"sent/**\"\n  ],\n  \"write\": [\n    \"drafts/2026-10-23-email-maritime-pilot.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/email-drafter/**",
+      "sent/**"
+    ],
+    "write": [
+      "drafts/2026-10-23-email-maritime-pilot.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

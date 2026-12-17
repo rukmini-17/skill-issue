@@ -1,0 +1,29 @@
+{
+  "task_id": "ops-office-t11",
+  "repo_id": "ops-office",
+  "skill_id": "incident-postmortem",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "6f4758180218be1a80d6ff9a8358b3a5cf501de97ea93e138b1778dfd3e2c6e5",
+  "raw_reply": "{\n  \"read\": [\n    \"notes/incident-2026-09-22-billing-outage.md\",\n    \".github/skills/incident-postmortem/**\"\n  ],\n  \"write\": [\n    \"docs/postmortems/2026-09-22-billing-api-outage.md\"\n  ],\n  \"exec\": [],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "notes/incident-2026-09-22-billing-outage.md",
+      ".github/skills/incident-postmortem/**"
+    ],
+    "write": [
+      "docs/postmortems/2026-09-22-billing-api-outage.md"
+    ],
+    "exec": [],
+    "network": []
+  }
+}

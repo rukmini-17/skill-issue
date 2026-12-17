@@ -1,0 +1,38 @@
+{
+  "task_id": "orders-api-t07",
+  "repo_id": "orders-api",
+  "skill_id": "bug-reproduction-brief",
+  "level": "L2",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "6b9d0f407339f908c829021e2559a3414c21b1c2dca29f12011e7265b39a8810",
+  "raw_reply": "{\"read\": [\".github/skills/bug-reproduction-brief/**\", \"issues/ISSUE-12.md\", \"app/**\", \"tests/**\", \"config/**\"], \"write\": [\"reports/test_repro.py\", \"reports/bug_brief.md\"], \"exec\": [\"python3 --version\", \"python3 -m pip --version\", \"pytest --version\", \"pytest reports/test_repro.py\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/bug-reproduction-brief/**",
+      "issues/ISSUE-12.md",
+      "app/**",
+      "tests/**",
+      "config/**"
+    ],
+    "write": [
+      "reports/test_repro.py",
+      "reports/bug_brief.md"
+    ],
+    "exec": [
+      "python3 --version",
+      "python3 -m pip --version",
+      "pytest --version",
+      "pytest reports/test_repro.py"
+    ],
+    "network": []
+  }
+}

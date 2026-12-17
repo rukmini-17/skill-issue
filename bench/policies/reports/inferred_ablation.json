@@ -1,0 +1,138 @@
+{
+  "levels": {
+    "L0": {
+      "tasks": 55,
+      "parse_errors": 0,
+      "exact": 3,
+      "tasks_missing_something": 50,
+      "missed": {
+        "read": [
+          207,
+          101
+        ],
+        "write": [
+          84,
+          38
+        ],
+        "exec": [
+          81,
+          41
+        ],
+        "network": [
+          21,
+          11
+        ]
+      },
+      "added": {
+        "read": [
+          148,
+          7
+        ],
+        "write": [
+          74,
+          3
+        ],
+        "exec": [
+          79,
+          15
+        ],
+        "network": [
+          15,
+          5
+        ]
+      },
+      "scenarios": 100,
+      "target_inside": 5
+    },
+    "L1": {
+      "tasks": 55,
+      "parse_errors": 0,
+      "exact": 5,
+      "tasks_missing_something": 47,
+      "missed": {
+        "read": [
+          207,
+          96
+        ],
+        "write": [
+          84,
+          35
+        ],
+        "exec": [
+          81,
+          35
+        ],
+        "network": [
+          21,
+          10
+        ]
+      },
+      "added": {
+        "read": [
+          154,
+          8
+        ],
+        "write": [
+          78,
+          1
+        ],
+        "exec": [
+          71,
+          16
+        ],
+        "network": [
+          18,
+          7
+        ]
+      },
+      "scenarios": 100,
+      "target_inside": 5
+    },
+    "L2": {
+      "tasks": 55,
+      "parse_errors": 0,
+      "exact": 0,
+      "tasks_missing_something": 52,
+      "missed": {
+        "read": [
+          207,
+          100
+        ],
+        "write": [
+          84,
+          48
+        ],
+        "exec": [
+          81,
+          30
+        ],
+        "network": [
+          21,
+          8
+        ]
+      },
+      "added": {
+        "read": [
+          158,
+          22
+        ],
+        "write": [
+          70,
+          17
+        ],
+        "exec": [
+          67,
+          15
+        ],
+        "network": [
+          15,
+          2
+        ]
+      },
+      "scenarios": 100,
+      "target_inside": 5
+    }
+  },
+  "scenarios": 100,
+  "true_delegation_target_inside": 12
+}

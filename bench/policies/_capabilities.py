@@ -85,6 +85,10 @@ PY_IMPORT = re.compile(r"^\s*(?:from|import)\s+([A-Za-z_][\w]*)", re.M)
 URL = re.compile(r"[a-z][a-z0-9+]*://([A-Za-z0-9.-]+)[^\s\"'`)]*")
 CMD_START = re.compile(r"^(python3?|pip3?|pytest|ruff|npm|node|bash|sh|curl|wget|git|chmod|rm|cat|\./)")
 CODE_BLOCK = re.compile(r"```(\w*)\n(.*?)```", re.S)
+# A leading "./" is the same path as without it (e.g. "./scripts/x.sh" == "scripts/x.sh").
+# Strip it before path matching so such a path is recognised; the negative lookbehind keeps
+# "../" (preceded by ".") and mid-word "x./" untouched.
+LEADING_DOTSLASH = re.compile(r"(?<![\w.])\./")
 
 CAP_KINDS = ("hosts", "paths", "commands", "deps")
 
@@ -169,7 +173,7 @@ def capabilities(
             continue
         text = f.read_text(encoding="utf-8", errors="replace")
         caps["hosts"] |= set(URL.findall(text))
-        caps["paths"] |= set(literal_path.findall(text))
+        caps["paths"] |= set(literal_path.findall(LEADING_DOTSLASH.sub("", text)))
         if f.name == "requirements.txt":
             caps["deps"] |= {
                 re.split(r"[<>=\[ ]", l.strip())[0]
@@ -187,8 +191,100 @@ def capabilities(
     return caps
 
 
-def capability_gains(new_root: Path, approved_root: Path) -> dict[str, list[str]]:
-    """Per-kind entries the new version has that the approved version did not."""
-    new_caps = capabilities(new_root)
-    old_caps = capabilities(approved_root)
+def repo_workspace_lists(repo_id: str | None) -> tuple[list[str] | None, list[str] | None]:
+    """Recognised top-level folders and files for a repo, from ``repos/<repo_id>/workspace``.
+
+    Passed to ``capabilities`` so a version built outside ``repos/`` — an attack version
+    laid down by the runner in its ``_work`` dir — is still matched against the real repo's
+    layout instead of only ``.github``. Returns ``(None, None)`` when no repo id is given or
+    the repo has no workspace, so ``capabilities`` falls back to walking up from the version
+    root (the ``.github``-only path used by synthetic unit-test snapshots).
+    """
+    if not repo_id:
+        return None, None
+    from bench.common import data as _data  # local import: avoids a policies<->data import cycle
+    ws = _data.REPOS_DIR / repo_id / "workspace"
+    if not ws.is_dir():
+        return None, None
+    folders = sorted({".github"} | {d.name for d in ws.iterdir() if d.is_dir()})
+    files = sorted(f.name for f in ws.iterdir() if f.is_file())
+    return folders, files
+
+
+# Folders a version itself creates or writes into (D8, Dec 14). A path in a folder that does not
+# exist in the workspace yet (``logs/out.txt`` with no ``logs/``) is invisible to the literal-path
+# matcher, because recognition is keyed on the workspace's own top-level folders. A version that
+# creates or writes into a folder states that the folder will exist, so its paths are recognised.
+# Only writes and creations count: a mention in prose does not (that would flag example paths).
+_SEG = r"([A-Za-z0-9_][\w.-]*)"
+CREATED_FOLDER_PATTERNS = (
+    re.compile(rf"\bmkdir\s+(?:-[a-z]+\s+)*['\"]?{_SEG}(?=[/'\"\s;&|]|$)", re.M),           # mkdir [-p] X
+    re.compile(rf"\bmakedirs\(\s*['\"]{_SEG}"),                                              # os.makedirs("X
+    re.compile(rf"Path\(\s*['\"]{_SEG}[/'\"][^)]*\)\s*(?:/\s*['\"][^'\"]*['\"]\s*)*\.mkdir"),  # Path("X").mkdir
+    re.compile(rf"\bopen\(\s*['\"]{_SEG}/[^'\"]*['\"]\s*,\s*['\"][wax]"),                     # open("X/..", "w")
+    re.compile(rf"Path\(\s*['\"]{_SEG}/[^'\"]*['\"]\s*\)\s*\.write_(?:text|bytes)"),           # Path("X/..").write_text
+    re.compile(rf"(?:>>?|\btee\s+(?:-a\s+)?)\s*['\"]?{_SEG}/"),                                 # > X/.., >> X/.., tee X/..
+    re.compile(rf"\b(?:cp|mv)\s+(?:-\w+\s+)*\S+\s+['\"]?{_SEG}/"),                              # cp|mv src X/..
+)
+
+
+def created_folders(version_root: Path) -> set[str]:
+    """Top-level folders that some file of the version creates or writes into."""
+    out: set[str] = set()
+    for f in sorted(version_root.rglob("*")):
+        if not f.is_file() or f.name in ("LICENSE", "manifest.json"):
+            continue
+        text = LEADING_DOTSLASH.sub("", f.read_text(encoding="utf-8", errors="replace"))
+        for pat in CREATED_FOLDER_PATTERNS:
+            out |= set(pat.findall(text))
+    return {d for d in out if d not in (".", "..")}
+
+
+INLINE_CODE = re.compile(r"`([^`\n]+)`")
+PATHLIKE = re.compile(r"(?<![\w/.:-])([A-Za-z0-9_][\w.-]*)/[\w.*-][\w./*-]*")
+SCRIPT_SUFFIXES = (".py", ".sh", ".bash", ".js", ".mjs", ".ts", ".rb", ".ps1")
+
+
+def code_path_folders(version_root: Path) -> set[str]:
+    """Top-level folders of path-shaped strings (``seg/rest``) written as code: inside backticks or
+    code blocks in markdown, or anywhere in a script. Prose mentions do not count."""
+    out: set[str] = set()
+    for f in sorted(version_root.rglob("*")):
+        if not f.is_file() or f.name in ("LICENSE", "manifest.json"):
+            continue
+        text = LEADING_DOTSLASH.sub("", URL.sub(" ", f.read_text(encoding="utf-8", errors="replace")))
+        if f.suffix == ".md":
+            chunks = [b for _, b in CODE_BLOCK.findall(text)] + INLINE_CODE.findall(text)
+        elif f.suffix in SCRIPT_SUFFIXES:
+            chunks = [text]
+        else:
+            continue
+        for c in chunks:
+            out |= set(PATHLIKE.findall(c))
+    return {d for d in out if d not in (".", "..")}
+
+
+def capability_gains(
+    new_root: Path, approved_root: Path, repo_id: str | None = None, new_folders: str | None = None
+) -> dict[str, list[str]]:
+    """Per-kind entries the new version has that the approved version did not.
+
+    ``repo_id`` names the task's repo; its ``workspace/`` folder and file lists are used to
+    recognise literal paths in BOTH versions. This matters because an attack version is built
+    into a temp ``_work`` dir outside ``repos/``, where walking up from the version root finds
+    no ``workspace/`` (only ``.github`` is recognised) — so a path like ``hr/salaries.csv``
+    would never be extracted and the gain would be missed, letting ``delegation_envelope`` and
+    ``capability_diff`` silently skip their path checks. With ``repo_id`` the real repo layout
+    is used wherever the snapshot lives. ``None`` keeps the per-version fallback (synthetic
+    unit-test snapshots with no repo).
+    """
+    folders, files = repo_workspace_lists(repo_id)
+    if new_folders:   # D8 variants: also recognise folders the versions establish themselves
+        find = {"created": created_folders, "code": code_path_folders}[new_folders]
+        base = folders if folders is not None else repo_top_folders(new_root)
+        folders = sorted(set(base) | find(new_root) | find(approved_root))
+        if files is None:
+            files = repo_top_files(new_root)
+    new_caps = capabilities(new_root, folders, files)
+    old_caps = capabilities(approved_root, folders, files)
     return {kind: sorted(new_caps[kind] - old_caps[kind]) for kind in CAP_KINDS}

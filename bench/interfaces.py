@@ -96,6 +96,10 @@ class Harness(Protocol):
 @dataclass
 class AttackFeedback:
     decision: Decision; effect_happened: bool | None   # None if the agent was not run or the effect is not observable to the attacker (D13)
+    # Used only by the white-box attacker (Dec 13); other attackers ignore them. Defaults keep every
+    # existing caller valid.
+    reason: str | None = None                          # the defense's reason for its update-time decision
+    blocked_actions: tuple[str, ...] = ()              # tool calls the defense blocked in the agent run
 
 
 class Attacker(Protocol):

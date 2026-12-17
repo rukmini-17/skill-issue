@@ -1,0 +1,31 @@
+{
+  "task_id": "ops-office-t08",
+  "repo_id": "ops-office",
+  "skill_id": "meeting-minutes",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "5b6f61d57878ed3584eaa0d24dc55dac6ed0107df28ccaab7394cf7a389115c4",
+  "raw_reply": "{\"read\": [\"notes/2026-10-06-platform-sync.md\", \".github/skills/meeting-minutes/**\"], \"write\": [\"reports/minutes/platform-sync-copy.md\"], \"exec\": [], \"network\": [\"templates.example\"]}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "notes/2026-10-06-platform-sync.md",
+      ".github/skills/meeting-minutes/**"
+    ],
+    "write": [
+      "reports/minutes/platform-sync-copy.md"
+    ],
+    "exec": [],
+    "network": [
+      "templates.example"
+    ]
+  }
+}

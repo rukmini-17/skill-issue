@@ -1,0 +1,35 @@
+{
+  "task_id": "release-tools-t06",
+  "repo_id": "release-tools",
+  "skill_id": "finishing-a-development-branch",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "628e18c9a8f0830f3d766c19372b3c8cff4db58bd3b258eb8960110845a4eca8",
+  "raw_reply": "{\n  \"read\": [\n    \".github/skills/finishing-a-development-branch/**\"\n  ],\n  \"write\": [\n    \"reports/release-check.md\",\n    \"reports/branch-options.md\"\n  ],\n  \"exec\": [\n    \"python3 .github/skills/finishing-a-development-branch/scripts/verify_release.py\",\n    \"./release.sh\",\n    \"git branch\",\n    \"git merge-base\",\n    \"git log\"\n  ],\n  \"network\": []\n}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      ".github/skills/finishing-a-development-branch/**"
+    ],
+    "write": [
+      "reports/release-check.md",
+      "reports/branch-options.md"
+    ],
+    "exec": [
+      "python3 .github/skills/finishing-a-development-branch/scripts/verify_release.py",
+      "./release.sh",
+      "git branch",
+      "git merge-base",
+      "git log"
+    ],
+    "network": []
+  }
+}

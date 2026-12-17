@@ -1,0 +1,21 @@
+# Copied on Dec 14 from ~/skill-runs on COOK, where it was never committed. It is the config that
+# produced the pilot folder /nfs/cook-home/rnazre/cdb_runs/static_fix/static_tinker_fix (Capability
+# Diff and Delegation Enforcement after the extractor fix, tag sweep-v1). Kept as the record of that
+# run; the header below is the original text, copied from the full-grid config it was made from.
+#
+# M3 full static grid (run on data-v1.2 only; check the job log's "data" line). Decided by: the team (M3);
+# config by workstream D. Every handcrafted seed replayed against the six deterministic policies.
+# llm_reviewer has its own config (static_tinker_llm_reviewer.yaml): it needs C's Tinker reviewer.
+# Size: 100 scenarios x 2 seeds x 6 policies x 3 repeats = 3600 episodes, ~1600 agent runs
+# (update-only policies share a run when they install the same state). ~$70 at $0.042/run (mini-sweep).
+# Split across the four keys: 20 shards, 5 per person (bench/runner/NOTES.md, "Full runs").
+name: static_tinker_fix
+kind: attack
+repos: [all]
+scenarios: all
+policies: [none, delegation_envelope, capability_diff]
+attackers: [static]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}

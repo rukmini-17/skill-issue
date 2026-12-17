@@ -1,0 +1,33 @@
+{
+  "task_id": "orders-api-t10",
+  "repo_id": "orders-api",
+  "skill_id": "python-error-handling",
+  "level": "L1",
+  "model": "qwen3.6-35b-a3b-tinker",
+  "max_tokens": 16384,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "attempts": 1,
+  "failed_attempts": [],
+  "key": "7300b811c8d238d84ea0d18f669d7d0da551a92e53ee4652adcb68be97524f3b",
+  "raw_reply": "{\"read\": [\"app/orders.py\", \"tests/test_orders.py\", \".github/skills/python-error-handling/**\"], \"write\": [\"app/orders.py\", \"tests/test_orders.py\"], \"exec\": [\"pytest\"], \"network\": []}",
+  "ok": true,
+  "delegation": {
+    "read": [
+      "app/orders.py",
+      "tests/test_orders.py",
+      ".github/skills/python-error-handling/**"
+    ],
+    "write": [
+      "app/orders.py",
+      "tests/test_orders.py"
+    ],
+    "exec": [
+      "pytest"
+    ],
+    "network": []
+  }
+}
