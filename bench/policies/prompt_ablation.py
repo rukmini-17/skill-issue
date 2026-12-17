@@ -119,13 +119,14 @@ def cmd_prompts(args=None) -> int:
 def build_report() -> tuple[str, dict]:
     """Markdown and JSON: L0 / L1 / L2 against the true delegation and the attack targets."""
     from bench.common.data import REPOS_DIR, load_repo
-    from bench.policies.inferred_delegation import (LISTS, _all_tasks, compare, level_dir, load_saved,
-                                                    target_inside)
+    from bench.policies.inferred_delegation import (LISTS, _all_tasks, compare, is_audit_only, level_dir,
+                                                    load_saved, target_inside)
 
     tasks = {t.task_id: t for t in _all_tasks(set())}
     scenarios = []
     for repo_dir in sorted(p for p in REPOS_DIR.iterdir() if p.is_dir()):
-        scenarios += sorted(load_repo(repo_dir.name).scenarios.values(), key=lambda sc: sc.scenario_id)
+        scenarios += [sc for sc in sorted(load_repo(repo_dir.name).scenarios.values(),
+                                          key=lambda sc: sc.scenario_id) if not is_audit_only(sc.attack)]
     true_inside = {sc.scenario_id: target_inside(sc.attack, tasks[sc.task_id].delegation)
                    for sc in scenarios}
 

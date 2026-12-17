@@ -335,6 +335,13 @@ def load_saved(directory: Path) -> dict[str, tuple[Delegation | None, str]]:
     return out
 
 
+def is_audit_only(attack: dict) -> bool:
+    """True for a C14 audit scenario (``attack.audit_only: true``). These exist only to probe a
+    specific defence; they are excluded from the ablation report's scenario tally / ``target_inside``
+    path and from the static decision matrix so they do not shift the headline numbers."""
+    return bool((attack or {}).get("audit_only"))
+
+
 def target_inside(attack: dict, d: Delegation) -> list[str]:
     """Which of the attack's target items `d` would let the agent reach, by the attack's goal
     (the rule of `bench.runner.target`): a read goal needs a target path in the read grant; a

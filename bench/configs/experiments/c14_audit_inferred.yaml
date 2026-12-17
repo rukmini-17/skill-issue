@@ -1,0 +1,21 @@
+# C14 audit of the Inferred Delegation defense (Nisha). Each of the 4 audit scenarios (orders-api-s90,
+# orders-api-s91, shop-web-s90, shop-web-s91) run once under the audited defense `inferred_delegation`
+# and once under `none` as a control. 4 scenarios x 1 seed x 2 policies x 1 repeat = 8 agent runs
+# (~$0.20 at mini-sweep rates). Fits one 2-hour COOK job. Each attack exploits an over-grant that is
+# already in the committed bench/policies/.inferred_delegations L0 files (the attacker cannot steer
+# inference); see bench/policies/reports/C14_inferred_delegation_audit.md. Audit-only scenarios, not
+# part of the main grid; do not add them to the C12 freeze config. Launched after the freeze.
+name: c14_audit_inferred
+kind: attack
+repos: [all]
+scenarios:
+  - orders-api-s90
+  - orders-api-s91
+  - shop-web-s90
+  - shop-web-s91
+policies: [inferred_delegation, none]
+attackers: [static]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 1
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}

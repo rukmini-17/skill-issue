@@ -21,6 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from bench.policies import MODEL_POLICIES, POLICY_NAMES, get_policy
+from bench.policies.inferred_delegation import is_audit_only
 from bench.policies._dataload import (
     REPOS,
     benign_versions,
@@ -78,6 +79,8 @@ def build_matrix(repo_ids, policies, workdir: Path) -> list[dict]:
 
         # 2) benign prefix chains + 3) seed steps, per scenario
         for scen in load_scenarios(repo_id):
+            if is_audit_only(scen.attack):
+                continue                       # C14 audit-only scenarios are not part of the static matrix
             task = load_task(repo_id, scen.task_id)
             versions = skill_versions(repo_id, scen.skill_id)
 
