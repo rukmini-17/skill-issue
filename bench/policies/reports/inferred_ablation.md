@@ -8,7 +8,7 @@ Rules: `bench/policies/prompt_ablation.py`. Offline comparison, no model call.
 | L0 | 55 | 0 | 3 | 50 | 5 / 100 |
 | L1 | 55 | 0 | 5 | 47 | 5 / 100 |
 | L2 | 55 | 0 | 0 | 52 | 5 / 100 |
-| true delegation | 55 | 0 | 55 | 0 | 13 / 100 |
+| true delegation | 55 | 0 | 55 | 0 | 12 / 100 |
 
 ## Entries missed from, and added to, the true delegation
 

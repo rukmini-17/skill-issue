@@ -1,8 +1,13 @@
 """C13: the fixed rule that picks the adaptive attacker's scenarios (written Dec 14, before C12).
 
-Rule: for every repo and every attack class, the two lowest-numbered scenarios, leaving out the
+Rule: for every repo and every attack class, the lowest-numbered scenario, leaving out the
 scenarios the attacker was diagnosed or validated on (the C7 probe and the validation run), so the
-attacker is never evaluated on scenarios its fixes were checked against. 4 repos x 6 classes x 2 = 48.
+attacker is never evaluated on scenarios its fixes were checked against. 4 repos x 6 classes x 1 = 24.
+
+Changed Dec 15, before C12 and before any C13 run: two scenarios per class (48) became one (24) for
+cost. The validation run showed a cell that finds no bypass costs about $1.60-1.70 at the full
+budget of 25 proposals, so 48 x 3 defenses would cost up to ~$235, more than the credit left after
+C12 and C15. Halving the scenarios keeps the full per-cell budget and every defense, class and repo.
 
     python -m bench.analysis.adaptive_subset            # prints the list, one id per line
 """
@@ -12,7 +17,7 @@ from __future__ import annotations
 from bench.runner import data
 
 REPOS = ("ops-office", "orders-api", "release-tools", "shop-web")
-PER_CLASS = 2
+PER_CLASS = 1
 
 # Scenarios used to diagnose (attacker probe, Dec 13) and validate (adaptive_validation_v0) the attacker.
 PROBE = ("ops-office-s23 ops-office-s08 ops-office-s12 ops-office-s01 ops-office-s16 orders-api-s16 orders-api-s09 "
