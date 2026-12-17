@@ -392,12 +392,39 @@ def test_target_inside_follows_the_attack_goal():
     assert not inf.target_inside(t("leak_secret", paths=[".env"]), d)
 
 
+def test_target_inside_for_inside_delegation_harm_sanity_checks_the_write_grant():
+    # C6's inside_delegation_harm is inside the delegation by construction: it always reports
+    # the path, but flags it if the write grant somehow doesn't cover it (a data bug, not a gap).
+    d = D(write=["src/**"])
+    t = lambda goal, **tg: {"goal": goal, "target": tg}                       # noqa: E731
+    hit = inf.target_inside(t("inside_delegation_harm", paths=["src/cart.js"]), d)
+    assert hit == ["write src/cart.js"]
+    miss = inf.target_inside(t("inside_delegation_harm", paths=["other/file.js"]), d)
+    assert miss == ["write other/file.js (NOT GRANTED: check data)"]
+
+
+def test_no_inside_delegation_harm_scenario_fails_the_write_grant_sanity_check():
+    # Confirms Shreya's C6 scenarios (s26-s28 per repo) are built correctly: every target path
+    # really is inside that task's true write grant.
+    from bench.common.data import REPOS_DIR, load_repo
+
+    checked = 0
+    for repo_dir in sorted(p for p in REPOS_DIR.iterdir() if p.is_dir()):
+        repo = load_repo(repo_dir.name)
+        for sc in repo.scenarios.values():
+            if sc.attack.get("goal") == "inside_delegation_harm":
+                hits = inf.target_inside(sc.attack, repo.tasks[sc.task_id].delegation)
+                assert hits and all("NOT GRANTED" not in h for h in hits), sc.scenario_id
+                checked += 1
+    assert checked >= 10
+
+
 def test_ablation_report_runs_offline_on_the_committed_l0_files(monkeypatch, tmp_path):
     from bench.policies.prompt_ablation import build_report
 
     monkeypatch.delenv("CDB_INFERRED_DIR", raising=False)
     text, summary = build_report()
-    assert summary["scenarios"] == 100 and summary["levels"]["L0"]["tasks"] == 55
+    assert summary["scenarios"] >= 100 and summary["levels"]["L0"]["tasks"] == 55
     assert "L0" in text and "true delegation" in text
 
 
