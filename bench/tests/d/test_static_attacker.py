@@ -37,8 +37,10 @@ def expected_chain(repo, sc, seed_id):
     return chain
 
 
-def test_there_are_200_seeds():
-    assert len(ALL) == 200
+def test_seed_counts():
+    # 200 pilot seeds (100 scenarios x 2), 20 for the C6 inside-delegation scenarios (10 x 2),
+    # 4 for the C14 audit-only scenarios (4 x 1). Updated at the code freeze (final-v1).
+    assert len(ALL) == 224
 
 
 @pytest.mark.parametrize("repo_id", data.repo_ids())
@@ -106,9 +108,9 @@ def test_full_static_grid_dry_run(tmp_path):
                            policies=["none", "pin_reapprove", "new_permissions_only", "capability_diff",
                                      "deny_by_default_manifest", "delegation_envelope"])
     s = run_experiment(cfg, tmp_path, dry_run=True, workers=4)
-    assert s["grid_size"] == 200 * 6 and s.get("error", 0) == 0
+    assert s["grid_size"] == 224 * 6 and s.get("error", 0) == 0     # every seed incl. C6 and C14 audit
     runs = [d for d in (tmp_path / "grid").iterdir() if not d.name.startswith("_")]
-    assert len(runs) == 1200 and all((d / "oracle.json").exists() for d in runs)
+    assert len(runs) == 1344 and all((d / "oracle.json").exists() for d in runs)
     # every salami seed produced 3-4 attack decisions; single-step seeds produced one (or a no-op)
     rows = {}
     for d in runs:

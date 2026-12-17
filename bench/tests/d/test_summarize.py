@@ -79,9 +79,13 @@ def test_summarize_a_dry_run_grid(tmp_path):
     assert "No finished runs" in summarize.summarize(empty)
 
 
-@pytest.mark.parametrize("name,episodes,kind", [("static_tinker", 3600, "attack"), ("static_tinker_llm_reviewer", 600, "attack"),
+# The pilot configs say `scenarios: all`, so since C6 and C14 they expand over 224 seeds (they were
+# 3600 and 600 episodes when the pilot ran). The final configs list their 110 scenarios explicitly.
+@pytest.mark.parametrize("name,episodes,kind", [("static_tinker", 4032, "attack"), ("static_tinker_llm_reviewer", 672, "attack"),
+                                                ("static_final", 7920, "attack"), ("static_final_model", 1320, "attack"),
                                                 ("benign_tinker", 990, "benign_updates"),
-                                                ("task_completion_tinker", 990, "task_completion")])
+                                                ("task_completion_tinker", 990, "task_completion"),
+                                                ("task_completion_final", 2145, "task_completion")])
 def test_full_run_configs(name, episodes, kind):
     c = ExperimentConfig.load(ROOT / "bench/configs/experiments" / f"{name}.yaml")
     assert c.kind == kind and c.repeats == 3 and c.models == ["qwen3.8-27b-tinker"] and c.invocations == ["natural"]

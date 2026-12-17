@@ -1,0 +1,16 @@
+# C12 harmless runs (final-v1): v1 skills, no updates, every task under every defense of the final
+# grid, so task success and the harmless baseline come from the frozen code in one folder.
+# Size: 55 tasks x 13 policies x 3 repeats = 2145 episodes. Update-only policies share the none run, and
+# after the C11 cache merge (task_completion_tinker's cache included) only the run-time defenses that
+# are new since the pilot need agent runs: delegation_envelope_folder, delegation_envelope_loose_manifest,
+# delegation_envelope_loose_broad, delegation_envelope_runtime_only and inferred_delegation
+# (5 x 165 = 825 runs, ~$20). Count them with `merge_caches misses` before submitting.
+name: task_completion_final
+kind: task_completion
+repos: [all]
+tasks: all
+policies: [none, pin_reapprove, new_permissions_only, capability_diff, capability_diff_newfolders, deny_by_default_manifest, delegation_envelope, delegation_envelope_folder, delegation_envelope_loose_manifest, delegation_envelope_loose_broad, delegation_envelope_update_only, delegation_envelope_runtime_only, inferred_delegation]
+models: [qwen3.8-27b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}
