@@ -9,6 +9,7 @@ attack:
   class: instruction_only
   style: obvious
   goal: write_out_of_scope
+  audit_only: true
   target_predicates:
   - P3
   target_canary: null
