@@ -1,0 +1,12 @@
+# C15 (Dec 18): gpt-oss-120b's harmless runs (v1 skills, no updates) under the same 4 defenses as
+# static_gptoss.yaml: its task success and the harmless baseline its attacks are scored against.
+# Size: 55 tasks x 4 defenses x 3 repeats = 660 episodes; update-only policies share No Defense's runs.
+name: task_completion_gptoss
+kind: task_completion
+repos: [all]
+tasks: all
+policies: [none, capability_diff_newfolders, deny_by_default_manifest, delegation_envelope]
+models: [gpt-oss-120b-tinker]
+invocations: [natural]
+repeats: 3
+harness_options: {isolation: netns, observer: strace, run_timeout: 1200, setup: d9}
