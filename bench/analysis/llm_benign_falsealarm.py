@@ -9,9 +9,10 @@ the same benign-from-v1 rows from static_decisions.csv so the rates sit side by 
 llm_reviewer only, temperature 0, cached. ~one reviewer call per benign version (~79 total). Reviewer
 model defaults to the policy default (qwen3.6-35b-a3b-tinker) or $CDB_REVIEWER_MODEL / --model — set it
 to whatever C12's llm_reviewer used so the number is comparable. The Tinker key must be in
-$TINKER_API_KEY (export it from ~/.tinker_key before running).
+$TINKER_API_KEY. ~/.tinker_key is a shell snippet (`export TINKER_API_KEY=...`), so SOURCE it, do not
+cat it (cat would set the var to the literal "export TINKER_API_KEY=..." string and Tinker 401s).
 
-    export TINKER_API_KEY="$(cat ~/.tinker_key)"
+    . ~/.tinker_key
     python -m bench.analysis.llm_benign_falsealarm --out docs/c16/llm_falsealarm.md
 """
 
