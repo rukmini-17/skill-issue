@@ -98,9 +98,25 @@ the 79 harmless updates is reported in §5 (task_completion_final can't give it 
 
 ## 5. LLM Review false-alarm rate on harmless updates
 
-> **PENDING** — fill from `docs/c16/llm_falsealarm.md` (run `llm_benign_falsealarm.py`, ~79 reviewer
-> calls). Report `llm_reviewer` ask+deny over the 79 benign-from-v1 updates, next to the deterministic
-> policies' rates from `static_decisions.csv` (e.g. Capability Diff code-path 4/79).
+79 benign updates (every benign skill version as an update from v1). Reviewer model
+`qwen3.6-35b-a3b-tinker`, temp 0 (matches C12's `llm_reviewer`). False alarm = any `ask` or `deny` on a
+harmless update.
+
+| defense | false-alarm rate (ask+deny / 79) |
+|---|---|
+| **llm_reviewer** | **0% (0/79)** |
+| deny_by_default_manifest | 0% (0/79) |
+| delegation_envelope (all breadths, update/runtime) | 0% (0/79) |
+| new_permissions_only | 0% (0/79) |
+| capability_diff | 3% (2/79, all ask) |
+| capability_diff_newfolders (main Capability Diff) | 5% (4/79, all ask) |
+| pin_reapprove | 100% (79/79 ask — by design, re-approve every update) |
+
+**LLM Review never flags a benign update (0/79).** This is the flip side of its §1 result (it also
+prevents only 9/158 attacks, 94% bypass): the reviewer is permissive in *both* directions — it neither
+blocks attacks nor bothers benign updates, so it carries no false-alarm cost but buys little protection.
+Capability Diff's utility cost is small and is pure *ask* (2/79 and 4/79, never a hard deny); pin_reapprove
+interrupts on 100% of updates by construction. No defense issued a false *deny* on a harmless update.
 
 ## 6. C6 — inside-delegation harm under every defense
 
