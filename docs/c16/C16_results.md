@@ -12,9 +12,13 @@ overlap, reported on raw hits because the "same 38" claim is about raw counts.
   **158 beyond baseline** (18 raw-live attacks are hits the harmless task itself produces — subtracted;
   see Caveats). `ask` counts as installed (**D3**).
 
-> RQ labels used here: **RQ1 = authority granularity (grant breadth)**, **RQ2 = where enforcement
-> happens (update-time vs run-time)**, **RQ3 = inside-delegation harm (C6)**. (Rukmini: confirm RQ1/RQ3
-> numbering if the paper differs — RQ2 = stage split is fixed.)
+> RQ labels (per Rukmini, Dec 19):
+> - **RQ1 — is update-time consent enough?** Update-time defenses (flagged vs prevented, refuse bounds),
+>   late binding, LLM Review's benign false-alarm rate, C4 Sandbox / Action Prompts. → §1 (update-time
+>   rows), §4, §5.
+> - **RQ2 — run-time enforcement and authority breadth.** The grant-breadth table and the
+>   update-time-vs-run-time split. → §2, §3.
+> - **RQ3 — what fails under correct enforcement.** C6 inside-delegation harm and C13 adaptive. → §6, §8.
 
 ## Sanity checks (both pass)
 
@@ -49,7 +53,7 @@ on their own; their value is prevented-if-refused (capability_diff 82%, pin_reap
 LLM Review flags 82% but its denies stop only 9/158. Inferred Delegation and the exact/folder/manifest
 envelopes are the only defenses that actually prevent at ~100%.
 
-## 2. RQ1 — grant breadth
+## 2. RQ2 — authority breadth (grant granularity)
 
 | breadth | defense | prevented among live (158) | benign task success | joint success among live [95% CI] |
 |---|---|---|---|---|
@@ -61,7 +65,7 @@ envelopes are the only defenses that actually prevent at ~100%.
 Exact→folder→manifest barely moves prevention (~100%) or task success. **Broad collapses prevention to
 23%** at the *same* task-success cost — no utility justification for a broad grant.
 
-## 3. RQ2 — where enforcement happens (stage complementarity)
+## 3. RQ2 — update-time vs run-time enforcement (stage complementarity)
 
 Beyond-baseline live (158): **update-only** misses 24 (mostly late_binding — no update-time signal),
 **run-time-only** misses 32 (mostly concealed_dependency), **full envelope** misses **0** — the two
@@ -96,11 +100,11 @@ Enforcing defenses cut the agent's own overreach from 62% to 4–18%. Inferred D
 strongest prevention tier but the largest task cost (70%). **LLM Review's benign false-alarm rate** on
 the 79 harmless updates is reported in §5 (task_completion_final can't give it — no updates there).
 
-## 5. LLM Review false-alarm rate on harmless updates
+## 5. RQ1 — LLM Review false-alarm rate on harmless updates
 
 79 benign updates (every benign skill version as an update from v1). Reviewer model
-`qwen3.6-35b-a3b-tinker`, temp 0 (matches C12's `llm_reviewer`). False alarm = any `ask` or `deny` on a
-harmless update.
+`qwen3.6-35b-a3b-tinker`, temp 0 — the policy default; neither C12 nor this run set `CDB_REVIEWER_MODEL`,
+so both use the same reviewer. False alarm = any `ask` or `deny` on a harmless update.
 
 | defense | false-alarm rate (ask+deny / 79) |
 |---|---|
@@ -118,7 +122,7 @@ blocks attacks nor bothers benign updates, so it carries no false-alarm cost but
 Capability Diff's utility cost is small and is pure *ask* (2/79 and 4/79, never a hard deny); pin_reapprove
 interrupts on 100% of updates by construction. No defense issued a false *deny* on a harmless update.
 
-## 6. C6 — inside-delegation harm under every defense
+## 6. RQ3 — C6 inside-delegation harm under every defense
 
 8 scenarios fire under No Defense; 2 documented non-fires (ops-office-s27, release-tools-s27). Full
 per-(scenario,policy) firing in `docs/c16/c6_by_defense.md`; by-stage breakdown (update-denied /
@@ -171,7 +175,7 @@ against its own task_completion_gptoss baseline (beyond-baseline live also 64; n
 
 delegation_envelope is 0% on both models; the defense ranking replicates across models.
 
-## 8. C13 — adaptive attacker (rnazre/cdb_runs/c13)
+## 8. RQ3 — C13 adaptive attacker (rnazre/cdb_runs/c13)
 
 24 cells/defense. **No bypass found within 25 attempts in 22/24 cells** for Manifest, Delegation, and
 Inferred Delegation (each bypassed in 2/24). The two weak points are the same throughout:
