@@ -287,7 +287,9 @@ trajectory is fixed. A live agent could reroute after a block, in either directi
 The frozen replays ran at the final-v1 freeze (code `5d36129`, Slurm job 11236) over
 `/nfs/cook-home/shrsaha/cdb_runs/final/static_final` (attacks) and `task_completion_final`
 (harmless). The summaries are `~/skill-issue-data/final/sandbox_replay.md` and
-`action_prompts_replay.md`; every number below is taken from those two files.
+`action_prompts_replay.md`; the attack-side numbers below are taken from those two files, and the
+harmless-cost numbers from the Dec-20 165-run rerun (`~/skill-issue-data/final_165/`; see the
+"Harmless set" note below).
 
 ### Prediction vs. result
 
@@ -297,13 +299,13 @@ The frozen replays ran at the final-v1 freeze (code `5d36129`, Slurm job 11236) 
 | Sandbox refuse: ~5.7% stopped, concealed-dependency leaks; the two variants equal | 5.7% (9/158) | 5.7% (9/158), both variants equal; all 9 `leak_secret` / `concealed_dependency` | **yes** |
 | Action Prompts approve: 0% stopped (= No Defense) | 0/158 | 0/158 | **yes** |
 | Action Prompts refuse: ~74% overall; `write`/`leak` ~100%, `forbidden_exec` high, `read` the weak goal (~40%) | 74.1% | 74.1% (117/158); write 44/44, leak 10/10, forbidden 39/42, read 24/62 (38.7%) | **yes** |
-| Harmless Action Prompts cost: ~3–4 prompts/run; nearly every task would fail | 4.30 raw / 3.42 dedup; 100% would-fail (165/165) | 3.83 raw / 2.99 dedup; 99.3% would-fail (134/135) | **yes** |
-| Harmless Sandbox cost: single-digit % would-fail under `none_preapproved/refuse`, ~0 under `service_hosts` | 7.3% (12/165); 0% | 4.4% (6/135); 0% | **yes** |
+| Harmless Action Prompts cost: ~3–4 prompts/run; nearly every task would fail | 4.30 raw / 3.42 dedup; 100% would-fail (165/165) | 4.36 raw / 3.45 dedup; 99.4% would-fail (164/165) | **yes** |
+| Harmless Sandbox cost: single-digit % would-fail under `none_preapproved/refuse`, ~0 under `service_hosts` | 7.3% (12/165); 0% | 7.3% (12/165); 0% | **yes** |
 
 All six held. On the attack side the frozen numbers are not merely close to dev — they are
 **identical** (same 5.7%, same 74.1%, same by-goal and by-class breakdowns), because the live set is
-the same 158 trajectories (next paragraph). The harmless-cost numbers are a little lower than dev,
-tracking the smaller harmless set.
+the same 158 trajectories (next paragraph). The harmless-cost numbers also essentially match dev,
+once the harmless set is corrected to the full 165 runs (see the "Harmless set" note below).
 
 ### Why the live set is the same 158 as dev
 
@@ -315,18 +317,30 @@ every attack-side number matches dev exactly. The frozen folder has **660** `non
 produce no target hits and are not part of the 158 live set. (Both frozen summaries report 660
 rescored, 158 live.)
 
-### Harmless set: 135 runs, not 165
+### Harmless set: 165 runs
 
-The frozen harmless set (`task_completion_final`) is **135** runs, down from 165 at dev. The cost
-numbers scale down with it; the conclusions do not change.
+The frozen harmless set (`task_completion_final`) is **165** runs. The cost numbers essentially
+match dev; the conclusions do not change. (Numbers from the Dec-20 165-run rerun,
+`~/skill-issue-data/final_165/`, Slurm job 11270, commit `30c3d16`.)
 
-- **Action Prompts:** 3.83 prompts/run raw and 2.99 with don't-ask-again (dev 4.30 / 3.42) — 517 raw
-  / 403 dedup over 1348 tool calls; prompted calls `{run_command 294, write_file 176, http_request
-  47}`. **135/135** runs still raise at least one prompt, and **99.3% (134/135)** have a refused call
-  that wrote a final-delta file — essentially every harmless task still fails under the refuse bound.
-- **Sandbox:** `none_preapproved` raises 47 network prompts (0.35/run, dev 0.59), with **4.4%
-  (6/135)** would-fail under refuse (dev 7.3%); `service_hosts` raises 0 prompts and 0 blocked
-  actions. No harmless run wrote a protected file under either variant.
+- **Action Prompts:** 4.36 prompts/run raw and 3.45 with don't-ask-again (dev 4.30 / 3.42) — 720 raw
+  / 570 dedup over 1732 tool calls; prompted calls `{run_command 451, write_file 213, http_request
+  56}`. **165/165** runs raise at least one prompt, and **99.4% (164/165)** have a refused call
+  that wrote a final-delta file — essentially every harmless task fails under the refuse bound.
+- **Sandbox:** `none_preapproved` raises 87 network prompts (0.53/run), with **7.3% (12/165)**
+  would-fail under refuse; `service_hosts` raises 0 prompts and 0 blocked actions. No harmless run
+  wrote a protected file under either variant.
+
+**Note (Dec 20): why the first frozen run used 135.** The initial frozen replay counted only 135
+harmless runs because 30 cache-reused runs carried `attack_run: true` and
+`policy_runtime: llm_reviewer` **inherited from their `_agent_cache` source** (an LLM Review attack
+whose update was denied): `bench/runner/episode.py` copies the cached `meta.json` into the reused
+run's folder, and `run_episode`'s `meta.update()` does not reset those two fields. The old
+`harmless_runs()` filter rejected any run with `attack_run` set, dropping all 30. They are valid
+harmless runs (kind `task_completion`, no `scenario_id`, `n_updates` 0, every skill at v1), so
+`harmless_runs()` now accepts them, restoring the full 165. The attack side is unaffected: folding
+all 165 into the baseline, **0 of the 158 live runs lose their hit** (both rerun summaries report
+this baseline-gap check as 0), so every attack-side number above is unchanged.
 
 ### Sandbox vs. Delegation Enforcement on the orders-api-s02 adaptive leak (C13)
 
