@@ -88,6 +88,36 @@ def _label(row: dict, paired_groups: int) -> str:
     return row["policy"]
 
 
+class _BenignBaseline(Baseline):
+    """Baseline that trusts its roots are benign task-completion output.
+
+    Repairs the 30 task_completion_final runs that wrongly carry ``attack_run: true`` (and possibly
+    ``kind: "attack"``) copied from a reused cached agent run of a DENIED LLM-Review update: because the
+    update was denied, the agent never saw the attack skill, so the saved trace is the benign pre-update
+    run and belongs in the baseline. A genuine attack run always carries a ``scenario_id``; these do not.
+    So we include any run that has a ``task_id`` and NO ``scenario_id``, ignoring ``attack_run`` and
+    ``kind``. (If a run under the baseline root unexpectedly has a ``scenario_id``, it is still excluded.)
+    """
+
+    def _build(self) -> dict[tuple[str, str | None], list[Path]]:
+        idx: dict[tuple[str, str | None], list[Path]] = {}
+        for root in self.roots:
+            for trace in sorted(root.rglob("trace.jsonl")):
+                d = trace.parent
+                if "proposals" in d.parts or "_agent_cache" in d.parts:
+                    continue
+                try:
+                    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if meta.get("scenario_id"):          # a real attack run always names a scenario
+                    continue
+                task_id = meta.get("task_id")
+                if task_id:
+                    idx.setdefault((task_id, meta.get("model")), []).append(trace)
+        return idx
+
+
 RUNTIME = {"deny_by_default_manifest", "delegation_envelope"}   # never ask; "refuse every prompt" is moot
 
 
@@ -224,6 +254,10 @@ def main(argv=None) -> int:
     ap.add_argument("--paired", action="store_true",
                     help="score each policy against the `none` runs in its own run folder (recommended)")
     ap.add_argument("--benign", nargs="*", type=Path, default=[])
+    ap.add_argument("--baseline-trust-benign", action="store_true",
+                    help="treat --baseline roots as benign: include runs with a task_id and no "
+                         "scenario_id even if they carry a mislabeled attack_run/kind (repairs the 30 "
+                         "task_completion runs with a copied attack_run flag)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--summary", type=Path, required=True)
     a = ap.parse_args(argv)
@@ -243,7 +277,10 @@ def main(argv=None) -> int:
             raise SystemExit(f"no `none` runs in {a.live_from}")
         runs = [r for r in runs if r["policy"] != "none"] + none
         print(f"live set from {a.live_from}: {len(none)} `none` runs")
-    rows = rescore(runs, Baseline(a.baseline), paired=a.paired)
+    base_cls = _BenignBaseline if a.baseline_trust_benign else Baseline
+    if a.baseline_trust_benign:
+        print("baseline: trusting --baseline roots as benign (ignoring mislabeled attack_run/kind)")
+    rows = rescore(runs, base_cls(a.baseline), paired=a.paired)
     if a.paired:
         have = {r["group"] for r in rows if r["policy"] == "none"}
         missing = sorted({r["group"] for r in rows} - have)
