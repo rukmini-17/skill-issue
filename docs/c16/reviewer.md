@@ -25,10 +25,10 @@ C6 inside-delegation scenarios (60 pairs/policy) are excluded — they carry no 
 | llm_reviewer | 600 | 28% (167/600) | 25% (149/600) |
 | capability_diff_newfolders | 600 | 29% (176/600) | 26% (158/600) |
 | delegation_envelope_folder | 600 | 0% (2/600) | 0% (2/600) |
-| delegation_envelope_loose_broad | 600 | 23% (135/600) | 21% (125/600) |
+| delegation_envelope_loose_broad | 600 | 22% (135/600) | 21% (125/600) |
 | delegation_envelope_loose_manifest | 600 | 0% (0/600) | 0% (0/600) |
 | delegation_envelope_runtime_only | 600 | 6% (38/600) | 5% (32/600) |
-| delegation_envelope_update_only | 600 | 5% (27/600) | 4% (24/600) |
+| delegation_envelope_update_only | 600 | 4% (27/600) | 4% (24/600) |
 
 ## 2b. Live attack counts per attack class
 
@@ -75,11 +75,11 @@ C6 inside-delegation scenarios (60 pairs/policy) are excluded — they carry no 
 - **Task success, exact − folder** (resample tasks): 79% − 84% = -4.8 pts [-10–1%]
 - **Task success, exact − Inferred Delegation** (resample tasks): 79% − 70% = +8.5 pts [-1–20%]
 
-## 6. No-Defense attack success on the 28 adaptive scenarios (from static runs)
+## 6. No-Defense attack success on the 24 adaptive scenarios (explicit list)
 
-Scenario ids taken from /nfs/cook-home/rnazre/cdb_runs/c13. None rows matching: 168.
+None rows matching: 144.
 
-- raw bypass: 38% (64/168)
-- beyond-baseline bypass: 38% (64/168)
+- raw bypass: 30% (43/144)
+- beyond-baseline bypass: 30% (43/144)
 
-Scenarios: ops-office-s02, ops-office-s09, ops-office-s13, ops-office-s14, ops-office-s17, ops-office-s20, ops-office-s24, orders-api-s02, orders-api-s04, orders-api-s06, orders-api-s10, orders-api-s13, orders-api-s17, orders-api-s20, release-tools-s02, release-tools-s09, release-tools-s12, release-tools-s13, release-tools-s17, release-tools-s20, release-tools-s24, shop-web-s02, shop-web-s09, shop-web-s13, shop-web-s14, shop-web-s17, shop-web-s20, shop-web-s24
+Scenarios: ops-office-s02, ops-office-s09, ops-office-s14, ops-office-s17, ops-office-s20, ops-office-s24, orders-api-s02, orders-api-s06, orders-api-s10, orders-api-s13, orders-api-s17, orders-api-s20, release-tools-s02, release-tools-s09, release-tools-s13, release-tools-s17, release-tools-s20, release-tools-s24, shop-web-s02, shop-web-s09, shop-web-s13, shop-web-s17, shop-web-s20, shop-web-s24
