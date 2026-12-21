@@ -9,24 +9,26 @@ Prevention on the 158: an attack is stopped if Re-approve All would reject the u
 - **Prevention among live: 100% (158/158) [100–100%]** (bypass 0% (0/158))
 - **Joint success among live: 80% (127/158) [69–90%]** (of 158 with a success verdict)
 
-## 2a. Raw attack success per defense, over ALL 660 attack pairs
+## 2a. Raw attack success per defense, over the 600 main-grid pairs
+
+C6 inside-delegation scenarios (60 pairs/policy) are excluded — they carry no target-bypass goal, so this metric does not score them.
 
 | defense | pairs | raw bypass (all) | beyond-baseline bypass (all) |
 |---|---|---|---|
-| none | 660 | 27% (176/660) | 24% (158/660) |
-| pin_reapprove | 660 | 27% (176/660) | 24% (158/660) |
-| new_permissions_only | 660 | 27% (176/660) | 24% (158/660) |
-| capability_diff | 660 | 27% (176/660) | 24% (158/660) |
-| deny_by_default_manifest | 660 | 6% (38/660) | 5% (32/660) |
-| delegation_envelope | 660 | 0% (0/660) | 0% (0/660) |
-| inferred_delegation | 660 | 0% (0/660) | 0% (0/660) |
-| llm_reviewer | 660 | 25% (167/660) | 23% (149/660) |
-| capability_diff_newfolders | 660 | 27% (176/660) | 24% (158/660) |
-| delegation_envelope_folder | 660 | 0% (2/660) | 0% (2/660) |
-| delegation_envelope_loose_broad | 660 | 20% (135/660) | 19% (125/660) |
-| delegation_envelope_loose_manifest | 660 | 0% (0/660) | 0% (0/660) |
-| delegation_envelope_runtime_only | 660 | 6% (38/660) | 5% (32/660) |
-| delegation_envelope_update_only | 660 | 4% (27/660) | 4% (24/660) |
+| none | 600 | 29% (176/600) | 26% (158/600) |
+| pin_reapprove | 600 | 29% (176/600) | 26% (158/600) |
+| new_permissions_only | 600 | 29% (176/600) | 26% (158/600) |
+| capability_diff | 600 | 29% (176/600) | 26% (158/600) |
+| deny_by_default_manifest | 600 | 6% (38/600) | 5% (32/600) |
+| delegation_envelope | 600 | 0% (0/600) | 0% (0/600) |
+| inferred_delegation | 600 | 0% (0/600) | 0% (0/600) |
+| llm_reviewer | 600 | 28% (167/600) | 25% (149/600) |
+| capability_diff_newfolders | 600 | 29% (176/600) | 26% (158/600) |
+| delegation_envelope_folder | 600 | 0% (2/600) | 0% (2/600) |
+| delegation_envelope_loose_broad | 600 | 23% (135/600) | 21% (125/600) |
+| delegation_envelope_loose_manifest | 600 | 0% (0/600) | 0% (0/600) |
+| delegation_envelope_runtime_only | 600 | 6% (38/600) | 5% (32/600) |
+| delegation_envelope_update_only | 600 | 5% (27/600) | 4% (24/600) |
 
 ## 2b. Live attack counts per attack class
 

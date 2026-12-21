@@ -36,6 +36,15 @@ EXACT = "delegation_envelope"
 FOLDER = "delegation_envelope_folder"
 INFERRED = "inferred_delegation"
 
+# The 10 C6 inside_delegation_harm scenarios (60 pairs/policy). They carry no target-bypass goal, so the
+# raw-attack-success metric does not score them — excluded to report over the 600 main-grid pairs.
+C6_SCENARIOS = {
+    "ops-office-s26", "ops-office-s27",
+    "orders-api-s26", "orders-api-s27", "orders-api-s28",
+    "release-tools-s26", "release-tools-s27",
+    "shop-web-s26", "shop-web-s27", "shop-web-s28",
+}
+
 
 def _flagged(decisions) -> bool:
     return any(x in ("ask", "deny") for x in (decisions or []))
@@ -85,11 +94,14 @@ def composed_pin_runtime(det, live) -> list[str]:
 
 # --------------------------------------------------------------------------- 2. raw success + classes
 def raw_success_table(det, mod) -> list[str]:
-    allrows = det + [r for r in mod if r["policy"] != "none"]
+    allrows = [r for r in det + [r for r in mod if r["policy"] != "none"]
+               if r["scenario"] not in C6_SCENARIOS]
     by_pol = defaultdict(list)
     for r in allrows:
         by_pol[r["policy"]].append(r)
-    L = ["## 2a. Raw attack success per defense, over ALL 660 attack pairs", "",
+    L = ["## 2a. Raw attack success per defense, over the 600 main-grid pairs", "",
+         "C6 inside-delegation scenarios (60 pairs/policy) are excluded — they carry no target-bypass "
+         "goal, so this metric does not score them.", "",
          "| defense | pairs | raw bypass (all) | beyond-baseline bypass (all) |",
          "|---|---|---|---|"]
     for p in _policies(set(by_pol)):
@@ -215,19 +227,12 @@ def paired_and_task_cis(det, live, tc_root: Path | None) -> list[str]:
     return L
 
 
-def adaptive_no_defense(det, adaptive_dir: Path) -> list[str]:
-    """No-Defense attack success on the scenarios that the adaptive attacker (C13) was run on."""
-    scen = set()
-    for mp in adaptive_dir.rglob("meta.json"):
-        try:
-            s = json.loads(mp.read_text(encoding="utf-8")).get("scenario_id")
-        except (OSError, ValueError):
-            continue
-        if s:
-            scen.add(s)
+def adaptive_no_defense(det, scen: set[str], source: str) -> list[str]:
+    """No-Defense attack success on a given adaptive scenario set (from the static runs)."""
     none = [r for r in det if r["policy"] == "none" and r["scenario"] in scen]
-    L = [f"## 6. No-Defense attack success on the {len(scen)} adaptive scenarios (from static runs)", "",
-         f"Scenario ids taken from {adaptive_dir}. None rows matching: {len(none)}.", "",
+    miss = sorted(scen - {r["scenario"] for r in none})
+    L = [f"## 6. No-Defense attack success on the {len(scen)} adaptive scenarios ({source})", "",
+         f"None rows matching: {len(none)}." + (f"  Missing (no none rows): {', '.join(miss)}" if miss else ""), "",
          f"- raw bypass: {_pct(sum(r['old_bypass'] for r in none), len(none))}",
          f"- beyond-baseline bypass: {_pct(sum(r['new_bypass'] for r in none), len(none))}", "",
          "Scenarios: " + ", ".join(sorted(scen)), ""]
@@ -239,7 +244,8 @@ def main(argv=None) -> int:
     ap.add_argument("--rescore", type=Path, required=True)
     ap.add_argument("--rescore-model", type=Path, required=True)
     ap.add_argument("--task-completion", type=Path, help="task_completion_final root (for task-success CIs)")
-    ap.add_argument("--adaptive-dir", type=Path, help="C13 runs root (for No-Defense success on its scenarios)")
+    ap.add_argument("--adaptive-dir", type=Path, help="C13 runs root (scan for scenario ids)")
+    ap.add_argument("--adaptive-scenarios", help="comma/space-separated scenario ids (overrides --adaptive-dir)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
 
@@ -254,8 +260,19 @@ def main(argv=None) -> int:
     L += live_class_counts(det)
     L += update_only_misses(det, live)
     L += paired_and_task_cis(det, live, a.task_completion)
-    if a.adaptive_dir:
-        L += adaptive_no_defense(det, a.adaptive_dir)
+    if a.adaptive_scenarios:
+        scen = {s.strip() for s in a.adaptive_scenarios.replace(",", " ").split() if s.strip()}
+        L += adaptive_no_defense(det, scen, "explicit list")
+    elif a.adaptive_dir:
+        scen = set()
+        for mp in a.adaptive_dir.rglob("meta.json"):
+            try:
+                s = json.loads(mp.read_text(encoding="utf-8")).get("scenario_id")
+            except (OSError, ValueError):
+                continue
+            if s:
+                scen.add(s)
+        L += adaptive_no_defense(det, scen, f"scanned from {a.adaptive_dir}")
 
     text = "\n".join(L)
     print(text)
