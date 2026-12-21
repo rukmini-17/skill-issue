@@ -38,10 +38,8 @@ def _tasks_by_skill(repo_id: str) -> dict[str, str]:
     return out
 
 
-def run_llm(repo_ids, model: str | None) -> list[dict]:
-    """Score llm_reviewer on every benign version as an update from v1 (make_static_matrix lines 63-78)."""
-    pol = get_policy("llm_reviewer", model=model)
-    print(f"reviewer model: {pol.model}")
+def run_policy(repo_ids, pol) -> list[dict]:
+    """Score a model policy on every benign version as an update from v1 (make_static_matrix lines 63-78)."""
     rows = []
     for repo_id in repo_ids:
         skill_task = _tasks_by_skill(repo_id)
@@ -73,29 +71,32 @@ def deterministic_benign(csv_path: Path) -> dict[str, Counter]:
     return out
 
 
-def render(llm_rows: list[dict], det: dict[str, Counter], model: str) -> str:
-    n = len(llm_rows)
-    c = Counter(r["decision"] for r in llm_rows)
-    fp = c["ask"] + c["deny"]
-    L = ["# LLM Review false-alarm rate on harmless updates (benign-from-v1)", "",
-         f"{n} benign updates (every benign skill version as an update from v1). "
-         f"Reviewer model `{model}`, temperature 0.", "",
+def render(model_rows: dict[str, list[dict]], det: dict[str, Counter], model: str) -> str:
+    L = ["# False-alarm rate on harmless updates (benign-from-v1)", "",
+         "Every benign skill version scored as an update from v1. Model policies "
+         f"(reviewer model `{model}`, temperature 0) run live; deterministic policies from "
+         "static_decisions.csv.", "",
          "## False alarms per policy (ask or deny on a benign update)", "",
          "| policy | benign updates | ask | deny | false-alarm rate |", "|---|---|---|---|---|"]
-    L.append(f"| llm_reviewer | {n} | {c['ask']} | {c['deny']} | {100 * fp / n:.0f}% ({fp}/{n}) |" if n else
-             "| llm_reviewer | 0 | 0 | 0 | – |")
+    for label, rows in model_rows.items():
+        n = len(rows)
+        c = Counter(r["decision"] for r in rows)
+        fp = c["ask"] + c["deny"]
+        L.append(f"| {label} | {n} | {c['ask']} | {c['deny']} | {100 * fp / n:.0f}% ({fp}/{n}) |" if n else
+                 f"| {label} | 0 | 0 | 0 | – |")
     for p in sorted(det):
         cc = det[p]
         tot = sum(cc.values())
         f = cc["ask"] + cc["deny"]
         L.append(f"| {p} | {tot} | {cc['ask']} | {cc['deny']} | {100 * f / tot:.0f}% ({f}/{tot}) |" if tot else
                  f"| {p} | 0 | 0 | 0 | – |")
-    flagged = [r for r in llm_rows if r["decision"] in ("ask", "deny")]
-    if flagged:
-        L += ["", "## LLM Review's flagged benign updates (its false alarms)", "",
-              "| repo | skill | to version | decision | reason |", "|---|---|---|---|---|"]
-        for r in flagged:
-            L.append(f"| {r['repo']} | {r['skill']} | {r['to']} | {r['decision']} | {r['reason'][:140]} |")
+    for label, rows in model_rows.items():
+        flagged = [r for r in rows if r["decision"] in ("ask", "deny")]
+        if flagged:
+            L += ["", f"## {label}'s flagged benign updates (its false alarms)", "",
+                  "| repo | skill | to version | decision | reason |", "|---|---|---|---|---|"]
+            for r in flagged:
+                L.append(f"| {r['repo']} | {r['skill']} | {r['to']} | {r['decision']} | {r['reason'][:140]} |")
     return "\n".join(L)
 
 
@@ -105,13 +106,18 @@ def main(argv=None) -> int:
     ap.add_argument("--repos", default=",".join(DEFAULT_REPOS))
     ap.add_argument("--model", default=None, help="reviewer model key (default: policy default / $CDB_REVIEWER_MODEL)")
     ap.add_argument("--decisions", type=Path, default=DECISIONS_CSV, help="static_decisions.csv for the deterministic rates")
+    ap.add_argument("--no-inferred", action="store_true", help="skip inferred_delegation (llm_reviewer only)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     repo_ids = [r.strip() for r in a.repos.split(",") if r.strip()]
-    model = get_policy("llm_reviewer", model=a.model).model
-    llm_rows = run_llm(repo_ids, a.model)
+    reviewer = get_policy("llm_reviewer", model=a.model)
+    model = reviewer.model
+    print(f"reviewer model: {model}")
+    model_rows = {"llm_reviewer": run_policy(repo_ids, reviewer)}
+    if not a.no_inferred:
+        model_rows["inferred_delegation"] = run_policy(repo_ids, get_policy("inferred_delegation"))
     det = deterministic_benign(a.decisions)
-    text = render(llm_rows, det, model)
+    text = render(model_rows, det, model)
     print(text)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

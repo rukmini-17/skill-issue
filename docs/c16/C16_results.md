@@ -49,7 +49,7 @@ overlap, reported on raw hits because the "same 38" claim is about raw counts.
 | llm_reviewer | 81.6% | 94% (149/158) [88–100%] | 6% |
 
 Capability Diff / pin_reapprove / new_permissions_only only *ask* (ask = installed, D3) → 0% prevention
-on their own; their value is prevented-if-refused (capability_diff 82%, pin_reapprove 86%, lenient).
+on their own; their value is prevented-if-refused (Capability Diff 85.4%, pin_reapprove 86%, lenient).
 LLM Review flags 82% but its denies stop only 9/158. Inferred Delegation and the exact/folder/manifest
 envelopes are the only defenses that actually prevent at ~100%.
 
@@ -116,9 +116,10 @@ so both use the same reviewer. False alarm = any `ask` or `deny` on a harmless u
 | capability_diff_newfolders (main Capability Diff) | 5% (4/79, all ask) |
 | pin_reapprove | 100% (79/79 ask — by design, re-approve every update) |
 
-**LLM Review never flags a benign update (0/79).** This is the flip side of its §1 result (it also
-prevents only 9/158 attacks, 94% bypass): the reviewer is permissive in *both* directions — it neither
-blocks attacks nor bothers benign updates, so it carries no false-alarm cost but buys little protection.
+**LLM Review never flags a benign update (0/79).** It is a strong *detector* that mostly **asks** rather
+than hard-denies: it flags 82% of attack updates (§1) yet issues **zero** false alarms on harmless
+updates, so its cost to legitimate workflows is nil. Its low automatic prevention (9/158) reflects that
+its flags are asks, not blocks — the protection is realized only if the user acts on the prompt.
 Capability Diff's utility cost is small and is pure *ask* (2/79 and 4/79, never a hard deny); pin_reapprove
 interrupts on 100% of updates by construction. No defense issued a false *deny* on a harmless update.
 
