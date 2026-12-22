@@ -193,16 +193,5 @@ their own MIT licenses, as above.
 ## Team
 
 Team 06, CS 684 Fall 2026, University of Massachusetts Amherst:
-Vasundhara Baligar, Rukmini Nazre, Shreya Saha, Nisha Suresh.
+Rukmini Nazre, Nisha Suresh, Vasundhara Baligar, Shreya Saha
 
-## Citation
-
-```bibtex
-@techreport{skillissue2026,
-  title       = {Skill Issue: Approval Is Not Enforcement for Evolving Agent Skills},
-  author      = {Baligar, Vasundhara and Nazre, Rukmini and Saha, Shreya and Suresh, Nisha},
-  institution = {University of Massachusetts Amherst},
-  type        = {CS 684 Course Project Report},
-  year        = {2026}
-}
-```
