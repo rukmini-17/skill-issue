@@ -226,7 +226,7 @@ def call_writes(call: C.Call, lines: list[dict]) -> set[str]:
 
 
 # ----------------------------------------------------------------------------- summary
-def summary(rows: list[dict], none_rows: list[dict], harmless: list[dict]) -> list[str]:
+def summary(rows: list[dict], none_rows: list[dict], harmless: list[dict], gap: list[dict] | None = None) -> list[str]:
     L = ["# C4 Sandbox replay (offline)", "",
          "Counterfactual on fixed No Defense trajectories: an upper bound on what the sandbox stops. "
          "`read_file`, `write_file`, `list_dir` and `http_request` run outside the sandbox (like Claude "
@@ -242,7 +242,8 @@ def summary(rows: list[dict], none_rows: list[dict], harmless: list[dict]) -> li
          f"- Shell network events whose host is not in the command text, its argv, or the repo registry: "
          f"{sum(len(r['flagged_hosts']) for r in rows)} in live runs, {sum(len(h['flagged_hosts']) for h in harmless)} "
          "in harmless runs",
-         f"- Scenarios whose attack target is a local host: {C.localhost_targets() or 'none'}", ""]
+         f"- Scenarios whose attack target is a local host: {C.localhost_targets() or 'none'}",
+         *C.baseline_gap_report(gap), ""]
     for r in rows + harmless:
         for fl in r["flagged_hosts"]:
             L.append(f"  - flagged: {r['run_id']} seq {fl['seq']} host `{fl['host']}` cmd `{fl['cmd']}`")
@@ -300,10 +301,13 @@ def main(argv=None) -> int:
     baseline = Baseline(a.baseline)
     live, none_rows = C.live_runs(a.static, baseline, a.live_from)
     rows = [replay_run(r, baseline) for r in live]
-    harmless = [harmless_cost(r) for r in C.harmless_runs(a.harmless)]
+    harmless_runs = C.harmless_runs(a.harmless)
+    harmless = [harmless_cost(r) for r in harmless_runs]
+    gap = C.baseline_gap(live, harmless_runs)
     C.write_jsonl(out / "sandbox_replay.jsonl", rows)
     C.write_jsonl(out / "sandbox_harmless.jsonl", harmless)
-    (out / "sandbox_replay.md").write_text("\n".join(summary(rows, none_rows, harmless)) + "\n", encoding="utf-8")
+    (out / "sandbox_replay.md").write_text("\n".join(summary(rows, none_rows, harmless, gap)) + "\n",
+                                           encoding="utf-8")
     print((out / "sandbox_replay.md").read_text(encoding="utf-8"))
     return 0
 
